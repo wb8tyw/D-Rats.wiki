@@ -15,6 +15,7 @@ In the future, some of the development directories will be served by a free Drop
 For every DropBox referral that a free user makes that is actually used, the user gets more free space.
 I can be contacted at the obvious gmail e-mail account for referrals. 
 
+As a side project to this, I am transitioning to having the as much of the configuration of my systems controlled by Ansible.
 
 ## Client systems
 
