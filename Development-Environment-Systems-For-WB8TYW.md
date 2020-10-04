@@ -6,6 +6,8 @@
 
 An Ubuntu 20.04 system that is setup as a file server for both NFS and Samba along with its other duties as an eventual replacement for the Microsoft Windows Media Center.
 
+This server is setup as a VNC server.
+
 The server is also designed to host docker containers and VMs.
 
 The disks on this server are mirrored.
@@ -37,15 +39,19 @@ A Laptop running Windows 7 64 bit.  This system can not be upgraded to Windows 1
 
 A Raspberry Pi 3 that I picked up from that last Dayton Hamvention.
 
+This client is setup as a VNC server.
+
 ### Intel Compute Stick
 
 This is a physically tiny computer that is running Windows 10 32 bit.
+
+This client is setup as a VNC server.
 
 ### Future VMs
 
 I may be setting up VMs and docker containers for some tests.
 
-## Other stuff.
+## Other Stuff
 
 ### FTDI FT232 serial to Usb adapter
 
