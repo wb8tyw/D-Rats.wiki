@@ -6,6 +6,7 @@ Debian Package names for Anti-X linux (Debian buster), Raspbian (Debian buster),
 * Python2
 * Python3 for future.  Python3 variants or replacements also installed.
 * pylint
+* pylint3
 * bandit (for python)May need to run in fedora docker container)
 * gtk    (Seems to be provided by a desktop linux)
 * glade  (for gtk)
