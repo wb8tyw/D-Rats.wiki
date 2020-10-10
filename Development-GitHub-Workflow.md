@@ -4,7 +4,7 @@
 
 * Use a fork of the upstream repository.
 
-* Never commit to the master branch directly after the initial commit to create the respository.
+* Never commit to the master branch directly after the initial commit to create the repository.
 
 * Make a note of the commit message format used by the upstream.
 There are tools to create change logs and release notes from the commit comments.
@@ -18,7 +18,15 @@ Do not merge your development branches into any branch that is copied from what 
 
 This means that you can use a force push to make those branches in your fork to be identical to the upstream.
 
-The GITHUB web UI will have a button to create 
+The GITHUB web UI will have a button to create a PR request to update your repository.  If you do that the branches will have the PR in addition to the updates so will not be the same.
+
+See [Working with forks](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/working-with-forks) on the steps for managing fork from the command line.
+
+Automation tools like Jenkins can be set to monitor the upstream for changes and automatically update the fork.
+
+Triggering an such an update on a change to the upstream generally requires the administrator of the upstream to setup a web hook, which contains a URL to a web server that is visible on the public Internet.
+
+For a project with a low change rate, a simpler poll of a few times a day should be sufficient for automation.
 
 ## The gitconfig File
 
