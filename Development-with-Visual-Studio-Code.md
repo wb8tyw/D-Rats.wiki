@@ -49,4 +49,6 @@ Current Plugins
 * Markdown Preview Github Styling by Matt Bierner
 * Python from Microsoft
 
+The Python from Microsoft on Anti-X linux required both the pylint and pylint3 packages to be installed.
+
 
