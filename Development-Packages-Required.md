@@ -2,7 +2,7 @@
 
 TODO:
 
-Debian Package names for Anti-X linux
+Debian Package names for Anti-X linux, Raspberry-Pi, Ubuntu 20
 * Python2
 * Python3 for future.  Python3 variants or replacements also installed.
 * pylint
@@ -10,8 +10,8 @@ Debian Package names for Anti-X linux
 * gtk    (Seems to be provided by a desktop linux)
 * glade  (for gtk)
 * gobject
-* python-gtk2
-* python-glade2
+* python-gtk2   (Not available for Ubuntu 20.04 - python3-wxgtk3.0 ?)
+* python-glade2 (Not available for Ubuntu 20.04 - wxglade)
 * python-serial
 * python-libxml2
 * python-libxslt1
