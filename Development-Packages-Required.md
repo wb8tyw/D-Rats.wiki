@@ -2,12 +2,13 @@
 
 TODO:
 
+Debian Package names for Anti-X linux
 * Python2
 * Python3 for future.  Python3 variants or replacements also installed.
 * pylint
-* python bandit (May need to run in fedora docker container)
-* gtk
-* gtk glade
+* bandit (for python)May need to run in fedora docker container)
+* gtk    (Seems to be provided by a desktop linux)
+* glade  (for gtk)
 * gobject
 * python-gtk2
 * python-glade2
@@ -16,7 +17,6 @@ TODO:
 * python-libxslt1
 * python-simplejson
 * python-feedparser
-* python-libxml2
 * python-flask
 * python-gevent
 * python-socketio
