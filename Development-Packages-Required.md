@@ -2,24 +2,24 @@
 
 TODO:
 
-Debian Package names for Anti-X linux, Raspberry-Pi, Ubuntu 20
+Debian Package names for Anti-X linux (Debian buster), Raspbian (Debian buster), Ubuntu 20
 * Python2
 * Python3 for future.  Python3 variants or replacements also installed.
 * pylint
 * bandit (for python)May need to run in fedora docker container)
 * gtk    (Seems to be provided by a desktop linux)
 * glade  (for gtk)
-* gobject
-* python-gtk2   (Not available for Ubuntu 20.04 - python3-wxgtk3.0 ?)
-* python-glade2 (Not available for Ubuntu 20.04 - wxglade)
-* python-serial
-* python-libxml2
-* python-libxslt1
+* python-gobject
+* python-gtk2   (Ubuntu 20.04 - python3-gi or python3-wxgtk3.0 ?)
+* python-glade2 (Ubuntu 20.04 - python3-gi or wxglade?)
+* python-serial (Ubuntu 20.04 - python3-serial)
+* python-libxml2 (Ubuntu 20.04 - python3-libxml2 or python3-lxml?)
+* python-libxslt1 (Ubuntu 20.04 - python3-lxml?)
 * python-simplejson
 * python-feedparser
 * python-flask
-* python-gevent
-* python-socketio
+* python-gevent   (Ubuntu 20.04 - python3-gevent)
+* python-socketio (Anti-x/Raspbian does not have python3-socketio)
 * python-greenlet
 
 Tools for building Debian packages in a chroot.
