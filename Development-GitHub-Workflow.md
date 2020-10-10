@@ -14,7 +14,11 @@ There are tools to create change logs and release notes from the commit comments
 
 ## Keeping fork up to date with upstream
 
-Todo
+Do not merge your development branches into any branch that is copied from what was maintained by the master.
+
+This means that you can use a force push to make those branches in your fork to be identical to the upstream.
+
+The GITHUB web UI will have a button to create 
 
 ## The gitconfig File
 
