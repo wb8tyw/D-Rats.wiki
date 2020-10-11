@@ -34,3 +34,34 @@ state = True
 allow_gps = 
 ~~~
 
+## Running the repeater
+
+With your working directory set to the checkout of the d-rats repository, the command to run it is:
+
+~~~bash
+./d-rats_repeater.py --help
+
+./d-rats_repeater.py
+~~~
+
+Then edit the configuration settings.  On subsequent runs, you can run it with out a console.
+
+To test it requires 2 d-rats clients.
+If they are on the same system, start up the second one with a --config parameter.
+
+~~~bash
+# terminal session 1
+
+# terminal session 2
+./d-rats.py -c $HOME/.d-rats-ev/d-rats2.config
+~~~
+
+## Protocols
+
+## Protocol over TCP/IP
+
+Currently unknown to me.
+
+## Protocol to serial port
+
+Currently unknown to me.
