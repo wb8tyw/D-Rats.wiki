@@ -34,6 +34,11 @@ This json file location varies with the operating system, and generally can be c
     ]
 }
 
+For editor sessions make sure that line endings are \n or Linefeeds, especially on Windows platforms.
+It is a common myth that Windows requires \n\r line endings.   Only a small number of windows tools require this.
+
+This is in File->Preferences->settings->Text Editor->Files->Eol
+
 ~~~
 
 ## Plugins
@@ -48,6 +53,7 @@ Current Plugins
 * Markdownlint from David Anson
 * Markdown Preview Github Styling by Matt Bierner
 * Python from Microsoft
+* Code Spell Checker from Street Side Software
 
 The Python from Microsoft on Anti-X linux required both the pylint and pylint3 packages to be installed.
 
