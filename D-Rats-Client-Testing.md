@@ -2,19 +2,28 @@
 
 ## Linux
 
+### Command Line
+
 This is assuming that python2 is installed as the default python.
 
 Simplest test is to simply set the working directory to the checked out clone of the repository.
 
 Then from the shell, run the ./d-rats.py command, optionally specifying an alternate configuration file.
 
+Since it appears that I can not pass command line parameters to the python program being debugged by Visual Studio Code, definitely use an alternate configuration.
+
 ```bash
-./d-rats.py --config d-rats2.config
+./d-rats.py --config ~/.d-rats-ev/d-rats2.config
 ```
 
 Then set your callsign and suffix for testing, and connect it up only an internal ratflector.
 
 I seem to be potentially missing the packages for spell checking based on the startup message on the console.
+
+```text
+10/17/2020 18:17:16 x Demand-opening aspell...
+10/17/2020 18:17:16 x Spelling test failed: [Errno 2] No such file or directory
+```
 
 Currently I am also seeing this in the console repeated over and over again.
 This is with not changing the default DPRS settings.  So this indicates a bug to chase down eventually.
@@ -26,4 +35,24 @@ This is with not changing the default DPRS settings.  So this indicates a bug to
 10/17/2020 17:57:41 Gps         : _checksum: *4B 
 10/17/2020 17:57:41 Gps         : astidx   : 4 
 ```
+
+### Visual Studio code
+
+Visual studio code requires the python-ipykernel package on Debian based systems to launch D-rats in an Interactive Window.   Not sure that is required to run it in debug, but was the first thing I tried.
+
+Annoyingly it seems to be stuck in a loop requesting permission to install it, which I suspect is from Pypi instead of the distro packages, until the package shows up.  Eventually it gave up the retries and worked after I installed the module.  So I an now use Studio Code on Linux for debugging.
+
+Open the d-rats.py file in the editor and make sure it is the tab with the current focus, and set a break point just after the line 'if __name__ == "__main__"' to test it out.  Then click on the continue button to make sure that it runs.
+
+## Microsoft Windows
+
+Eventually on Microsoft windows the goal would be to have a shortcut launch D-rats.
+
+For testing though we don't need it.
+
+## Dos-box
+
+## Powershell command line
+
+## Visual Studio Code
 
