@@ -3,6 +3,10 @@
 TODO:
 
 Debian Package names for Anti-X linux (Debian buster), Raspbian (Debian buster), Ubuntu 20
+* aspell
+* aspell-en possibly other dictionaries.
+  For future, there is a aspell-python-py2 and aspell-python-py3 in pypi.
+  No packages found, and do not know if it will work for Microsoft Windows. 
 * Python2
 * Python3 for future.  Python3 variants or replacements also installed.
 * pylint
@@ -22,6 +26,7 @@ Debian Package names for Anti-X linux (Debian buster), Raspbian (Debian buster),
 * python-gevent   (Ubuntu 20.04 - python3-gevent)
 * python-socketio (Anti-x/Raspbian does not have python3-socketio)
 * python-greenlet
+* python-ipykernel
 
 Tools for building Debian packages in a chroot.
 Eventually tools for building rpm packages in a mock
