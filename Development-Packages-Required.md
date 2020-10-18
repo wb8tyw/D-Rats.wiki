@@ -46,7 +46,7 @@ Not sure how many of these locations signatures that can be verified.
 
 Most of the major packages appear to be recommended to be downloaded from the [MSYS2](https://www.msys2.org/) project.
 
-This also provides a development environment and there are ways to use it from Visual Studio Code by adding it as a selectable shell.
+This also provides a development environment and there are ways to use it from [Visual Studio Code] (https://code.visualstudio.com/docs/editor/integrated-terminal) by adding it as a selectable shell.
 
 I am going to see how many packages that I can get from there and attempt to use that as a build environment.
 
