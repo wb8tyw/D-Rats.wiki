@@ -16,14 +16,8 @@ Since it appears that I can not pass command line parameters to the python progr
 ./d-rats.py --config ~/.d-rats-ev/d-rats2.config
 ```
 
-Then set your callsign and suffix for testing, and connect it up only an internal ratflector.
-
-I seem to be potentially missing the packages for spell checking based on the startup message on the console.
-
-```text
-10/17/2020 18:17:16 x Demand-opening aspell...
-10/17/2020 18:17:16 x Spelling test failed: [Errno 2] No such file or directory
-```
+Then set your callsign and suffix for testing, and connect it up only an internal
+ratflector if this is the first invocation.
 
 Currently I am also seeing this in the console repeated over and over again.
 This is with not changing the default DPRS settings.  So this indicates a bug to chase down eventually.
