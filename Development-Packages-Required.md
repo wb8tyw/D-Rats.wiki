@@ -50,6 +50,70 @@ This also provides a development environment and there are ways to use it from [
 
 I am going to see how many packages that I can get from there and attempt to use that as a build environment.
 
+### Visual Studio Code Python2
+
+`c:\python27\python.exe -m pip install -U pip`
+
+`c:\python27\python.exe -m pip install pylint`
+
+And that turned out to be a waste of time.   Needed to have Visual Studio Code use the python 2.7 installed by msys2 below.
+
+### Msys2
+
+Installing msys2 done by following the instructions at [mysys2.org](https://www.msys2.org/).
+
+It states that only 64 bit windows 7 or later is supported.  Google was able to find a 32 bit download.
+
+Apparently the install can be scripted, but not going to try that for now.
+
+I downloaded the 64 bit package per the web site above.   This is a tool that is just used to download the pre-built packages and is also an environment for building packages.
+
+It took a second step of launching the "MSYS2 MSYS" application and running the pacman -Syu command again.
+
+Then run it the pacman -S command to install
+
+`packman -S aspell aspell6-en`
+
+`pacman -S mingw64/mingw-w64-x86_64-glade-gtk2`
+
+`pacman -S mingw32/mingw-w64-x86_64-python2`
+
+`pacman -S mingw-w64-x86_64-python2-pip`
+
+`pacman -S mingw64/mingw-w64-x86_64-python-pylint`
+
+`pacman -S mingw64/mingw-w64-x86_64-python2-pygtk`
+
+`pacman -S mingw64/mingw-w64-x86_64-python-lxml`
+
+Feature/Bug in Visual Studio Code Python plugin - It appears to only use pylint installed by pip for the python interpreter.  And it does not know how to run the msys2 pip2 program.
+
+`export PYTHONIOENCODING=UTF-8; /mingw64/bin/pip-2 install pylint`
+
+`export PYTHONPATH=".:/c/msys64/mingw64/lib/python2.7"`
+
+created a windows.env file to set the visual code environment and referenced it by .vscode/settings.json  Did not appear to work.
+
+Created a env varaible in .vscode/launch.json, but that appears to only affect launching for debug inside of the IDE.
+
+Added the PYTHONPATH as a user environment variable in windows.  Did not appear to work.
+
+Discovered Visual studio code was using a UNC path.  Switched to a drive letter w:
+
+Now the import gtk in drats.py is no longer being flagged.
+
+Dead-end:  libxml2-python2 is no longer available from pypi.
+
+
+more bugs:
+* if you import gtk on python2.7, the interpreter will not exit
+* pip uninstall hangs.
+
+
+
+## Older windows information
+
+
 ### aspell
 
 Get it from the following location [aspell for win32](http://aspell.net/win32/).
