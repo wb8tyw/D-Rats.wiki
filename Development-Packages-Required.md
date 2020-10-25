@@ -86,6 +86,16 @@ Then run it the pacman -S command to install
 
 `pacman -S mingw64/mingw-w64-x86_64-python-lxml`
 
+`pacman -S mingw64/mingw-w64-x86_64-python-pyserial`
+
+The above pyserial package only appears to have installed for python3.
+
+`c:/msys64/mingw64/bin/pip2 install pyserial`
+
+Giving up on Visual Studio Code for IDE debuging.  Will just use the msys shell to run d-rats.
+
+Stop on python2 for Windows 7.  libxml2 for python2 is not available from msys2 or pypi.
+
 Feature/Bug in Visual Studio Code Python plugin - It appears to only use pylint installed by pip for the python interpreter.  And it does not know how to run the msys2 pip2 program.
 
 `export PYTHONIOENCODING=UTF-8; /mingw64/bin/pip-2 install pylint`
