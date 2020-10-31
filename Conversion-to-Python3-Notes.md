@@ -32,6 +32,29 @@ Much of it minor like replacing gtk.gdk with Gdk.
 ~~~
 
 
+## The Glade API Changes
+
+With gtk-3, the glade api has changed completely.
+
+Some parts are easy.  wtree.get_widget() apparently becomes wtree.get_object().
+
+### gtk.glade.XML Change
+
+In config.py, the first major change is that gtk.glade.XML is no longer available.
+
+~~~python
+    p = os.path.join(dplatform.get_platform().source_dir(), "ui/addport.glade")
+    wtree = gtk.glade.XML(p, "addport", "D-RATS")
+~~~
+
+Seeing conflicting documentation as to how to handle this on the wild wild web.
+
+So since I have no experience with either version of Glade, started with the
+[Python-gtk3-tutorial 2.1 Glade and Gtk.Builder](https://python-gtk-3-tutorial.readthedocs.io/en/latest/builder.html)
+
+
+
+
 
 
 
