@@ -51,6 +51,7 @@ If they are on the same system, start up the second one with a --config paramete
 
 ~~~bash
 # terminal session 1
+./d-rats.py
 
 # terminal session 2
 ./d-rats.py -c $HOME/.d-rats-ev/d-rats2.config
