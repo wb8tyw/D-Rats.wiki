@@ -16,11 +16,19 @@ Much of it has been easy.
 +import gi
 +gi.require_version("Gtk", "3.0")
 +from gi.repository import Gdk
-+from gi.repository import Gtk as gtk
-+from gi.repository import GObject as gobject
-+from gi.repository import Pango as pango
++from gi.repository import Gtk
++from gi.repository import GObject
++from gi.repository import Pango
 ~~~
 
+~~~python
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk
+from gi.repository import Gdk
+from gi.repository import GObject
+from gi.repository import Pango
+~~~
 
 The Gdk change is what is causing the most edits currently.
 
