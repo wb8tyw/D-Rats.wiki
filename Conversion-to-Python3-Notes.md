@@ -7,7 +7,7 @@ Which should also work on Python 2 once it is done.
 I am not trying to maintain Python 2 compatibility with these changes.
 I am curious if it will still run with Python 2 though.
 
-Much of it has been easy.
+Originally I tried stuff like:
 
 ~~~diff
 -import gtk
@@ -21,6 +21,14 @@ Much of it has been easy.
 +from gi.repository import Pango
 ~~~
 
+But soon discovered that I needed to do something like the following.
+
+The require_version is needed for minimum version of the first following from include statement
+Which means that the order is important.
+The order is most important in the "main" modules.
+
+And I ended up using the new convention globally even though it made more edits.
+
 ~~~python
 import gi
 gi.require_version("Gtk", "3.0")
@@ -30,15 +38,7 @@ from gi.repository import GObject
 from gi.repository import Pango
 ~~~
 
-The Gdk change is what is causing the most edits currently.
-
-Much of it minor like replacing gtk.gdk with Gdk.
-
-~~~diff
--           (gtk.TreeView, gtk.gdk.Event)),
-+           (gtk.TreeView, Gdk.Event)),
-~~~
-
+Many of the constants have changed and so have the options.
 
 ## The Glade API Changes
 
@@ -60,6 +60,51 @@ Seeing conflicting documentation as to how to handle this on the wild wild web.
 So since I have no experience with either version of Glade, started with the
 [Python-gtk3-tutorial 2.1 Glade and Gtk.Builder](https://python-gtk-3-tutorial.readthedocs.io/en/latest/builder.html)
 
+### Updating the glade files
+
+For unknown reasons the addport.glade file seems to have worked with out any changes.
+
+The mainwindow.glade though first needed some manual changes, and then it needed a pass through the Glade 3.22.1 User interface Designer.  With out the edits, the Glade User Interface Designer would not process the file.
+
+After the glade file comes out of the Glade User Interface designer it is so changed around that any difference output is unusable.
+
+So to track your changes for review, keep a renamed copy of the original mainwindow.glade, and a copy of the manually edited mainwindow.glade files.   I have had to refer to them to try to determine what additional changes are made.
+
+It took several iterations of attempting to load the mainwindow.glade before is came into the editor with out reporting errors.   There are still a lot of items reported as deprecated.  Those I will try to deal with later.
+
+The first change was to change the outer tag from "glade-interface" to "interface"
+
+The second change is a global replace of "widget" with "object".
+
+Two instances instance of GtkImageMenuItem needed to be changed as that object longer has property class of "image".
+That section needed to be commented out.  I don't remember if I fixed that in the Glade UID program.
+
+The tooltip for "Show Station List" property needed to be commented out.
+
+An instance of the GtkNotebook object named "main_tabs" had to have the "homogeneous" property commented out.  This is a setting for the spacing of the tabs.
+
+An instance of the GtkComboBox object named "files_selectport" had to have the "items" property commented out.
+
+An instance of the GtkComboBox object named "event_typesel" had to have the "items" property commented out.
+
+The GtkComboBoxEntry class no longer exists.   I had to comment out the "child" sections that contained them, and in the Glade UID add a GtkComboBox entry to replace them.  I Still have more work to do in that area, but for the short term I have also had to comment out some of the Python code that references the portions of the GtkComboboxEntry that no longer exists.  This seems to have disabled the station selection portion of the GUI.
+
+In the Glade UIL, I also changed all the HBox and VBox instances to just Box as HBox and VBox have both been deprecated.
+A Box directly replaces a Hbox.  A VBox is a Box with a vertical orientation explicitly set.
+
+## Internationalization
+
+It looks like D-rats was partially setup for internationalization.  Many of the text constants are wrapped with "_()" functions, and pylint is complaining about them
+
+I have not done any internationalization, but learned some stuff in trying to find out why pylint was complaining.
+
+The cause seems to be that an import gettext or some similar imports are needed.  With out the import of gettext or equivalent the "_()" is a function that just returns the string argument it is passed.
+
+With the gettext import, the string argument is some type of keyword that is used to lookup a replacement text for the current locale.
+
+Now in one place the code is current doing compares of both an English constant that is enclosed in a "_()" and some non-English text constants.   This appears wrong, as if the locale was implemented properly the original string constant would have been replaced by the "_()".   So that is another issue that needs fixing.
+
+Tickets are probably needed for these issues.  For now, I am not going to be fixing them.
 
 
 ## Debugging Modules
