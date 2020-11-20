@@ -133,6 +133,22 @@ Traceback (most recent call last):
     raise IOError(ENOENT, 'No translation file found for domain', domain)
 ~~~
 
+## Existing issues:
+
+### Failed to parse DPRS comment
+The log was being spammed with the default configuration
+
+~~~log
+11/20/2020 17:04:27 Gps         : Failed to parse DPRS comment: BN  *20 
+11/20/2020 17:04:27 Gps         : CHECKSUM(WB8TYW-1): 75 != 32
+11/20/2020 17:04:27 Gps         : Checksum : *20 
+11/20/2020 17:04:27 Gps         : _checksum: *4B 
+11/20/2020 17:04:27 Gps         : astidx   : 4 
+11/20/2020 17:04:30 Gps         : Failed to parse DPRS comment: BN  *20 
+~~~
+
+I am not sure why the default configuration is causing this log noise.
+I have disabled this check for now as it is flooding the console so that I do not see the errors from the port.
 
 
 ## Method
