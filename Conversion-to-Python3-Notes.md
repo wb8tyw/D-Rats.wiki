@@ -108,6 +108,9 @@ Tickets are probably needed for these issues.  For now, I am not going to be fix
 
 See also: https://stackoverflow.com/questions/36805505/gtk-stock-is-deprecated-whats-the-alternative
 
+The gist of the above is that the stock icons are going to be gone after the conversion to Gtk-3.
+That means that internationalization support becomes more important.
+
 ## Debugging Modules
 
 Many of the d_rats modules can be debugged standalone.
