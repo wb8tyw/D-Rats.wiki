@@ -106,6 +106,7 @@ Now in one place the code is current doing compares of both an English constant 
 
 Tickets are probably needed for these issues.  For now, I am not going to be fixing them.
 
+See also: https://stackoverflow.com/questions/36805505/gtk-stock-is-deprecated-whats-the-alternative
 
 ## Debugging Modules
 
