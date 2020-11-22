@@ -32,6 +32,7 @@ Also wondering if d-rats would run in the Cygwin environment.
 * python-socketio (Anti-x/Raspbian does not have python3-socketio)
 * python-greenlet
 * python-ipykernel
+* python-gi-cairo
 
 Tools for building Debian packages in a chroot.
 Eventually tools for building rpm packages in a mock
