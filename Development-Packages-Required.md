@@ -11,7 +11,8 @@ Also wondering if d-rats would run in the Cygwin environment.
 * aspell
 * aspell-en possibly other dictionaries.
   For future, there is a aspell-python-py2 and aspell-python-py3 in pypi.
-  No packages found, and do not know if it will work for Microsoft Windows. 
+  No packages found, and do not know if it will work for Microsoft Windows.
+* libc-dev Needed for lzhuf building.
 * Python2
 * Python3 for future.  Python3 variants or replacements also installed.
 * pylint
@@ -39,6 +40,14 @@ Eventually tools for building rpm packages in a mock
 Need to figure out how to build Microsoft OS packages.
 
 Packages on Linux need to be built in a chroot or mock environment to make sure that all the build requirements are actually known for portability.
+
+## lzhuf
+The lzhuf program needs to be built before running Winlink.
+
+~~~bash
+cd libexec
+make
+~~~
 
 ## Microsoft Windows
 
