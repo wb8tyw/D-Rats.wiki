@@ -12,6 +12,7 @@ Also wondering if d-rats would run in the Cygwin environment.
 * aspell-en possibly other dictionaries.
   For future, there is a aspell-python-py2 and aspell-python-py3 in pypi.
   No packages found, and do not know if it will work for Microsoft Windows.
+* gedit    Needed to display the chat log (Can we configure the display program?, Why an editor)
 * libc-dev Needed for lzhuf building.
 * Python2
 * Python3 for future.  Python3 variants or replacements also installed.
