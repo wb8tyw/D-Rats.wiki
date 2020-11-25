@@ -111,6 +111,17 @@ See also: https://stackoverflow.com/questions/36805505/gtk-stock-is-deprecated-w
 The gist of the above is that the stock icons are going to be gone after the conversion to Gtk-3.
 That means that internationalization support becomes more important.
 
+### Encoding of the transmissions
+
+Here we have a new issue with python3.   In Python3, all strings are unicode.
+Data sent over sockets, or to subprocesses, etc is bytes.
+Bytes must be converted to strings.
+
+The problem is in the data being sent over the sockets is not legal UTF-8 sequences,
+so we can not just encode and decode utf-8 to send it.
+We have to use an 8 bit codec like 'ISO-8859-1' instead.
+Not sure if that choice will have other implications at this point.
+
 ## Alternate fork found.
 
 Found another port in progress to GTK3 [Johnathan Kelly](https://github.com/jondkelley/d-rats3k).
