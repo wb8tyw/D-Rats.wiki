@@ -122,6 +122,10 @@ so we can not just encode and decode utf-8 to send it.
 We have to use an 8 bit codec like 'ISO-8859-1' instead.
 Not sure if that choice will have other implications at this point.
 
+Until we get some documentation of the protocol over the wire so that we can determine
+what is sent binary and what is intended to be Unicode text, I think this is the best that
+we can do.
+
 ## Alternate fork found.
 
 Found another port in progress to GTK3 [Johnathan Kelly](https://github.com/jondkelley/d-rats3k).
