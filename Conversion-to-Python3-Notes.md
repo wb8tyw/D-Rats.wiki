@@ -111,6 +111,27 @@ See also: https://stackoverflow.com/questions/36805505/gtk-stock-is-deprecated-w
 The gist of the above is that the stock icons are going to be gone after the conversion to Gtk-3.
 That means that internationalization support becomes more important.
 
+## Alternate fork found.
+
+Found another port in progress to GTK3 [Johnathan Kelly](https://github.com/jondkelley/d-rats3k).
+
+No updates to it for two years, and could not get d-rats client to launch.
+
+The Gtk code was moved to Gtk 3, the gtk, gobject, and pango, which needs to match was not.
+
+## Current status
+
+I can get the client up and it claims to connect to the test ratflector.
+
+The GUI is not being rendered correctly still have a lot to chase down there.
+
+The Glade editor at least is rendering the preview display the same way as the d-rats program.
+
+The send function is not working and the GUI is too on that.
+
+No data is being displayed for the map.
+
+
 ## Debugging Modules
 
 Many of the d_rats modules can be debugged standalone.
@@ -133,7 +154,231 @@ Traceback (most recent call last):
     raise IOError(ENOENT, 'No translation file found for domain', domain)
 ~~~
 
-## Existing issues:
+### miscwidgets
+
+Getting similar results with existing and GTK3.
+
+### yencode
+
+Need to figure out how to run this test.  Looks like it needs parameters.
+
+### ui.conntest
+
+On GTK3 the UI is messed up for test selection.
+
+Need to fix the test so that the Station is not hard coded in the test.
+
+On both new and old I can not seem to get a response to the ping from either
+the ratflector or a test client.
+
+Needed to fix a bug to run the test.
+
+### platform
+
+Seems to give the same output for put.
+
+### sessionmgr
+
+Takes a STATION name as a parameter.  Has some tests depending on a hard coded station name.
+The hardcoded station name should be configured as a test dummy name.
+
+In any event the existing program crashed
+
+~~~log
+  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/sessionmgr.py", line 280, in <module>
+    s = sm.start_session("chat", dest="CQCQCQ", cls=sessions.ChatSession)
+AttributeError: 'module' object has no attribute 'ChatSession'
+~~~
+
+### cap
+
+This test just seems to try to parse http://www.weather.gov/alerts/fl.cap.
+For the existing d-rats it fails.
+
+### ddt2
+
+Existing outputs some data that ends with "PASS"
+Same for GTK3
+
+### gps
+
+Existing outputs some data and fails on test.
+GTK3 gives the same results.
+
+### agw
+
+AGW needs some type of server setup listening on port 8000.
+Need to figure out how to setup a dummy server for testing that.
+
+### spell
+
+Seems to work the same for existing and GTK3.
+
+### config
+
+Crashes for both existing and GTK3.
+
+~~~Log
+  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/config.py", line 41, in <module>
+    from . import config_tips
+  File "d_rats/config_tips.py", line 4, in <module>
+    "latitude" : _("Your current latitude.  Use decimal degrees (DD.DDDDD)\nor D*M'S\".  Use a space for special characters").replace("*", u"\u00B0"),
+NameError: name '_' is not defined
+~~~
+
+Looks like the internationalization needs to be fixed in several places to meet GNU recommendations.
+
+### transport
+
+Crashes for existing code and GKT3
+
+~~~log
+  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/transport.py", line 281, in worker
+    if not self.pipe.is_connected():
+AttributeError: 'TestPipe' object has no attribute 'is_connected'
+~~~
+
+### image
+
+Crashes for existing code and GTK3
+
+~~~log
+  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/image.py", line 147, in <module>
+    print(send_image())
+TypeError: send_image() takes at least 1 argument (0 given)
+~~~
+
+### formgui
+
+Crashes for existing code and GTK3
+
+~~~log
+  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/formgui.py", line 1263, in <module>
+    form = Form("Form", xml)
+NameError: name 'Form' is not defined
+~~~
+
+### ax25
+
+Crashes for existing code and GTK3
+
+~~~log
+  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/ax25.py", line 60, in <module>
+    hexprintlog(data)
+NameError: name 'hexprintlog' is not defined
+~~~
+
+### emailgw
+
+Crashes
+
+~~~log
+  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/emailgw.py", line 47, in <module>
+    from .ui import main_events
+  File "d_rats/ui/main_events.py", line 49, in <module>
+    FILTER_HINT = _("Enter filter text")
+NameError: name '_' is not defined
+~~~
+
+### mailsrv
+
+Crashes
+
+~~~log
+  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/emailgw.py", line 47, in <module>
+    from .ui import main_events
+  File "d_rats/ui/main_events.py", line 49, in <module>
+    FILTER_HINT = _("Enter filter text")
+NameError: name '_' is not defined
+~~~
+
+### geocode_ui
+
+Crashes
+
+~~~log
+  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/geocode_ui.py", line 76, in make_address_entry_page
+    lab = gtk.Label(_("Enter an address, postal code, or intersection") +\
+NameError: global name '_' is not defined
+~~~
+
+### formbuilder
+
+Existing code brought up a dialog box and issued some log messages when I clicked on the buttons.
+Only import button seems to work.
+
+~~~log
+11/24/2020 18:07:59 Version    : HTTP_CLIENT_HEADERS={'User-Agent': 'd-rats/0.3.10 beta 3 '}
+11/24/2020 18:08:00 Qst        : QSTWeatherWU class retired
+Traceback (most recent call last):
+  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/formbuilder.py", line 570, in but_new
+    d = FormBuilderGUI()
+  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/formbuilder.py", line 530, in __init__
+    self.vbox.pack_start(self.build_formprops(), 0,0,0)
+  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/formbuilder.py", line 443, in build_formprops
+    path = mainapp.get_mainapp().config.get("settings", "form_logo_dir")
+AttributeError: 'NoneType' object has no attribute 'config'
+~~~
+Buttons do not work on existing version.
+
+### version
+
+Works in both the existing and the GTK3
+
+### wl2k
+
+Existing code tries same connection as the AGW connection and fails.
+
+### mapdisplay
+
+Existing code fails.  Similar messages to the others about "_" not being defined.
+
+### dplatform
+
+Works for existing and GTK3 version
+
+### inputdialog
+
+Works for existing.
+
+The GTK3 version is not as nicely aligned.
+
+### subst
+
+Getting same results as for existing and GTK3.  Both seem to work.
+
+### mainwindow
+
+Existing code fails
+~~~log
+  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/mainwindow.py", line 33, in <module>
+    lang = gettext.translation("D-RATS", localedir="./locale", languages=["en"])
+  File "/usr/lib/python2.7/gettext.py", line 545, in translation
+    raise IOError(ENOENT, 'No translation file found for domain', domain)
+IOError: [Errno 2] No translation file found for domain: 'D-RATS'
+~~~
+
+Gtk3 code has been patched for that issue, but is failing with
+
+~~~log
+11/24/2020 18:25:46 Qst        : QSTWeatherWU class retired
+11/24/2020 18:25:46 x Mainwin   : can not open locale file
+11/24/2020 18:25:46 x Mainwin   : sys.path= ['..', '.', '', '/usr/lib/python2.7', '/usr/lib/python2.7/plat-x86_64-linux-gnu', '/usr/lib/python2.7/lib-tk', '/usr/lib/python2.7/lib-old', '/usr/lib/python2.7/lib-dynload', '/usr/local/lib/python2.7/dist-packages', '/usr/lib/python2.7/dist-packages', '/usr/lib/python2.7/dist-packages/gtk-2.0']
+
+(mainwindow.py:16047): Gtk-WARNING **: 18:25:46.908: GtkGrid does not have a child property called right_attach
+11/24/2020 18:25:46 Config     : FILE: /home/malmberg/.d-rats-ev/d-rats.config
+Traceback (most recent call last):
+  File "/usr/lib/python2.7/runpy.py", line 174, in _run_module_as_main
+    "__main__", fname, loader, pkg_name)
+  File "/usr/lib/python2.7/runpy.py", line 72, in _run_code
+    exec code in run_globals
+  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/mainwindow.py", line 402, in <module>
+    chat.connect("user-sent-message", test)
+TypeError: <main_chat.ChatTab object at 0x7f09ecd0ee10 (d_rats+ui+main_chat+ChatTab at 0x55ebe9486160)>: unknown signal name: user-sent-message
+~~~
+
+
+## Existing issues
 
 ### Failed to parse DPRS comment
 The log was being spammed with the default configuration
@@ -150,8 +395,18 @@ The log was being spammed with the default configuration
 I am not sure why the default configuration is causing this log noise.
 I have disabled this check for now as it is flooding the console so that I do not see the errors from the port.
 
+### version.py WEBSITE is blank.
 
-## Method
+~~~python
+WEBSITE = "https://groups.io/g/d-rats"
+~~~
+
+### conntest.py sendping bug
+The sendping for one of the tests is missing 'port' as a second parameter.
+
+In my test setup, nothing is responding to pings.
+
+## Method of porting
 
 The method is mainly incremental edits and tests to see where the program crashes.
 
