@@ -113,7 +113,7 @@ That means that internationalization support becomes more important.
 
 ### Encoding of the transmissions
 
-Here we have a new issue with python3.   In Python3, all strings are unicode.
+Here we have a new issue with python3.   In Python3, all strings are Unicode.
 Data sent over sockets, or to subprocesses, etc is bytes.
 Bytes must be converted to strings.
 
@@ -121,6 +121,23 @@ The problem is in the data being sent over the sockets is not legal UTF-8 sequen
 so we can not just encode and decode utf-8 to send it.
 We have to use an 8 bit codec like 'ISO-8859-1' instead.
 Not sure if that choice will have other implications at this point.
+
+In transport.py, comms.py, ddt2.py, and yenc.py (so far) in most of the cases what
+needs to be done is to prefix all the string constants with a 'b' qualifier to make
+them byte strings.  This will still work on python2.   Only a few places where we
+need to convert the an 8 bit integer to a 'byte' type do we need to use the
+
+~~~python
+    banned += b"="
+    out = b""
+        
+    for char in buf:
+        if char in banned:
+            out += b"=" + chr((char + OFFSET) % 256).encode('ISO-8859-1')
+        else:
+            out += chr(char).encode('ISO-8859-1')
+~~~
+
 
 Until we get some documentation of the protocol over the wire so that we can determine
 what is sent binary and what is intended to be Unicode text, I think this is the best that
