@@ -192,7 +192,9 @@ Getting similar results with existing and GTK3.
 
 ### yencode
 
-Need to figure out how to run this test.  Looks like it needs parameters.
+Need to figure out how to run this test.
+
+Locally patched with a self contained test that passes on python2 and python3.
 
 ### ui.conntest
 
@@ -207,7 +209,8 @@ Needed to fix a bug to run the test.
 
 ### platform
 
-Seems to give the same output for put.
+Seems to give the same output for put.  Locally patched for python3 and python2.
+Not sure this module is even used.  Did not find a .pyc file for it until I tested it.
 
 ### sessionmgr
 
@@ -231,6 +234,8 @@ For the existing d-rats it fails.
 
 Existing outputs some data that ends with "PASS"
 Same for GTK3
+
+Locally patched to work for both python3 and python2.  Requires yencode patch.
 
 ### gps
 
@@ -300,6 +305,8 @@ Crashes for existing code and GTK3
 NameError: name 'hexprintlog' is not defined
 ~~~
 
+Locally patched for both python2 and python3.  Patch for dplatform.py needed.
+
 ### emailgw
 
 Crashes
@@ -367,7 +374,7 @@ Existing code fails.  Similar messages to the others about "_" not being defined
 
 ### dplatform
 
-Works for existing and GTK3 version
+Works for existing and GTK3 version.  Patched to work for both python3 and python2.
 
 ### inputdialog
 
@@ -378,6 +385,7 @@ The GTK3 version is not as nicely aligned.
 ### subst
 
 Getting same results as for existing and GTK3.  Both seem to work.
+Both are passing with python3 and python2.
 
 ### mainwindow
 
