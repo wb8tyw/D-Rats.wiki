@@ -198,11 +198,18 @@ Locally patched with a self contained test that passes on python2 and python3.
 
 ### ui.conntest
 
-On GTK3 the UI is messed up for test selection.
+On GTK3 the UI is messed up for test selection, until I fixed the issues
+that running it under Python3 complained about.
+
+This leaves Python3 complaining that the use of Gtk.Table is deprecated and
+new code should be using Gtk.Grid.
+
+Gtk.Grid.attach uses a completely different set parameters than Gtk.Table.attach.
+I made a quick attempt to fix that and the display was messed up.
 
 Need to fix the test so that the Station is not hard coded in the test.
 
-On both new and old I can not seem to get a response to the ping from either
+On both new and old I can not seem to get a response the packages from either
 the ratflector or a test client.
 
 Needed to fix a bug to run the test.
