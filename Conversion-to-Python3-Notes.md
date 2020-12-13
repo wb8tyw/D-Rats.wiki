@@ -216,7 +216,7 @@ Needed to fix a bug to run the test.
 
 ### platform
 
-Seems to give the same output for put.  Locally patched for python3 and python2.
+Seems to give the same output as dplatform.  Locally patched for python3 and python2.
 Not sure this module is even used.  Did not find a .pyc file for it until I tested it.
 
 ### sessionmgr
@@ -227,9 +227,16 @@ The hardcoded station name should be configured as a test dummy name.
 In any event the existing program crashed
 
 ~~~log
-  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/sessionmgr.py", line 280, in <module>
-    s = sm.start_session("chat", dest="CQCQCQ", cls=sessions.ChatSession)
-AttributeError: 'module' object has no attribute 'ChatSession'
+$ python -m d_rats.sessionmgr
+12/13/2020 10:37:58 Comm       : Host does not require authentication
+Traceback (most recent call last):
+  File "/usr/lib/python2.7/runpy.py", line 174, in _run_module_as_main
+    "__main__", fname, loader, pkg_name)
+  File "/usr/lib/python2.7/runpy.py", line 72, in _run_code
+    exec code in run_globals
+  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/sessionmgr.py", line 279, in <module>
+    sm = SessionManager(p, sys.argv[1])
+IndexError: list index out of range
 ~~~
 
 ### cap
