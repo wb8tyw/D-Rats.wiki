@@ -30,6 +30,8 @@ This is with not changing the default DPRS settings.  So this indicates a bug to
 10/17/2020 17:57:41 Gps         : astidx   : 4 
 ```
 
+If you have two serial ports, physical or USB, you can test the communications over the serial line instead of just the internet.   Two D-rats programs can be connected over a null-modem cable, so you do not need radios for all testing.
+
 ### Visual Studio code
 
 Visual studio code requires the python-ipykernel package on Debian based systems to launch D-rats in an Interactive Window.   Not sure that is required to run it in debug, but was the first thing I tried.
