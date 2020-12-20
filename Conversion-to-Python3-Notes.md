@@ -192,9 +192,9 @@ Getting similar results with existing and GTK3.
 
 ### yencode
 
-Need to figure out how to run this test.
+Now passing in the upstream for python2 and python3 and documented in another page in this wiki.
 
-Locally patched with a self contained test that passes on python2 and python3.
+Passing in my personal fork also.
 
 ### ui.conntest
 
@@ -212,7 +212,7 @@ Need to fix the test so that the Station is not hard coded in the test.
 On both new and old I can not seem to get a response the packages from either
 the ratflector or a test client.
 
-Needed to fix a bug to run the test.
+Needed to fix a bug to try to run the test.
 
 ### platform
 
@@ -246,10 +246,9 @@ For the existing d-rats it fails.
 
 ### ddt2
 
-Existing outputs some data that ends with "PASS"
-Same for GTK3
+Now passing in the upstream for python2 and python3 and documented in another page in this wiki.
 
-Locally patched to work for both python3 and python2.  Requires yencode patch.
+Passing in my personal fork also.
 
 ### gps
 
@@ -267,7 +266,20 @@ Seems to work the same for existing and GTK3.
 
 ### config
 
-Crashes for both existing and GTK3.
+Locally patched for existing:
+Sound not working on Anti-X linux.
+dPlatform  : Unable to determine sound header of : [Errno 2] No such file or directory: ''
+Add radio has message:
+/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/config.py:281: GtkWarning: GtkSpinButton: setting an adjustment with non-zero page size is deprecated
+  wtree = gtk.glade.XML(p, "addport", "D-RATS")
+
+Looks like Anti-X linux does not have a set of default sounds to use.
+I found some ".oga" files in /usr/share/sounds/freedesktop/stereo that the python code did not recognize.
+Will need to deal with that later.
+Todo: The play button should not be enabled if there is not a path to an existing file.
+If I can find a distro vendor provided package for stock sounds, D-Rats should be able to use those as defaults. 
+
+Originally Crashes for both existing and GTK3.
 
 ~~~Log
   File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/config.py", line 41, in <module>
@@ -278,6 +290,20 @@ NameError: name '_' is not defined
 ~~~
 
 Looks like the internationalization needs to be fixed in several places to meet GNU recommendations.
+
+On locally patched gtk3, it is flooding the log with "AAACK: No _widget in revert".
+For paths, the "..." trips "TypeError dialog can not be used to creat instances of a subclass FileChooserDialog"
+For Appearance, Changing color gives a Deprecation Warning: Gtk.ColorButton.get_color is deprecated, and Gdk.Color.to_string is deprecated.
+In Chat, selecting a font, DeprecationWarning: Gtk.FontButton.get_font_name is deprecated
+Testing sounds not working on Anti-X Linux.
+Add Radio failed in line 299 prompt for port: gi.repository.GLib.Error: gtk-builder-error-quark: /mnt/aviary/home/malmberg/work/d-rats/D-Rats/ui/addport.glade:26:63 Invalid property: GtkComboBox.items (11)
+Adding a TCP/IP gateway:
+/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/config.py:1470: PyGTKDeprecationWarning: The "buttons" argument must be a Gtk.ButtonsType enum value. Please use the "add_buttons" method for adding buttons. See: https://wiki.gnome.org/PyGObject/InitializerDeprecations
+  field_dialog = inputdialog.FieldDialog()
+E-mail accounts add: /mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/config.py:1470: PyGTKDeprecationWarning: The "buttons" argument must be a Gtk.ButtonsType enum value. Please use the "add_buttons" method for adding buttons. See: https://wiki.gnome.org/PyGObject/InitializerDeprecations
+  field_dialog = inputdialog.FieldDialog()
+E-mail access add: /mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/config.py:1470: PyGTKDeprecationWarning: The "buttons" argument must be a Gtk.ButtonsType enum value. Please use the "add_buttons" method for adding buttons. See: https://wiki.gnome.org/PyGObject/InitializerDeprecations
+  field_dialog = inputdialog.FieldDialog()
 
 ### transport
 
@@ -388,7 +414,7 @@ Existing code fails.  Similar messages to the others about "_" not being defined
 
 ### dplatform
 
-Works for existing and GTK3 version.  Patched to work for both python3 and python2.
+Upstream now working for python3 and python2.
 
 ### inputdialog
 
