@@ -266,44 +266,60 @@ Seems to work the same for existing and GTK3.
 
 ### config
 
-Locally patched for existing:
+PR submitted to upstream for python2 only.
+
 Sound not working on Anti-X linux.
+
+~~~log
 dPlatform  : Unable to determine sound header of : [Errno 2] No such file or directory: ''
 Add radio has message:
 /mnt/aviary/home/malmberg/work/d-rats/master/d_rats/config.py:281: GtkWarning: GtkSpinButton: setting an adjustment with non-zero page size is deprecated
   wtree = gtk.glade.XML(p, "addport", "D-RATS")
-
-Looks like Anti-X linux does not have a set of default sounds to use.
-I found some ".oga" files in /usr/share/sounds/freedesktop/stereo that the python code did not recognize.
-Will need to deal with that later.
-Todo: The play button should not be enabled if there is not a path to an existing file.
-If I can find a distro vendor provided package for stock sounds, D-Rats should be able to use those as defaults. 
-
-Originally Crashes for both existing and GTK3.
-
-~~~Log
-  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/config.py", line 41, in <module>
-    from . import config_tips
-  File "d_rats/config_tips.py", line 4, in <module>
-    "latitude" : _("Your current latitude.  Use decimal degrees (DD.DDDDD)\nor D*M'S\".  Use a space for special characters").replace("*", u"\u00B0"),
-NameError: name '_' is not defined
 ~~~
 
-Looks like the internationalization needs to be fixed in several places to meet GNU recommendations.
+Looks like Anti-X linux does not have a set of default sounds to use.
 
-On locally patched gtk3, it is flooding the log with "AAACK: No _widget in revert".
+I found some ".oga" files in /usr/share/sounds/freedesktop/stereo that the python code did not recognize.
+
+#### TODO:
+
+* The play button should not be enabled if there is not a path to an existing file.
+* If I can find a distro vendor provided package for stock sounds, D-Rats should be able to use those as defaults. 
+
+#### GTK3 issues:
+
 For paths, the "..." trips "TypeError dialog can not be used to creat instances of a subclass FileChooserDialog"
+
 For Appearance, Changing color gives a Deprecation Warning: Gtk.ColorButton.get_color is deprecated, and Gdk.Color.to_string is deprecated.
+
 In Chat, selecting a font, DeprecationWarning: Gtk.FontButton.get_font_name is deprecated
-Testing sounds not working on Anti-X Linux.
-Add Radio failed in line 299 prompt for port: gi.repository.GLib.Error: gtk-builder-error-quark: /mnt/aviary/home/malmberg/work/d-rats/D-Rats/ui/addport.glade:26:63 Invalid property: GtkComboBox.items (11)
-Adding a TCP/IP gateway:
+
+Add Radio failed:
+
+~~~log
+in line 299 prompt for port: gi.repository.GLib.Error: gtk-builder-error-quark: /mnt/aviary/home/malmberg/work/d-rats/D-Rats/ui/addport.glade:26:63 Invalid property: GtkComboBox.items (11)
+~~~
+
+Adding a TCP/IP gateway failed:
+
+~~~log
 /mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/config.py:1470: PyGTKDeprecationWarning: The "buttons" argument must be a Gtk.ButtonsType enum value. Please use the "add_buttons" method for adding buttons. See: https://wiki.gnome.org/PyGObject/InitializerDeprecations
   field_dialog = inputdialog.FieldDialog()
-E-mail accounts add: /mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/config.py:1470: PyGTKDeprecationWarning: The "buttons" argument must be a Gtk.ButtonsType enum value. Please use the "add_buttons" method for adding buttons. See: https://wiki.gnome.org/PyGObject/InitializerDeprecations
+~~~
+
+E-mail accounts add has log noise:
+
+~~~log
+/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/config.py:1470: PyGTKDeprecationWarning: The "buttons" argument must be a Gtk.ButtonsType enum value. Please use the "add_buttons" method for adding buttons. See: https://wiki.gnome.org/PyGObject/InitializerDeprecations
   field_dialog = inputdialog.FieldDialog()
-E-mail access add: /mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/config.py:1470: PyGTKDeprecationWarning: The "buttons" argument must be a Gtk.ButtonsType enum value. Please use the "add_buttons" method for adding buttons. See: https://wiki.gnome.org/PyGObject/InitializerDeprecations
+~~~
+
+E-mail access add has log noise:
+
+~~~log
+/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/config.py:1470: PyGTKDeprecationWarning: The "buttons" argument must be a Gtk.ButtonsType enum value. Please use the "add_buttons" method for adding buttons. See: https://wiki.gnome.org/PyGObject/InitializerDeprecations
   field_dialog = inputdialog.FieldDialog()
+~~~
 
 ### transport
 
