@@ -353,15 +353,7 @@ NameError: name 'Form' is not defined
 
 ### ax25
 
-Crashes for existing code and GTK3
-
-~~~log
-  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/ax25.py", line 60, in <module>
-    hexprintlog(data)
-NameError: name 'hexprintlog' is not defined
-~~~
-
-Locally patched for both python2 and python3.  Patch for dplatform.py needed.
+Now working for upstream and my local fork.
 
 ### emailgw
 
@@ -387,6 +379,8 @@ Crashes
 NameError: name '_' is not defined
 ~~~
 
+Locally 
+
 ### geocode_ui
 
 Crashes
@@ -396,6 +390,8 @@ Crashes
     lab = gtk.Label(_("Enter an address, postal code, or intersection") +\
 NameError: global name '_' is not defined
 ~~~
+
+Locally patched not to crash, but it still is not doing any useful tests.
 
 ### formbuilder
 
