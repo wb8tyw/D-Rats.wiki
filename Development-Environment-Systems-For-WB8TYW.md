@@ -65,5 +65,4 @@ I originally used this adapter, but discovered that when the D-rats program was 
 
 These are QinHeng Electronics HL-340 USB Serial adapter.
 
-The Icom 91AD configuration program will not communicate with it.
-The Anti-X Linux does not have a working driver for it.
+The Icom 91AD configuration program will not communicate with it on Windows.
