@@ -35,6 +35,7 @@ Also wondering if d-rats would run in the Cygwin environment.
 * python-greenlet
 * python-ipykernel
 * python-gi-cairo
+* python-geopy (Plan to replace bundled copy)
 
 Tools for building Debian packages in a chroot.
 Eventually tools for building rpm packages in a mock
