@@ -92,6 +92,8 @@ The GtkComboBoxEntry class no longer exists.   I had to comment out the "child" 
 In the Glade UIL, I also changed all the HBox and VBox instances to just Box as HBox and VBox have both been deprecated.
 A Box directly replaces a Hbox.  A VBox is a Box with a vertical orientation explicitly set.
 
+The import "six*" is for backwards compatibility for python2 from python3.  Once this is ported to python3, then the use of python2 compatibility hacks can be removed to make the code more understandable.
+
 ## Internationalization
 
 It looks like D-rats was partially setup for internationalization.  Many of the text constants are wrapped with "_()" functions, and pylint is complaining about them
@@ -142,6 +144,28 @@ need to convert the an 8 bit integer to a 'byte' type do we need to use the
 Until we get some documentation of the protocol over the wire so that we can determine
 what is sent binary and what is intended to be Unicode text, I think this is the best that
 we can do.
+
+## Pylint
+
+There seems to be some attempt in the past for pylint filtering.
+I have my Visual Studio Code set up to highlight pylint issues.
+
+The GTK 3 modules need exclusions from pylint as they are totally incompatible.
+
+I have tried to setup a pylintrc for the issues caused by GTK-3.
+
+For python3 almost all variables must be 3 characters.
+
+D-Rats is also using variables that override Python 3 built in names.
+
+I am trying to correct the pylint issues as I go along, mainly for the GTK 3 port and Python 3 port.
+
+I am trying to make all lines A maximum of 80 characters if I have to reformat a block.
+
+No new code should require pylint disables of broad-except, and bare-except.
+Code that handles exceptions should only handle expected exceptions.
+
+The multithreaded nature of D-rats makes it hard to trace down a fix an exception that is caused by a coding error, or a change in an API when broad-except and bare-except are caught.
 
 ## Alternate fork found.
 
@@ -323,13 +347,7 @@ E-mail access add has log noise:
 
 ### transport
 
-Crashes for existing code and GKT3
-
-~~~log
-  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/transport.py", line 281, in worker
-    if not self.pipe.is_connected():
-AttributeError: 'TestPipe' object has no attribute 'is_connected'
-~~~
+Now working for Python 2 and Python 3 for the port and the upstream.
 
 ### image
 
@@ -343,13 +361,10 @@ TypeError: send_image() takes at least 1 argument (0 given)
 
 ### formgui
 
-Crashes for existing code and GTK3
+Fixed for python2 on upstream.
 
-~~~log
-  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/formgui.py", line 1263, in <module>
-    form = Form("Form", xml)
-NameError: name 'Form' is not defined
-~~~
+Much work will be needed to get this to work with Python3.
+Because of requirements of Python 3 to use GTK 3, once converted it will not work for python 2.
 
 ### ax25
 
@@ -357,15 +372,16 @@ Now working for upstream and my local fork.
 
 ### emailgw
 
-Crashes
+Patched locally to not crash for upstream for python2, but not actually testing anything.
 
-~~~log
-  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/emailgw.py", line 47, in <module>
-    from .ui import main_events
-  File "d_rats/ui/main_events.py", line 49, in <module>
-    FILTER_HINT = _("Enter filter text")
-NameError: name '_' is not defined
-~~~
+It fails on python3.   The first issue is that it imports 'rfc822'.
+The rfc822 import has been deprecated since version 2.3.  The email package is listed as a replacement.
+
+The module is already doing a import of e-mail.
+
+
+
+
 
 ### mailsrv
 
