@@ -290,8 +290,6 @@ Seems to work the same for existing and GTK3.
 
 ### config
 
-PR submitted to upstream for python2 only.
-
 Sound not working on Anti-X linux.
 
 ~~~log
@@ -307,6 +305,7 @@ I found some ".oga" files in /usr/share/sounds/freedesktop/stereo that the pytho
 
 #### TODO:
 
+* The Config() init function takes a mandatory parameter that is not used.
 * The play button should not be enabled if there is not a path to an existing file.
 * If I can find a distro vendor provided package for stock sounds, D-Rats should be able to use those as defaults. 
 
@@ -379,35 +378,24 @@ The rfc822 import has been deprecated since version 2.3.  The email package is l
 
 The module is already doing a import of e-mail.
 
-
-
-
-
 ### mailsrv
 
-Crashes
-
-~~~log
-  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/emailgw.py", line 47, in <module>
-    from .ui import main_events
-  File "d_rats/ui/main_events.py", line 49, in <module>
-    FILTER_HINT = _("Enter filter text")
-NameError: name '_' is not defined
-~~~
-
-Locally 
+Locally fixed, just starts what it claims to be POP3 server.
+Currently no idea on how to test.
 
 ### geocode_ui
 
-Crashes
+Locally patched not to crash.
 
-~~~log
-  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/geocode_ui.py", line 76, in make_address_entry_page
-    lab = gtk.Label(_("Enter an address, postal code, or intersection") +\
-NameError: global name '_' is not defined
-~~~
+Re-coded to use the python-geopy package instead of the bundled geopy.
 
-Locally patched not to crash, but it still is not doing any useful tests.
+Yahoo data source not available anymore.
+
+Changed to use the Nominatim data source.
+
+Nomination requires a attribution in the copyright notice.  Same attribution that is required to use openstreetmap data.
+
+Todo: Needs HTTP agent information from version.py.  Looks like this could be done better.
 
 ### formbuilder
 
@@ -438,7 +426,9 @@ Existing code tries same connection as the AGW connection and fails.
 
 ### mapdisplay
 
-Existing code fails.  Similar messages to the others about "_" not being defined.
+Submitted fix to upstream for python2.
+
+The set_marker method referenced by the test no longer exists.
 
 ### dplatform
 
