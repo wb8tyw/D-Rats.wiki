@@ -350,13 +350,11 @@ Now working for Python 2 and Python 3 for the port and the upstream.
 
 ### image
 
-Crashes for existing code and GTK3
+PR submitted with fixes to upstream.
 
-~~~log
-  File "/mnt/aviary/home/malmberg/work/d-rats/master/d_rats/image.py", line 147, in <module>
-    print(send_image())
-TypeError: send_image() takes at least 1 argument (0 given)
-~~~
+The older PIL python library seems to have been replaced with Pillow.
+
+Added support for PNG files and possibly GIF files.
 
 ### formgui
 
@@ -385,7 +383,7 @@ Currently no idea on how to test.
 
 ### geocode_ui
 
-Locally patched not to crash.
+Fixes submitted to upstream.
 
 Re-coded to use the python-geopy package instead of the bundled geopy.
 
