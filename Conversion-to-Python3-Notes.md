@@ -495,9 +495,7 @@ I have disabled this check for now as it is flooding the console so that I do no
 
 ### version.py WEBSITE is blank.
 
-~~~python
-WEBSITE = "https://groups.io/g/d-rats"
-~~~
+Now fixed in the upstream.
 
 ### conntest.py sendping bug
 The sendping for one of the tests is missing 'port' as a second parameter.
