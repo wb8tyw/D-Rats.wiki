@@ -36,11 +36,23 @@ The import is replaced with lxml.
 
 lxml is supposed to be simpler to use and better documented.
 
-I am having trouble finding documentation for what the libxml2 actually do, but finally think I have figured things out.
+I am having trouble finding documentation for what the some of the libxml2 actually do, but finally think I have figured things out.
+
+Affected modules are
+* d-rats.py
+* d-rats/wu.py
+* d-rats/map_sources.py
+* d-rats/cap.py
+* d-rats/mainwindow.py
 
 ~~~python
 # from lxml import etree
 ~~~
+
+#### libxml2 debugMemory dumpMemory, memoryUsed
+
+These functions are not available, and there does not appear to be any replacements for them.
+So that will remove libxml2 code from d-rats.py and mainwindow.py.
 
 #### libxml2 parseMemory
 
