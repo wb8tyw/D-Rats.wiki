@@ -1,5 +1,174 @@
 # Conversion to Python3 Notes
 
+## Modules changed from python 2
+
+### Pylint and Python coding standards
+
+Python 3 has a more restrictive variable naming convention.
+All variables and function names are wanted to be at least 3 characters in lenght.
+
+Also a number of names are now reserved for built-ins.
+
+This just seems to cause noise when running pylint.
+
+### geopy and geocoding
+
+Geocoding is conversion of Geographic postal/street address information to latitude and longitude coordinates.
+
+D-Rats used a bundled older geopy package do use a Yahoo geocoding service.
+That data service is not available any more.
+
+Using a newer free geocoding service appears to need a newer geocoding module.
+Re-coded to use the python-geopy package instead of the bundled geopy.
+
+Note free geocoding services can block a source for making repeated queries for the same information and making too many 
+queries in a period of time.
+
+Caching is recommended to avoid this blocking.
+
+D-rats does not appear to be making automated queries, The interface is only apparently used by the GUI.
+But this should be noted in case someone decides to automate something in the future.
+
+
+### libxml2 and libxslt have been replaced by lxml.
+
+The import is replaced with lxml.
+
+lxml is supposed to be simpler to use and better documented.
+
+I am having trouble finding documentation for what the libxml2 actually do, but finally think I have figured things out.
+
+~~~python
+# from lxml import etree
+~~~
+
+#### libxml2 parseMemory
+
+~~~diff
+-        doc = libxml2.parseMemory(formxml, len(formxml))
+-        doc.saveFile(outfile)
+-        doc.freeDoc()
++        doc = etree.fromstring(formxml)
++        doc.write(outfile, pretty_print=True)
+~~~
+
+#### libxml2 parseFile and libxslt parseStyle
+
+~~~diff
+-        styledoc = libxml2.parseFile(self.xslpath)
+-        style = libxslt.parseStylesheetDoc(styledoc)
+-        result = style.applyStylesheet(doc, None)
+-        style.saveResultToFilename(outfile, result, 0)
++        styledoc = etree.parse(self.xslpath)
++        style_sheet = etree.XSLT(styledoc)
++        result = style_sheet(doc)
++        result.write(outfile, pretty_print=True)
+~~~
+
+~~~diff
+-        file_handle = open(self._filename)
+-        data = file_handle.read()
+-        file_handle.close()
+-        self.doc = libxml2.parseMemory(data, len(data))
++        self.doc = etree.parse(self._filename)
+~~~
+
+~~~diff
+-        return style.saveResultToString(result)
++        return etree.tostring(result, pretty_print=True).decode()
+~~~
+
+#### libxlm2 freeDoc not used
+
+~~~diff
+-    def __del__(self):
+-        self.doc.freeDoc()
+~~~
+
+#### libxml2 addContent
+
+~~~diff
+-            self.node.addContent(value)
++            self.node.text =value
+~~~
+
+#### libxml children property and getContent
+
+~~~diff
+-        if node.children:
+-            text = xml_unescape(node.getContent().strip())
++        if node.getchildren():
++            text = xml_unescape(node.text.strip())
+~~~
+
+#### Look up of node properties and attributes
+
+This is more complex under lxml
+
+~~~diff
+-        widget_type = node.prop("type")
++        widget_type = None
++        for attrib, value in node.items():
++            if attrib == 'type':
++                widget_type = value
++                break
+~~~
+
+~~~diff
+-        self.ident = field.prop("id")
++        for attrib, value in field.items():
++            if attrib == 'id':
++                self.ident = value
+~~~
+
+Property "name" is now "tag".
+
+~~~diff
+-        child = node.children
++        children = node.getchildren()
+ 
+-        while child:
+-            if child.name == "caption":
++        for child in children:
++            if child.tag == "caption":
+                 cap_node = child
+-            elif child.name == "entry":
++            elif child.tag == "entry":
+                 ent_node = child
+~~~
+
+#### libxml2 xpath NewContext not used.
+
+~~~diff
+-        ctx = doc.xpathNewContext()
+-        forms = ctx.xpathEval("//form")
++        forms = doc.xpath("//form")
+         if len(forms) != 1:
+             raise Exception("%i forms in document" % len(forms))
+-        form = forms[0]
++        for attrib, value in forms[0].items():
++            if attrib == 'id':
++                self.ident = value
+-        ctx.xpathFreeContext()
+
+~~~
+
+### UserDict import is not available.
+
+Stackoverflow says UserDict has been moved to "collections".
+
+This affects sessions/files.py module.
+
+
+### six
+
+Six it apparently a tool to hide the differences if python 2 to python 3 conversion.
+
+This can be left in place for now, but after the convertion to python3, the six routines should be replaced by python 3 modules.
+
+
+### GTK-3 
+
 So far this is mainly a conversion from gtk2 to gtk3.
 
 Which should also work on Python 2 once it is done.
