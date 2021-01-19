@@ -171,12 +171,19 @@ Stackoverflow says UserDict has been moved to "collections".
 
 This affects sessions/files.py module.
 
+### optparse is deprecated.
+
+Still seems to be able to be used, so later on the list of things to do.
+
+### hashlib
+
+Do we still need the utils ExternalHash md5 hack?
 
 ### six
 
 Six it apparently a tool to hide the differences if python 2 to python 3 conversion.
 
-This can be left in place for now, but after the convertion to python3, the six routines should be replaced by python 3 modules.
+This can be left in place for now, but after the conversion to python3, the six routines should be replaced by python 3 modules.
 
 
 ### GTK-3 
