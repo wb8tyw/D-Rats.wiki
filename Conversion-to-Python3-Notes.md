@@ -38,6 +38,8 @@ lxml is supposed to be simpler to use and better documented.
 
 I am having trouble finding documentation for what the some of the libxml2 actually do, but finally think I have figured things out.
 
+[Programtalk.com lxml example](https://programtalk.com/python-examples/lxml.etree.parse/?ipage=3)
+
 Affected modules are
 * d-rats.py
 * d-rats/wu.py
@@ -150,6 +152,15 @@ Property "name" is now "tag".
 ~~~
 
 #### libxml2 xpath NewContext not used.
+
+Namespaces are a dict:
+
+~~~diff
+-ctx.xpathRegisterNS("georss", "http://www.georss.org/georss")
++namespaces = {'georss': 'http://www.georss.org/georss'}
++items = doc.xpath(nodespec, namespaces=namespaces)
+~~~
+
 
 ~~~diff
 -        ctx = doc.xpathNewContext()
