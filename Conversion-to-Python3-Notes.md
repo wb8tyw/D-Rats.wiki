@@ -11,6 +11,15 @@ Also a number of names are now reserved for built-ins.
 
 This just seems to cause noise when running pylint.
 
+### Common Alert Protocol messages
+
+It looks like d-rats is configuredto use CAP V1.1 messages.
+See https://alerts.weather.gov
+
+It looks like CAP V1.2 may need an access for application, but the link from the above page does not work.
+The alternative may be ATOM format.
+
+
 ### geopy and geocoding
 
 Geocoding is conversion of Geographic postal/street address information to latitude and longitude coordinates.
