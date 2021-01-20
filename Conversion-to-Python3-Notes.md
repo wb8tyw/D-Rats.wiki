@@ -44,7 +44,7 @@ Affected modules are
 * d-rats.py
 * d-rats/wu.py
 * d-rats/map_sources.py
-* d-rats/cap.py
+* d-rats/cap.py   - Note unit-test URL returns a 302 error.  Document could not be found.
 * d-rats/mainwindow.py
 
 ~~~python
