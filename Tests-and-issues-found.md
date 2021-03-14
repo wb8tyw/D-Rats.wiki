@@ -43,3 +43,34 @@ Traceback (most recent call last):
 `
 
 # General look and feel
+
+### Toolbars missing icons and text
+
+## Extra log messages that should be looked at
+
+### Qst: QSTWeatherWU class retired in log
+
+Probably needs to just be removed from the code.
+
+### Mainapp: Unable to load translation for en:
+   ([Errno 2] No translation file found for domain: 'D-RATS')
+
+### Adding local file
+These may be part of my debugging
+
+### Right click on station fails
+TypeError: popup() takes exactly 7 arguments (6 given)
+
+
+`
+03/13/2021 20:07:03 Mainchat   : apply_filters display: <Gtk.TextView object at 0x7f9119997140 (GtkTextView at 0x5578a16e3af0)> 
+----------------------------
+<class 'gi.overrides.Gtk.Menu'>
+Traceback (most recent call last):
+  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/ui/main_stations.py", line 352, in _mouse_cb
+    menu.popup(None, None, None, event.button, event.time)
+TypeError: popup() takes exactly 7 arguments (6 given)
+03/13/2021 20:07:12 Mainapp    : Saving config...
+portname='coyote1'
+<type 'tuple'>
+`
