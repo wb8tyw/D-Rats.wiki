@@ -14,6 +14,48 @@ If anything else shows up, that is a bug.
 
 For this pass, I am just trying to silence the pylint warnings, either with quick fixes, or supressions.
 
+# Bugs being chased down
+
+## Generic Exceptions
+
+`
+03/14/2021 15:20:50 Sessionmgr : Received block 0:2 for session `chat'
+03/14/2021 15:20:50 x CommGeneric Exception <class 'socket.error'> [Errno 11] Resource temporarily unavailable
+03/14/2021 15:20:50 Transport  : Got a block: DDT2+: 0:1:5 WB8TYW-1->CQCQCQ (1On
+`
+## popup method now takes an additional parameter.
+Locally fixed in main_station.  Need to fix in other places.
+
+## Outgoing request for position timed out - stack trace on D-rats - another bytearray issue as below
+
+## Incoming request for position got a stack trace
+
+So does Get Version
+
+rpc.py needs to handle bytearray.  Fix submited to upstream.
+
+`
+PCPositionReportstWB8TYW-2...[29])
+03/14/2021 15:29:45 Transport  : Failed to process block: (%s) unhashable type: 'bytearray'
+03/14/2021 15:29:45 Utils      :-- Exception: --
+Traceback (most recent call last):
+  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/transport.py", line 229, in parse_blocks
+    self._handle_frame(frame)
+  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/transport.py", line 202, in _handle_frame
+    self.inhandler(frame)
+  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/sessionmgr.py", line 203, in incoming
+    session.handler(frame)
+  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/sessions/rpc.py", line 280, in incoming_data
+    job = self.__decode_rpccall(frame)
+  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/sessions/rpc.py", line 238, in __decode_rpccall
+    job.unpack(args)
+  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/sessions/rpc.py", line 109, in unpack
+    self._args = decode_dict(raw)
+  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/sessions/rpc.py", line 71, in decode_dict
+    result[k] = v
+TypeError: unhashable type: 'bytearray'
+`
+
 ## Shutdown traceback bug
 This may be timing related.  Have not been able to make much sense of the dump.
 Not sure how repeatable it is.
@@ -42,11 +84,16 @@ Traceback (most recent call last):
 
 `
 
+
 # General look and feel
 
-### Toolbars missing icons and text
+## Toolbars missing icons and text
 
 ## Extra log messages that should be looked at
+
+### Msgrouting : Running routing loop
+Probably something I added for debug
+
 
 ### Qst: QSTWeatherWU class retired in log
 
