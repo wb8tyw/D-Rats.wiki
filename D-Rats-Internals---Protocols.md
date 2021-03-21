@@ -27,10 +27,21 @@ The header is the first 23 bytes of of the frame.  The payload is the rest of th
 
 If a call sign is less than 8 characters, it is padded to fill the space with the "~" tilde character.
 
-Frame types:
-* 1   - Used in Test frame
+Frame types: (Some from sessions/chat.py)
+* 0   - T_DEF
+* 1   - T_PING_REQ - Ping request (Used in Test frame)
+* 2   - T_PING_RSP - Ping response
+* 3   - T_PING_ERS - Ping error status?
+* 4   - T_STATUS   - Status frame
 * 8   - Used in Test frame
 * 254 - Apparently a warm up frame.
+
+For a station status frame, the first byte of the message is an ASCII station status value.
+* '0' - Unknown
+* '1' - Online
+* '2' - Unattended
+* '9' - Offline
+
 
 ## Yencode
 
