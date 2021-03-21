@@ -16,6 +16,15 @@ For this pass, I am just trying to silence the pylint warnings, either with quic
 
 # Bugs being chased down
 
+## bytearray issues.
+
+### Chat
+Submitted fix upstream for chat status issues.
+
+### Files
+Testing files transfer for bytearray issues.
+Submitted bytearray fix to upstream.
+
 ## Generic Exceptions
 
 `
@@ -34,26 +43,20 @@ So does Get Version
 
 rpc.py needs to handle bytearray.  Fix submited to upstream.
 
+## Remote file connected to self allowed, does not work
+If you connect to your self as a remote file it appears to freeze until you disconnect.
+
+Existing bug/feature to be dealt with later.
+
 `
-PCPositionReportstWB8TYW-2...[29])
-03/14/2021 15:29:45 Transport  : Failed to process block: (%s) unhashable type: 'bytearray'
-03/14/2021 15:29:45 Utils      :-- Exception: --
-Traceback (most recent call last):
-  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/transport.py", line 229, in parse_blocks
-    self._handle_frame(frame)
-  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/transport.py", line 202, in _handle_frame
-    self.inhandler(frame)
-  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/sessionmgr.py", line 203, in incoming
-    session.handler(frame)
-  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/sessions/rpc.py", line 280, in incoming_data
-    job = self.__decode_rpccall(frame)
-  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/sessions/rpc.py", line 238, in __decode_rpccall
-    job.unpack(args)
-  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/sessions/rpc.py", line 109, in unpack
-    self._args = decode_dict(raw)
-  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/sessions/rpc.py", line 71, in decode_dict
-    result[k] = v
-TypeError: unhashable type: 'bytearray'
+03/21/2021 14:56:26 RPC        : Sending job `File list request' to WB8TYW-1
+03/21/2021 14:56:26 RPC        : Job sent
+03/21/2021 14:56:26 Transport  : Waiting 1.1 sec before transmitting
+03/21/2021 14:56:27 Transport  : Sending block: DDT2+: 1:2:0 WB8TYW-1->WB8TYW-1 (RPCFileListJob...[15])
+03/21/2021 14:56:27 Transport  : Got a block: DDT2+: 1:2:0 WB8TYW-1->WB8TYW-1 (RPCFileListJob...[15])
+03/21/2021 14:56:27 Sessionmgr : Received looped frame
+03/21/2021 14:56:57 RPC        : Cancelling job 1 due to timeout
+03/21/2021 14:56:57 Mainfiles   : Incomplete job
 `
 
 ## Shutdown traceback bug
@@ -92,7 +95,8 @@ Traceback (most recent call last):
 ## Extra log messages that should be looked at
 
 ### Msgrouting : Running routing loop
-Probably something I added for debug
+This just generates log noise and should be removed.
+
 
 
 ### Qst: QSTWeatherWU class retired in log
@@ -108,16 +112,4 @@ These may be part of my debugging
 ### Right click on station fails
 TypeError: popup() takes exactly 7 arguments (6 given)
 
-
-`
-03/13/2021 20:07:03 Mainchat   : apply_filters display: <Gtk.TextView object at 0x7f9119997140 (GtkTextView at 0x5578a16e3af0)> 
-----------------------------
-<class 'gi.overrides.Gtk.Menu'>
-Traceback (most recent call last):
-  File "/mnt/aviary/home/malmberg/work/d-rats/D-Rats/d_rats/ui/main_stations.py", line 352, in _mouse_cb
-    menu.popup(None, None, None, event.button, event.time)
-TypeError: popup() takes exactly 7 arguments (6 given)
-03/13/2021 20:07:12 Mainapp    : Saving config...
-portname='coyote1'
-<type 'tuple'>
-`
+Locally Fixed.  popup on GTK-3 takes one more argument.
