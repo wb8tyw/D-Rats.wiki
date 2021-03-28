@@ -87,6 +87,29 @@ Traceback (most recent call last):
 
 `
 
+# Apparently existing bugs
+
+## Raise exceptions on data validation from remote systems
+
+This allows remote systems or program bugs to be a DDOS attack.
+These items should be logged or flagged, but not cause D-Rats to pop-up an exception.
+
+### Empty message in inbox or outbox
+
+This triggers the issue.
+
+## Some problems with message locks
+
+Tried to resend a message that failed to be received by a buggy client, and got the
+existing client in apparently an endless loop reporting the message is locked instead
+of reporting a failure and giving up.
+
+## Can not send files/messages to itself.
+
+It seems to give up on files right away.
+
+For messages, on receive it rejects them, but the sender keeps retrying apparently until restarted.
+It keeps the message locked during this.
 
 # General look and feel
 
