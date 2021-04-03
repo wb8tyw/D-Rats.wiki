@@ -111,6 +111,15 @@ It seems to give up on files right away.
 For messages, on receive it rejects them, but the sender keeps retrying apparently until restarted.
 It keeps the message locked during this.
 
+## Not shutting down cleanly.
+
+Getting various errors when d-rats exits.
+The problem seems to be that threads are throwing exceptions on exit.
+It looks like on exit, we need something to signal all the threads to exit cleanly,
+and wait for them to all to end before actually exiting.
+
+The problem apparently 
+
 # General look and feel
 
 ## Toolbars missing icons and text
