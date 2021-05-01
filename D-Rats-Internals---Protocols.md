@@ -59,3 +59,45 @@ Other characters can also be encoded.
 
 Decoding is simply a matter of detecting the equal signs, discarding them and subtracting the offset, and since the computers that run d-rats use two's complement negative numbers, if the result is negative add 256 to it.  The result should fit in 8 bits.
 
+
+# Protocol path
+
+## messages
+
+### High level
+Outgoing
+1. Message gets created in Drafts folder.
+   ui/main_messages.py
+2. Message gets moved from a folder to the OutBox folder or message is directly queued for sending.
+   ui/MainMessages/MessagesTab/_snd_msg()
+     * Requires a filename.
+     * Gets an recipient (string object) for the filename.
+     * Tries to lock message, abort if message is locked.
+     * Emits a get-station-list signal for a ports object which is used to build a stations object
+        * The emit method is from Gobject.
+     * If the recipient is in stations, a remove is done, otherwise an insert is done.
+     * Emits a user-send-form signal.
+     * unlocks the message
+
+3. Something finds the messages in the Outbox folder and attempts to send them.
+4. Once the message is sent it is put in the sent folder.
+
+Incoming:
+1. Something detects an incoming message.
+2. Something starts putting the message in the Inbox folder
+3. Something tells the sender that the message is received.
+
+
+
+Application module
+    transport(pipe, params)
+
+    chunk = transport.get_input
+    
+    parse_blocks:
+       Looks for ddt2 encoded header and decodes it.
+       (blocks without a ddt2 encoded header are not processed by this module)
+       blocks are put in a DDT2EnciodedFrame object.
+
+
+
