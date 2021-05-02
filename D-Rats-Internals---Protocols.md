@@ -93,15 +93,40 @@ Outgoing
    mainapp stores SessionManager objects in an dict of tuples indexed by the radio portname.
    The tuple members are a SessionManager object and a SessionCoordinator object.
    This is setup sometime earlier.
-   This calls the send_file() option for the SessionCoordinator object for the radio port.
+   This calls the send_form(station, filename, sessionname) option for the
+   SessionCoordinator object for the radio port.
  
 5. SessionCoordinator/send_form
    This creates a form.FormTransferSession and starts a thread with it.
+   The filename for the form is added the head of the list
+   A thread is started with sm.start_session(name: name, dest, cls: formTransferSession object)
+   start_session creates a cls(name) object
+   calls _register_session(session, dest, "new,out") to return a session id.
+   Then calls control.new_session(session) and if that fails calls _deregister_session(session id)
+
+7. FormTransferSessionClass inherits from FileTransferSessionClass, which inherits from StatefulSession.
+   StatefulSession inherits from Session.
+
+   new_session creates a frame with a thread object.
+   And starts a loop of up to 10 times.
+      It calls outgoing() which sends the frame on the transport.
+      waits up to 10 seconds for the internal flag to be true.
+      Then clears the internal flag.
+      session.wait_for_state_change(wait_time) 5 seconds for first time, 15 for subsequent times.
+      Get the state of the session.
+         closed: Give up.
+         sync: set wait to 15 and retry
+         else assume good, set state to be "OPEN" return True
+   If not good after 10 tries, set state to close and returns false.
 
 
+   
 
 
-5. Once the message is sent it is put in the sent folder.
+   
+
+
+6. Once the message is sent it is put in the sent folder.
 
 Incoming:
 1. Something detects an incoming message.
