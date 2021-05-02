@@ -73,14 +73,32 @@ Outgoing
      * Requires a filename.
      * Gets an recipient (string object) for the filename.
      * Tries to lock message, abort if message is locked.
-     * Emits a get-station-list signal for a ports object which is used to build a stations object
+     * Emits a get-station-list signal which returns a dictionary of station objects keyed by the radio port.
         * The emit method is from Gobject.
-     * If the recipient is in stations, a remove is done, otherwise an insert is done.
-     * Emits a user-send-form signal.
+     * The station objects are extracted from 
+     * If the recipient is in stations, a remove is done.
+       Then an insert is done to bring it to the front list.
+       This is confusing if recipient is not a station object.
      * unlocks the message
+     * Emits a user-send-form signal (station, port, file_name, "foo")
 
-3. Something finds the messages in the Outbox folder and attempts to send them.
-4. Once the message is sent it is put in the sent folder.
+   msgrouting/MessageRouter/_send_form
+     * Emits a user-send-form signal (call, port, filename, "Foo")
+
+3. Something finds the messages in the Outbox folder and attempts to send them?
+   Still unknown what triggers this.
+
+4. Mainapp/__user_send_form handles the signal from the above.
+   It looks up a SessionManager object for a port name.
+   mainapp stores SessionManager objects in an dict of tuples indexed by the radio portname.
+   The tuple members are a SessionManager object and a SessionCoordinator object.
+   This is setup sometime earlier.
+   This calls the send_file() option for the SessionCoordinator object for the radio port.
+
+
+
+
+5. Once the message is sent it is put in the sent folder.
 
 Incoming:
 1. Something detects an incoming message.
