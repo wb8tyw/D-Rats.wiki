@@ -94,6 +94,9 @@ Outgoing
    The tuple members are a SessionManager object and a SessionCoordinator object.
    This is setup sometime earlier.
    This calls the send_file() option for the SessionCoordinator object for the radio port.
+ 
+5. SessionCoordinator/send_form
+   This creates a form.FormTransferSession and starts a thread with it.
 
 
 
