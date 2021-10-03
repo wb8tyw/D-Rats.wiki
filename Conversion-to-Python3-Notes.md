@@ -696,8 +696,11 @@ The log was being spammed with the default configuration
 11/20/2020 17:04:30 Gps         : Failed to parse DPRS comment: BN  *20 
 ~~~
 
-I am not sure why the default configuration is causing this log noise.
-I have disabled this check for now as it is flooding the console so that I do not see the errors from the port.
+The Default configuration is creating a malformed DPRS comment including a checksum character.
+For existing configurations this needs to be manually fixed in the config settings.
+I think I have modified d-rats to not make this error on new instances.
+But as I update this, I am not finding what I changed.
+
 
 ### version.py WEBSITE is blank.
 
