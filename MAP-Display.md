@@ -1,0 +1,20 @@
+I am having issues converting the Map Display related modules from PyGtk to GTK+.
+
+It looks like the entire internals have changed.
+
+I have got it to the point where it briefly displays the map and then blanks it out.
+But I only get the map, no scale, or anything else.
+
+I was able to fix an existing bug where the refresh did not repaint the map that was flagged by pylint.
+The code is still suffering from unknown resource leaks and what appears to be unresponsive busy loops.
+
+And that is on Python2.  The code does not work at all on Python3 and is emitting deprecation warnings.
+And there seems to be multiple levels of things deprecated, and it looks like GTK4 will deprecate even more.
+Finding clear examples of how to move from deprecated code to new code is hard.
+
+One of the issues is that graphics drawing now requires using a cairo context that is only available in the handler for doing a draw operation.
+
+
+So I have decided to start a redesign / re-write from the ground up as I learn how to do GTK+ programming.
+
+For this, I am going to use the python logging module instead of printlog.
