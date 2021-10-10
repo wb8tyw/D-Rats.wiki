@@ -25,3 +25,26 @@ So for the first step is to make a shell mapwindow module that just has a "hello
 Then make sure that it runs on python2/python3 on Linux and msys2.org mingw packages on Windows 7.
 
 In order to use have the PATH environment setup with msys2, you need to launch the "MSYS2 MinGW 64 bit" bash shell.
+
+## Gettext setup
+
+Found this guide: https://phrase.com/blog/posts/translate-python-gnu-gettext/
+
+However apparently now you need to run the xgetext program to generate the strings.
+So some of the tool names may need to be changed.
+
+This looks like something that will need to be done with a script.
+
+`
+# first time:
+xgettext -d D-RATS -o locale/base.pot -D . *.py
+# Next directory - Because of an odd string in ax25 need to specify a --from-code
+xgettext -d D-RATS -o locale/base.pot -j --from-code ISO-8859-15 d_rats/*.py
+# Repeat for each directory
+# Any warnings probably need to be looked at.
+xgettext -d D-RATS -o locale/base.pot -j -L Glade ui/*.glade
+`
+
+This is as far as I have got for now.
+
+
