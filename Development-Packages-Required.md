@@ -81,29 +81,24 @@ Apparently the install can be scripted, but not going to try that for now.
 
 I downloaded the 64 bit package per the web site above.   This is a tool that is just used to download the pre-built packages and is also an environment for building packages.
 
+The older version I downloaded seemed to have issues.
+
+I wiped it out on October 9th, and installed msys2-x86_64-2021075.exe.
+
 It took a second step of launching the "MSYS2 MSYS" application and running the pacman -Syu command again.
 
-Then run it the pacman -S command to install
+Then run it the pacman -S command to install the packages.
 
-`packman -S aspell aspell6-en`
+I am creating a msys2_packages.sh script to install the packages that I need as I proceed.
 
-`pacman -S mingw64/mingw-w64-x86_64-glade-gtk2`
+Hit a glitch, hopefully temporary: https://github.com/msys2/MINGW-packages/issues/9751
+My other windows system for testing is windows 10, 32 bit so I can not install on it.
 
-`pacman -S mingw32/mingw-w64-x86_64-python2`
+Currently putting in try/except blocks for that issue to try to move on until it is fixed.
 
-`pacman -S mingw-w64-x86_64-python2-pip`
+Older notes:
 
-`pacman -S mingw64/mingw-w64-x86_64-python-pylint`
-
-`pacman -S mingw64/mingw-w64-x86_64-python2-pygtk`
-
-`pacman -S mingw64/mingw-w64-x86_64-python-lxml`
-
-`pacman -S mingw64/mingw-w64-x86_64-python-pyserial`
-
-The above pyserial package only appears to have installed for python3.
-
-`c:/msys64/mingw64/bin/pip2 install pyserial`
+Using the mingw packages for python.
 
 Giving up on Visual Studio Code for IDE debuging.  Will just use the msys shell to run d-rats.
 
