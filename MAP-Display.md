@@ -16,5 +16,12 @@ One of the issues is that graphics drawing now requires using a cairo context th
 
 
 So I have decided to start a redesign / re-write from the ground up as I learn how to do GTK+ programming.
+This work will be done in the https://github.com/wb8tyw/D-Rats/tree/python3_tyw repository.
 
 For this, I am going to use the python logging module instead of printlog.
+
+So for the first step is to make a shell mapwindow module that just has a "hello world" type functionality.
+
+Then make sure that it runs on python2/python3 on Linux and msys2.org mingw packages on Windows 7.
+
+In order to use have the PATH environment setup with msys2, you need to launch the "MSYS2 MinGW 64 bit" bash shell.
