@@ -108,6 +108,13 @@ The error that I got was:
 UnicodeDecodeError: 'ascii' codec can't decode byte 0xc3 in position 43: ordinal not in range(128)
 ```
 
+It turns out that this failure is a bug somewhere in the python2 installed on my test system.
+It is not present in my python3 packages.
+
+While it can be worked around in the code, it does not seem to be worth it.  So at least for the short term, we can put unicode characters in the po files.
+
+
+
 ```base
 pushd locale/it/LC_MESSAGES
 msgfmt -o D-RATS.mo D-RATS
