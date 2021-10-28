@@ -16,11 +16,11 @@ the grid.attach from the table.attach as below.
             grid.attach(label, 0, row, 1, 2)
             #              w    l  r  t    b      x opt
             # table.attach(lab, 0, 1, row, row+1, Gtk.AttachOptions.SHRINK)
-...
+   ...
             grid.attach(spin_button, 1, row, 2, 2)
             # table.attach(val, 1, 2, row, row+1, Gtk.AttachOptions.SHRINK)
 
-`
+```
 That did not work well.   All the rows ended up pretty much overlaid and unreadable.
 By some trial and error, I determined that adding "grid.set_row_spacing(30)" made things look readable.
 
@@ -70,7 +70,7 @@ I am sure that there must be a better way, but this is what I ended up with:
 
             row += 1
         return grid
-`
+```
 ## formgui.py
 
 The conntest.py seemed simple enough, but it turns out setting the grid spacing only works if you have a table where
