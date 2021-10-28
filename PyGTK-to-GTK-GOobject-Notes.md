@@ -11,7 +11,7 @@ First place to try to convert was conntest.py.
 The online articles suggested that all I really needed to do was change the parameters to
 the grid.attach from the table.attach as below.
 
-`
+```python
             #           w    l  t    r-l+1  b - t + 1
             grid.attach(label, 0, row, 1, 2)
             #              w    l  r  t    b      x opt
@@ -22,7 +22,7 @@ the grid.attach from the table.attach as below.
 
 `
 That did not work well.   All the rows ended up pretty much overlaid and unreadable.
-By some trial and error, I determined that adding `grid.set_row_spacing(30)` made things look readable.
+By some trial and error, I determined that adding "grid.set_row_spacing(30)" made things look readable.
 
 Some more investigation showed that the height of a spin_button for me was 27, which is why it worked.
 
@@ -31,7 +31,7 @@ But that is also a problem, as that height is determined by the current font tha
 So the solution seems to be to set the spacing based on the size of the widgets in the grid, something that Gtk.Table is able to do for you.
 
 I am sure that there must be a better way, but this is what I ended up with:
-`
+```python
         height = 0
         grid = Gtk.Grid()
         grid.set_column_spacing(3)
@@ -80,7 +80,7 @@ I still have not figured out a solution for this.
 
 So far it looks like I have to do a lot of calculations to determine which row and column to attach a widget to in order to keep them from overlapping.   Setting the row and column spacing more than 1 when doing that seems to really distort the output.
 
-`
+```python
         grid = Gtk.Grid.new()
         grid.set_row_spacing(1)
         grid.set_column_spacing(1)
@@ -114,11 +114,13 @@ So far it looks like I have to do a lot of calculations to determine which row a
         label_width = max(src_label_width, dst_label_width)
         grid.attach(src_label, 0, 0, label_width, 2)
 
-`
+```
 This does not quite work with text input boxes that Gtk.Table would expand to fill the window.
 Instead I get a small entry box.
 
 So this part is still a work in progress.
+
+And testing it with anything other than e-mail.xml on my test fork is crashing.
 
 ## config.py
 
