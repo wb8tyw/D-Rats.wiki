@@ -1,3 +1,47 @@
+# Warning: assertion 'G_VALUE_HOLDS_DOUBLE (value)' failed
+
+This is a message that pops up as soon as a spinbutton widget is touched.
+
+```text
+/usr/lib/python3/dist-packages/gi/overrides/Gtk.py:1641: Warning: g_value_get_double: assertion 'G_VALUE_HOLDS_DOUBLE (value)' failed
+  return _Gtk_main(*args, **kwargs)
+```
+
+Not very useful.  Shows up a bit as as problem reports where it states that the code was fixed to prevent it, but
+I could not find any links to what was changed to fix it.
+
+Finally compared the python GObject gtk spinbutton example with the original code.
+
+old code:
+
+```python
+        def set_value(spin, scrolltype, name):
+            self.__values[name] = spin.get_value()
+            return False
+
+            adj = gtk.Adjustment(s, i, u, i)
+            val = gtk.SpinButton(adj, digits=0)
+            val.connect("input", set_value, l)
+```
+
+We need to connect up the "value-changed" signal to the set_value callback routine.
+I changed to use the get_value_as_int method since we want only integer values.
+Also used the internally created adjustment widget.
+
+```python
+        def set_value(spin_button, name):
+            self.__values[name] = spin_button.get_value_as_int()
+            return False
+
+            spin_button = Gtk.SpinButton.new_with_range(increment,
+                                                        max_value,
+                                                        increment)
+            spin_button.set_digits(0)
+            spin_button.set_value(start_value)
+            spin_button.connect("value-changed", set_value, name)
+            spin_button.show()
+```
+
 # Gtk.Table is deprecated for Gtk.Grid
 
 This is turning out to be a challenge, and and sure there is probably a better way than what I am doing.
@@ -31,6 +75,10 @@ But that is also a problem, as that height is determined by the current font tha
 So the solution seems to be to set the spacing based on the size of the widgets in the grid, something that Gtk.Table is able to do for you.
 
 I am sure that there must be a better way, but this is what I ended up with:
+
+For this case because the items in the rows were different heights, I had to specify the height for each of the
+items.   The additional columns in a row work with attach_next_to method.
+
 ```python
         height = 0
         grid = Gtk.Grid()
@@ -40,9 +88,6 @@ I am sure that there must be a better way, but this is what I ended up with:
             label = Gtk.Label.new(name + ":")
             label.show()
             if not height:
-                label_height = max(label.get_preferred_height())
-            #           w    l  t    r-l+1  b - t + 1
-            grid.attach(label, 0, row, 1, 2)
             #              w    l  r  t    b      x opt
             # table.attach(lab, 0, 1, row, row+1, Gtk.AttachOptions.SHRINK)
 
@@ -54,27 +99,90 @@ I am sure that there must be a better way, but this is what I ended up with:
             spin_button.connect("value-changed", set_value, name)
             spin_button.show()
             if not height:
+                label_height = max(label.get_preferred_height())
                 sb_height = max(spin_button.get_preferred_height())
                 height = max(label_height, sb_height)
-                # Row spacing of the widgets appears to be based on font
-                # that is being rendered, so we need to look it up and
-                # then add one more to make it look good.
-                # This seems to work only when all rows will be the same
-                # height.
-                grid.set_row_spacing(height + 1)
 
-            grid.attach(spin_button, 1, row, 2, 2)
+            #           w    l  t    r-l+1  b - t + 1
+            grid.attach(label, 0, row, 1, height)
+            grid.attach_next_to(spin_button, label, Gtk.PositionType.RIGHT,
+                                1, height)
             # table.attach(val, 1, 2, row, row+1, Gtk.AttachOptions.SHRINK)
 
             set_value(spin_button, name)
 
-            row += 1
+            row += height
         return grid
 ```
+
+For this stats table, everything was labels, so the width was the same, so I could set the grid spacing and
+just use grid coordinates for the attachment.
+
+```python
+        grid = Gtk.Grid()
+        # table = Gtk.Table.new(3, 4, False)
+
+        col = 0
+        row = 0
+        height = 0
+        width = 0
+        for i in ["", _("Sent"), _("Received"), _("Total")]:
+            label = Gtk.Label.new(i)
+
+            label.show()
+            if not height:
+                height = max(label.get_preferred_height())
+                grid.set_row_spacing(height)
+            label_width = (max(label.get_preferred_width()))
+            width = (max(width, label_width))
+
+            #           w    l    t  r-l+1  b - t + 1
+            grid.attach(label, col, 0, 2, 2)
+            #              w   l     r     t   b
+            # table.attach(lab, col, col+1, 0, 1)
+            col += 1
+
+        label = Gtk.Label.new(_("Packets"))
+        label.show()
+        label_width = (max(label.get_preferred_width()))
+        width = (max(width, label_width))
+
+        grid.attach(label, 0, 1, 2, 2)
+        # table.attach(lab, 0, 1, 1, 2)
+
+        label = Gtk.Label.new(_("Bytes"))
+        label.show()
+        label_width = (max(label.get_preferred_width()))
+        width = (max(width, label_width))
+        grid.set_column_spacing(width + 2)
+        grid.attach(label, 0, 2, 2, 2)
+        # table.attach(lab, 0, 1, 2, 3)
+
+        self.__stats_vals = {}
+
+        spec = [("ps", "pr", "pt"),
+                ("bs", "br", "bt")]
+
+        _row = 1
+        for row in spec:
+            _col = 1
+            for col in row:
+                lab = Gtk.Label.new()
+                lab.show()
+                self.__stats_vals[col] = lab
+                grid.attach(lab, _col, _row, 2, 2)
+                #table.attach(lab, _col, _col+1, _row, _row+1)
+                _col += 1
+            _row += 1
+
+        grid.show()
+```
+
+
 ## formgui.py
 
 The conntest.py seemed simple enough, but it turns out setting the grid spacing only works if you have a table where
-all your rows and columns are uniform.   Not the case for formgui.
+all your rows or columns are uniform.   Not the case for formgui.
 
 I still have not figured out a solution for this.
 
@@ -124,6 +232,8 @@ And testing it with anything other than e-mail.xml on my test fork is crashing.
 
 ## config.py
 
-Still have not got to this.  Hoping that it will be more like conntest.py
+Config.py turned out to be a lot like ui/conntest.py.
 
- 
+The display on AntiX-linux and msys2-windows are different for the lists of items like radio ports that are initially empty.  On AntiX-linux, a blank row where the table would be is  until at least one item is present, and then it shows up with titles.   On msys2-windows, the title is displayed.
+
+Currently I do not know why that is different. 
