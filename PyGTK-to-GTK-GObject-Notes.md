@@ -204,21 +204,131 @@ just use grid coordinates for the attachment.
 The conntest.py seemed simple enough, but it turns out setting the grid spacing only works if you have a table where
 all your rows or columns are uniform.   Not the case for formgui.
 
-Turns out that I have conntest.py somewhat wrong, but have formgui.py finally worked out.
-will update this section later.
+Turns out that I have conntest.py and config.py somewhat wrong, but have formgui.py finally worked out.
+will update that section later.
 
 I do not need the width and height of the widgets, I just need to use "attach_next_to" after attaching the first widget to the grid.  For some widgets, I have to set them to allow expansion.
 
+First grid use:
 ```python
-To be replaced later.
+        grid = Gtk.Grid.new()
+
+        src_label = Gtk.Label.new(_("Source Callsign"))
+        src_label.show()
+
+        srcbox = Gtk.Entry()
+        srcbox.set_text(self.get_path_src())
+        srcbox.set_editable(False)
+        srcbox.show()
+        self._srcbox = srcbox
+
+        dst_label = Gtk.Label.new(_("Destination Callsign"))
+        dst_label.show()
+
+        dstbox = Gtk.Entry()
+        dstbox.set_text(self.get_path_dst())
+        dstbox.show()
+        self._dstbox = dstbox
+
+        grid.attach(src_label, 0, 0, 1, 1)
+        grid.attach_next_to(srcbox, src_label, Gtk.PositionType.RIGHT, 1, 1)
+        grid.attach_next_to(dst_label, srcbox, Gtk.PositionType.RIGHT, 1, 1)
+        grid.attach_next_to(dstbox, dst_label, Gtk.PositionType.RIGHT, 1, 1)
 
 ```
 This does not quite work with text input boxes that Gtk.Table would expand to fill the window.
 Instead I get a small entry box.
 
-So this part is still a work in progress.
+Second more advanced Grid usage to get the input boxes working right.
 
-And testing it with anything other than e-mail.xml on my test fork is crashing.
+The trick was to use widget "set_hexpand" and "set_vexpand" methods. 
+
+Now this is really not much more difficult to code than the Gtk.Table.
+
+```python
+        field_grid = Gtk.Grid.new()
+
+        row = 0
+        col = 0
+        scrollw = Gtk.ScrolledWindow()
+        scrollw.set_policy(Gtk.PolicyType.NEVER,
+                           Gtk.PolicyType.AUTOMATIC)
+        scrollw.add(field_grid)
+        field_grid.show()
+        scrollw.show()
+        self.vbox.pack_start(scrollw, 1, 1, 1)
+
+        msg_field = None
+        chk_field = None
+
+        prev_widget = None
+        for field in self.fields:
+            if field.ident == "_auto_check":
+                chk_field = field
+            elif field.ident == "_auto_message":
+                msg_field = field
+            # pylint: disable=fixme
+            elif field.ident == "_auto_senderX": # FIXME
+                if not field.entry.widget.get_text():
+                    call = self.config.get("user", "callsign")
+                    field.entry.widget.set_text(call)
+                field.entry.widget.set_property("editable", False)
+            elif field.ident == "_auto_position":
+                if not field.entry.widget.get_text():
+                    self.logger.info("import . mainapp")
+                    from . import mainapp # Dirty hack
+                    pos = mainapp.get_mainapp().get_position()
+                    field.entry.widget.set_text(pos.coordinates())
+
+            label = Gtk.Label.new(field.caption)
+            label.show()
+            widget = field.get_widget()
+            if field.entry.vertical:
+                # field_box.attach(label, 0, 2, row, row+1,
+                #                  Gtk.AttachOptions.SHRINK,
+                #                  Gtk.AttachOptions.SHRINK)
+                if prev_widget:
+                    field_grid.attach_next_to(label, prev_widget,
+                                              Gtk.PositionType.BOTTOM, col, 1)
+                else:
+                    field_grid.attach(label, col, row, 1, col)
+                row += 1
+                widget.set_hexpand(True)
+                widget.set_vexpand(True)
+                field_grid.attach_next_to(widget, label,
+                                          Gtk.PositionType.BOTTOM, col, 1)
+                prev_widget = widget
+            elif field.entry.nolabel:
+                # field_box.attach(widget, 0, 2, row, row+1,
+                #                  Gtk.AttachOptions.SHRINK,
+                #                  Gtk.AttachOptions.SHRINK)
+                widget.set_hexpand(True)
+                widget.set_vexpand(True)
+                if prev_widget:
+                    field_grid.attach_next_to(widget, prev_widget,
+                                              Gtk.PositionType.BOTTOM, col, 1)
+                else:
+                    field_grid.attach(widget, col, row, 1, 1)
+                prev_widget = widget
+            else:
+                # field_box.attach(label, 0, 1, row, row+1,
+                #                  Gtk.AttachOptions.SHRINK,
+                #                  Gtk.AttachOptions.SHRINK, 5)
+                if prev_widget:
+                    field_grid.attach_next_to(label, prev_widget,
+                                              Gtk.PositionType.BOTTOM, 1, 1)
+                else:
+                    field_grid.attach(label, col, row, 1, 1)
+                prev_widget = label
+                # field_box.attach(widget, 1, 2, row, row+1, yoptions=0)
+                widget.set_hexpand(True)
+                field_grid.attach_next_to(widget, label,
+                                          Gtk.PositionType.RIGHT, 1, 1)
+                col += 1
+            row += 1
+            col += 1
+
+```
 
 ## config.py
 
