@@ -1,3 +1,23 @@
+# Style sheets and themes
+
+Many items have been deprecated in favor of Style sheets and themes.
+Need to figure out how implement the functionality.
+For now, I am commenting stuff out that does not seem to affect the basic functionality.
+
+Issues to be followed up on:
+* FormManager.list wants do a set_rules_hint on a Gtk.Treeview object to even/odd rules in different colors, also known as zebra striping.
+
+# CRITICAL **: Stack overflow protection.
+
+This is a message that shows up when trying to access some members like "fg" of a Gtk.Style() object.
+
+```text
+** (formgui.py:3948): CRITICAL **: 11:42:54.960: Stack overflow protection. Can't copy array element into GIArgument.
+```
+This has been deprecated in favor of Gtk.StyleContext and that seems to involve Cascading Style Sheets.
+This is used in D-RATS to give a visual indication that a field is editable in formgue.py.
+Currently I have that code commented out.
+
 # Warning: assertion 'G_VALUE_HOLDS_DOUBLE (value)' failed
 
 This is a message that pops up as soon as a spinbutton widget is touched.
@@ -184,43 +204,13 @@ just use grid coordinates for the attachment.
 The conntest.py seemed simple enough, but it turns out setting the grid spacing only works if you have a table where
 all your rows or columns are uniform.   Not the case for formgui.
 
-I still have not figured out a solution for this.
+Turns out that I have conntest.py somewhat wrong, but have formgui.py finally worked out.
+will update this section later.
 
-So far it looks like I have to do a lot of calculations to determine which row and column to attach a widget to in order to keep them from overlapping.   Setting the row and column spacing more than 1 when doing that seems to really distort the output.
+I do not need the width and height of the widgets, I just need to use "attach_next_to" after attaching the first widget to the grid.  For some widgets, I have to set them to allow expansion.
 
 ```python
-        grid = Gtk.Grid.new()
-        grid.set_row_spacing(1)
-        grid.set_column_spacing(1)
-
-        src_label = Gtk.Label.new(_("Source Callsign"))
-        src_label.show()
-        # Don't have preferred width, height until show is called.
-        src_label_width = max(src_label.get_preferred_width())
-        label_height = max(src_label.get_preferred_height())
-
-        srcbox = Gtk.Entry()
-        srcbox.set_text(self.get_path_src())
-        srcbox.set_editable(False)
-        srcbox.show()
-        self._srcbox = srcbox
-        srcbox_width = max(srcbox.get_preferred_width())
-        box_height = max(srcbox.get_preferred_height())
- 
-        lab_offset = int((box_height - label_height)/2)
-        dst_label = Gtk.Label.new(_("Destination Callsign"))
-        dst_label.show()
-        dst_label_width = max(dst_label.get_preferred_width())
-        dstbox = Gtk.Entry()
-        dstbox.set_text(self.get_path_dst())
-        dstbox.show()
-        self._dstbox = dstbox
-        dstbox_width = max(dstbox.get_preferred_width())
-        label_width = max(src_label_width, dst_label_width)
-        grid.attach(src_label, 0, 0, label_width, 2)
-        dstbox_width = max(dstbox.get_preferred_width())
-        label_width = max(src_label_width, dst_label_width)
-        grid.attach(src_label, 0, 0, label_width, 2)
+To be replaced later.
 
 ```
 This does not quite work with text input boxes that Gtk.Table would expand to fill the window.
