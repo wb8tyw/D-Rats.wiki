@@ -22,6 +22,19 @@ One issue is that as a program evolves, the strings needing translation will cha
 
 So we need a way to track the changes and notify translators.
 
+# Future D-rats changes
+The config.py has a selection list for the preferred language with 4 selections.
+
+It appears that these selections are hard coded into the program.
+
+Changes needed:
+* The language list should be composed of the list of directories in the locales directory that have translations.
+* This default should be determined by the environment variables that gettext uses to determine the locale.
+* The list should be filtered by the locales that are installed on the system, or should have an indicator that tells the user if the needed locale is installed.
+* The list should have an indicator if the aspell language has been installed for the locale.
+
+Currently I do not know the best way to accomplish this.
+
 # Demonstration program
 
 The internationalization_test.py has been added as a test program for getting familiar with the process.
