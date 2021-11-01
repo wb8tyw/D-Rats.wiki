@@ -94,7 +94,8 @@ But that is also a problem, as that height is determined by the current font tha
 
 So the solution seems to be to set the spacing based on the size of the widgets in the grid, something that Gtk.Table is able to do for you.
 
-I am sure that there must be a better way, but this is what I ended up with:
+I am sure that there must be a better way, but this is what I ended up with for the first attempt.
+The final solution for conntest.py comes later in this article.
 
 For this case because the items in the rows were different heights, I had to specify the height for each of the
 items.   The additional columns in a row work with attach_next_to method.
@@ -196,6 +197,81 @@ just use grid coordinates for the attachment.
             _row += 1
 
         grid.show()
+```
+After fighting with the complexities of formgui.py below, I went back and simplified the code.
+
+The spinbox grid:
+
+```python
+        row = 0
+
+        def set_value(spin_button, name):
+            self.__values[name] = spin_button.get_value_as_int()
+            return False
+
+        grid = Gtk.Grid()
+        grid.set_column_spacing(5)
+
+        for name, start_value, increment, max_value in gridspec:
+            label = Gtk.Label.new(name + ":")
+            label.show()
+            spin_button = Gtk.SpinButton.new_with_range(increment,
+                                                        max_value,
+                                                        increment)
+            spin_button.set_digits(0)
+            spin_button.set_value(start_value)
+            spin_button.connect("value-changed", set_value, name)
+            spin_button.show()
+
+            grid.attach(label, 0, row, 1, 1)
+            grid.attach_next_to(spin_button, label, Gtk.PositionType.RIGHT,
+                                1, 1)
+            set_value(spin_button, name)
+
+            row += 1
+        return grid
+```
+The statistics grid:
+
+```python
+        grid = Gtk.Grid()
+        grid.set_column_spacing(10)
+
+        grid_col = 0
+        for i in ["", _("Sent"), _("Received"), _("Total")]:
+            label = Gtk.Label.new(i)
+
+            label.show()
+            grid.attach(label, grid_col, 0, 1, 1)
+            grid_col += 1
+
+        label = Gtk.Label.new(_("Packets"))
+        label.show()
+
+        grid.attach(label, 0, 1, 1, 1)
+
+        label = Gtk.Label.new(_("Bytes"))
+        label.show()
+        grid.attach(label, 0, 2, 1, 1)
+
+        self.__stats_vals = {}
+
+        spec = [("ps", "pr", "pt"),
+                ("bs", "br", "bt")]
+
+        grid_row = 1
+        for row in spec:
+            grid_col = 1
+            for col in row:
+                label = Gtk.Label.new()
+                label.show()
+                self.__stats_vals[col] = label
+                grid.attach(label, grid_col, grid_row, 1, 1)
+                grid_col += 1
+            grid_row += 1
+
+        grid.show()
+        return grid
 ```
 
 
