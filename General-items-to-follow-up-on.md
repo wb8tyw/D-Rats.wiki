@@ -39,7 +39,11 @@ The rename message changes the filename, but does not update the configuration d
 
 This appears to cause a data inconsistency.
 
+## dplatform.py class  method os_version_string
 
+This is apparently trying to open /etc/issue.net to get the os-version for Unix/Linux and giving up on that if it is not present.
+
+There should be a way in python3 to get the version string for a platform.  If not there are other commands and files to look for.
 
 
 
