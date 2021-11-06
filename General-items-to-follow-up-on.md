@@ -27,6 +27,20 @@ For each file in a class there should be an exception class that inherits from o
 
 If a routine raises more than one exception, those exceptions should probably have a common parent, usually named for the routine raising the exception.
 
+# Internationalization potential bugs
+
+The _() function is set in the global namespace by the main module.
+The pylance wants it to be set in any module that uses the _().
+But we only want to define _() if it is not already in the in locals().
+I think I have this part right now, but every module will need to be checked.
+
+We need to make sure that "_()" is not being called on variables as that is not going to work.
+The "_()" function looks up a string constant for substitution from a dictionary.
+String parameters are allowed.
+
+Also look out for the same string constant being passed to _() in the same method or class multiple
+times.  That is just going to slightly slow the program down.
+
 # Mysteries and potential bugs
 
 ## main_message.py class MessageFolder
