@@ -39,13 +39,37 @@ The rename message changes the filename, but does not update the configuration d
 
 This appears to cause a data inconsistency.
 
-## dplatform.py class  method os_version_string
+## dplatform.py
+
+### class Platform
+
+#### run_sync
+Why is this returning a tuple with the first member always 0?
+What about the return status and stderr output?
+
+### class UnixPlatform 
+
+#### open_text_file open_html_file
+
+We need a better message than this: "If after this your Linux box crashes, "
+
+If there is any way D-Rats can actually crash a system, the OS has a big problem.
+
+Lots of room for improvement, more browser choices, etc.
+
+There is a TODO note to select these program as a config option.
+
+#### os_version_string
 
 This is apparently trying to open /etc/issue.net to get the os-version for Unix/Linux and giving up on that if it is not present.
 
 There should be a way in python3 to get the version string for a platform.  If not there are other commands and files to look for.
 
+### class Win32Platform
 
+#### open_text_file and open_html_file
+
+Need to be a config option, not sure current defaults are valid.
 
 
 
