@@ -17,3 +17,5 @@ At this point for MapDisplay, I will not be trying for Python 2 compatibility.
 
 As it gets too long to put example files here, I have instead created a [Pull request for Skeleton Mapdisplay](https://github.com/wb8tyw/D-Rats/pull/1)
 
+A minor step.  I have refactored some classes out of the mapwindow.py module into their own modules.
+[Pull request for refactor of Mapdisplay](https://github.com/wb8tyw/D-Rats/pull/2)
