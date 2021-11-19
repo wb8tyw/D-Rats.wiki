@@ -19,3 +19,14 @@ As it gets too long to put example files here, I have instead created a [Pull re
 
 A minor step.  I have refactored some classes out of the mapwindow.py module into their own modules.
 [Pull request for refactor of Mapdisplay](https://github.com/wb8tyw/D-Rats/pull/2)
+
+# Adding in a menu
+
+The previous program is still boring, the main thing is to make sure that it does not throw any exceptions.
+
+Now the old menu handler was deprecated.   This step adds in a new menu hander.
+[Pull Request for adding the Map Menu](https://github.com/wb8tyw/D-Rats/pull/3)
+
+Now at least something works.
+
+Next is to see about making the status, progress, and map controls visible and somewhat functional.
