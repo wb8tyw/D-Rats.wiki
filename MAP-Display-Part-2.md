@@ -30,3 +30,29 @@ Now the old menu handler was deprecated.   This step adds in a new menu hander.
 Now at least something works.
 
 Next is to see about making the status, progress, and map controls visible and somewhat functional.
+
+Getting the Map Controls visible exposed a bug where I missed a show() method.
+
+Then it exposed a issue with making a class based on a Gtk.Box.   The Gtk.Box.New takes two parameters.
+Apparently the Gtk.Box__init__() does not take the same two parameters.
+The first parameter to __init__() does not specify the orientation, and since I do not know what it does,
+I can not specify any parameters to Gkt.Box.__init__().
+
+And it seems by default the Gtk.ProgressBar display of text is disabled.
+
+I temporarily set the Map menu refresh action to update the Status Bars to make them visible in the test program.
+Now the frame is looking more like the old program.
+
+I don't like methods returning tuples as a personal preference.
+So I created a MapPosition Class to contain the coordinates.
+Currently it just has the longitude and latitude and allows displaying the coordinates as a string.
+[Pull Request for Stetting up the map controls](https://github.com/wb8tyw/D-Rats/pull/4)
+
+Now it is time to start getting the map widget to have some data and working controls.
+
+# Notes for Future
+
+I noticed that the when testing the initial Gtk 3 conversion, I noticed that the zoom control was hard to adjust.
+The slightest touch caused a map refresh which took quite a bit of time while.
+I see code in the Mouse Movement to deal with that problem by ignoring actions until a period of time had elapsed with no changes.
+
