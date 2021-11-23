@@ -73,12 +73,21 @@ The paint method paints the entire screen, and the fill method does the same thi
 
 [Pull Request for Drawing the scale on the Map](https://github.com/wb8tyw/D-Rats/pull/5)
 
-## Items still to follow up on.
+## Minor fix up to the scaling position
+
+The offset in pixels for the PangoLayout below the scale is a constant.  It needs to be based on the size of the PangoLayout.  This of course also affects where the scale should be in the map.
+
+It is also dependent on the tile size in pixels and the width of the scrollbars that may be optional depending on
+what type of display device you have.
+
+[Pull Request For fixing the scale position](https://github.com/wb8tyw/D-Rats/pull/6)
+
+## Items still to follow up on
 
 * pixel size of 128.  This seems to a constant based on the size of a map tile, but is treated in the code as a variable.
 There should be a way to look up that value from somewhere if it should change.
-* The offset in pixels for the PangoLayout below the scale is a constant.  It needs to be based on the size of the PangoLayout.  This of course also affects where the scale should be in the map.
-* We still do not have the map tracking the lattitude, longitude and Zoom.  I finally found that those were being set inside of the MapTile class that I have not ported over.   It seems better to have them in their own class.
+
+* We still do not have the map tracking the latitude, longitude and Zoom.  I finally found that those were being set inside of the MapTile class that I have not ported over.   It seems better to have them in their own class.
 
 # Getting the Map zoom control working
 
