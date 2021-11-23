@@ -50,9 +50,38 @@ Currently it just has the longitude and latitude and allows displaying the coord
 
 Now it is time to start getting the map widget to have some data and working controls.
 
-# Notes for Future
+# Adding the scale to the empty map
 
 I noticed that the when testing the initial Gtk 3 conversion, I noticed that the zoom control was hard to adjust.
 The slightest touch caused a map refresh which took quite a bit of time while.
 I see code in the Mouse Movement to deal with that problem by ignoring actions until a period of time had elapsed with no changes.
+I added that the the zoom handler and it seems to have cleaned that up.
 
+I then added the scale to the map with Cairo and Pango.
+
+The scale needs to position based on the map coordinates inside the visible scroll window.
+For that we need to know the size of the visible scroll window.
+
+The size of the visible scroll window is available from the two adjustments built into the Gtk.ScrolledWindow class
+And it needs to be looked up at the start of the draw thread.
+
+It was a bit hard to find documentation on how to do the Cairo code needed for the Scale.
+
+I finally found out that what I needed to use was the stroke method from the CairoContext.
+Most of the examples were using either the fill method or the paint method.
+The paint method paints the entire screen, and the fill method does the same thing as it expects to be done inside of a closed shape.
+
+[Pull Request for Drawing the scale on the Map](https://github.com/wb8tyw/D-Rats/pull/5)
+
+## Items still to follow up on.
+
+* pixel size of 128.  This seems to a constant based on the size of a map tile, but is treated in the code as a variable.
+There should be a way to look up that value from somewhere if it should change.
+* The offset in pixels for the PangoLayout below the scale is a constant.  It needs to be based on the size of the PangoLayout.  This of course also affects where the scale should be in the map.
+* We still do not have the map tracking the lattitude, longitude and Zoom.  I finally found that those were being set inside of the MapTile class that I have not ported over.   It seems better to have them in their own class.
+
+# Getting the Map zoom control working
+
+Variables that are related to each other should reside in a dict or a class.  A class allows you to have rules on the values of the variables based on their use and other variables.
+
+It looks like we need a class that has the current map position, the zoom factor, the current dimensions of the map, and the number of pixels in a tile.
