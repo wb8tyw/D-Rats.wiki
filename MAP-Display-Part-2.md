@@ -84,7 +84,7 @@ what type of display device you have.
 
 ## Items still to follow up on
 
-* pixel size of 128.  This seems to a constant based on the size of a map tile, but is treated in the code as a variable.
+* pixel size of 128.  This seems to a constant based on the size of a map tile which is 256, but is treated in the code as a variable.
 There should be a way to look up that value from somewhere if it should change.
 
 * We still do not have the map tracking the latitude, longitude and Zoom.  I finally found that those were being set inside of the MapTile class that I have not ported over.   It seems better to have them in their own class.
@@ -94,3 +94,11 @@ There should be a way to look up that value from somewhere if it should change.
 Variables that are related to each other should reside in a dict or a class.  A class allows you to have rules on the values of the variables based on their use and other variables.
 
 It looks like we need a class that has the current map position, the zoom factor, the current dimensions of the map, and the number of pixels in a tile.
+
+That class was MapTile in the old code and while I am still thinking there is a better class for it, I am going to use MapTile for now.  The MapTile needs to hold that information and more, and has addition/subtraction operators in it.
+I have set up MapTile to now need named parameters when it is instanciated.
+
+There is one instance of MapTile just for holding the values for the center of the map, and it appears that tile in the map will be described by a MapTile instance.
+
+[Pull Request for reporting coordinates and scale](https://github.com/wb8tyw/D-Rats/pull/67)
+
