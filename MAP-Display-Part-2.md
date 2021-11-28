@@ -96,9 +96,26 @@ Variables that are related to each other should reside in a dict or a class.  A 
 It looks like we need a class that has the current map position, the zoom factor, the current dimensions of the map, and the number of pixels in a tile.
 
 That class was MapTile in the old code and while I am still thinking there is a better class for it, I am going to use MapTile for now.  The MapTile needs to hold that information and more, and has addition/subtraction operators in it.
-I have set up MapTile to now need named parameters when it is instanciated.
+I have set up MapTile to now need named parameters when it is instantiated.
 
 There is one instance of MapTile just for holding the values for the center of the map, and it appears that tile in the map will be described by a MapTile instance.
 
 [Pull Request for reporting coordinates and scale](https://github.com/wb8tyw/D-Rats/pull/67)
+
+The above commit was missing the new maptile.py module.
+
+# Getting the broken tile to work
+
+I tried a lot of stuff to get the broken tile in-line generated pixmap to work and failed.
+Every algorithm that I tried failed to produce a usable tile.
+
+So I gave up, and used the gimp editor to create a broken tile as a png file.
+I took a cached tile from the older map program as a template and then replaced the content completely.
+
+This commit just has the map fetch disabled to force the broken tile to be used.
+
+This required refactoring some "private" attributes in classes to make them "public" and
+adding some access methods.
+
+
 
