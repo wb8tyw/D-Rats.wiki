@@ -100,7 +100,7 @@ I have set up MapTile to now need named parameters when it is instantiated.
 
 There is one instance of MapTile just for holding the values for the center of the map, and it appears that tile in the map will be described by a MapTile instance.
 
-[Pull Request for reporting coordinates and scale](https://github.com/wb8tyw/D-Rats/pull/67)
+[Pull Request for reporting coordinates and scale](https://github.com/wb8tyw/D-Rats/pull/7)
 
 The above commit was missing the new maptile.py module.
 
@@ -109,7 +109,7 @@ The above commit was missing the new maptile.py module.
 I tried a lot of stuff to get the broken tile in-line generated pixmap to work and failed.
 Every algorithm that I tried failed to produce a usable tile.
 
-So I gave up, and used the gimp editor to create a broken tile as a png file.
+So I gave up, and used the gimp editor to create a broken tile as a PNG file.
 I took a cached tile from the older map program as a template and then replaced the content completely.
 
 This commit just has the map fetch disabled to force the broken tile to be used.
@@ -117,5 +117,15 @@ This commit just has the map fetch disabled to force the broken tile to be used.
 This required refactoring some "private" attributes in classes to make them "public" and
 adding some access methods.
 
+[Pull Request for having broken tile work](https://github.com/wb8tyw/D-Rats/pull/8)
 
+# Getting map downloads to work.
 
+Now the the broken tile is working, time to start downloading new tiles.
+I added in the downloading code, and fixed some issues with the zoom control.
+
+The progress bar is reporting the successfully downloaded tiles now.
+
+If a tile fails to download such as just not being available, I cache that now to avoid re-downloading it.
+
+[Pull Request map being downloaded in background](https://github.com/wb8tyw/D-Rats/pull/9)
