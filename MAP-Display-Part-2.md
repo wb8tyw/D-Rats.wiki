@@ -128,4 +128,30 @@ The progress bar is reporting the successfully downloaded tiles now.
 
 If a tile fails to download such as just not being available, I cache that now to avoid re-downloading it.
 
-[Pull Request map being downloaded in background](https://github.com/wb8tyw/D-Rats/pull/9)
+[Pull Request for map being downloaded in background](https://github.com/wb8tyw/D-Rats/pull/9)
+
+# Getting Map Print and save to work
+
+I noticed that the zoom settings were still not working correctly when set from the program.
+Needed to add some class variables to store the initial and previous values to determine
+when a queue_draw is actually needed.
+
+The other issue that I noticed is that the map and the scrollbars for the map window were not centered, like they were in the original code.
+
+This required setting a class variable in the MapDraw class for the handler to determine when it needs to center the display.  Until we get into the MapDraw handler, we do not have the map size data in order to set where the scrollbars
+should be.  After the scroll bars are set, the class variable is cleared to allow their manual movement.
+ 
+Had some issues with getting the map saved and displayed in a web browser.
+The initial code when ported showed the opened print menu on the captured screen.
+
+Also it appears that only the what is visible on the screen would actually get printed.
+I had to for now drop the functionality of print/save of the entire map.
+
+The map display capture for saving had to be delayed until the map menu item method had returned to the caller
+so that the map was dismissed.  I added a small delay to allow the map display to be updated before capturing the screen.
+
+And again, only what is visible on the screen will be captured.   If anything is covering part of the map, that will just be captured as black.
+
+At some time in the future it may be possible to render the entire map into a non-displayed surface buffer and then save that to be a PNG.
+
+[Pull Request for ](https://github.com/wb8tyw/D-Rats/pull/10)
