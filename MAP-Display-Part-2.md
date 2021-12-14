@@ -1,6 +1,6 @@
 My strategy is to build the Map Display up from a skeleton of Widgets and gradually implement functionality.
 
-The next design curve is that creating menus is changing in GTK.
+The next design curve to solve is that creating menus is changing in GTK.
 
 What Mapdisplay was using before is now deprecated.
 
@@ -154,4 +154,40 @@ And again, only what is visible on the screen will be captured.   If anything is
 
 At some time in the future it may be possible to render the entire map into a non-displayed surface buffer and then save that to be a PNG.
 
-[Pull Request for ](https://github.com/wb8tyw/D-Rats/pull/10)
+[Pull Request for adding Map Print and save](https://github.com/wb8tyw/D-Rats/pull/10)
+
+# Mouse Popup Menu
+
+Now the challenge was to setup a mouse popup menu and also try a smoke test of the map source editor.
+The map source editor failed to lanch, so will look at that later.
+
+The Mouse Popup menu was vary similar to the map menu.  But some differences.
+
+One of the articles online said to use slightly different convention for building the menu as it was preferred, so I used that.
+
+I have not yet converted the existing map menu to be consistent.  Will probably do that as a later edit.
+
+In order to have the latitude and longitude like the previous code as a menu title, I had to create the menu in the mouse button handler.
+
+A lot of other small things changed.
+
+The menu initially displayed, but none of the menu items could be selected.
+
+It took a while, but by trial and error and a lucky guess, I discovered the fix was that I needed to have the popup menu attach itself to the MapWindow widget.
+
+There appears to be a commented out option in the original code to set a crosshair marker.
+Not sure why it is commented out, as it has seem to have been first changed to use a plus sign for the crosshair.
+
+[Pull Request for adding the Mouse Popup menu](https://github.com/wb8tyw/D-Rats/pull/11)
+
+# Map Source Editor
+
+Will probably move this to another WIKI topic in the future.
+
+The map source editor needed a number of changes just to get the editor to launch.
+Once those were done, the problem is that the usgs.gov has changed how to request their data for download.
+I am still experimenting with that.
+
+It appears that we will have to use the latitudes and longitudes of two corners of the map to specify what site codes that you want.
+
+And then the data comes with a unicode tag in the XML and lxml complains about that.
