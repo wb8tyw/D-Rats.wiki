@@ -8,6 +8,12 @@ It looks like the new method is to create a Gtk.Application, and use GIO action 
 
 Converting D-rats to an Application does not look too hard.  Actually I think eventually D-Rats may be end up being 4 applications.  D-Rats main, D-Rats repeater, Form Builder, and MapDisplay.
 
+Currently this code is separate from D-Rats in my fork and tested as a python3 module as python 2 can not handle the directory structure in use.
+
+~~~bash
+python3 -m d_rats.map.mapdisplay
+~~~
+
 # Skeleton MapDisplay
 
 For now though, I will have map.MapDisplay.py be a Gtk.Application for testing, and move classes into individual modules.
