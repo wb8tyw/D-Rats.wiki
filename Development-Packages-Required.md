@@ -73,7 +73,7 @@ And that turned out to be a waste of time.   Needed to have Visual Studio Code u
 
 ### Msys2
 
-Installing msys2 done by following the instructions at [mysys2.org](https://www.msys2.org/).
+Installing msys2 done by following the instructions at [msys2.org](https://www.msys2.org/).
 
 It states that only 64 bit windows 7 or later is supported.  Google was able to find a 32 bit download.
 
