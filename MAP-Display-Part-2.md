@@ -187,9 +187,10 @@ Not sure why it is commented out, as it has seem to have been first changed to u
 [Pull Request for adding the Mouse Popup menu](https://github.com/wb8tyw/D-Rats/pull/11)
 
 # Marker Popup menus
-Testing this uncovered some issues.
+Testing this uncovered some issues in MiscWidgets and utils modules which I handled with separate pull requests.
 
 [Pull Request for fixing MiscWidgets GdkPixbuf handling](https://github.com/wb8tyw/D-Rats/pull/12)
+[Pull Request for fixing utils Icon handling](https://github.com/wb8tyw/D-Rats/pull/13)
 
 # Map Source Editor
 
