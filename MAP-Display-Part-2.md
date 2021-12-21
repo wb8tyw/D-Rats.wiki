@@ -192,6 +192,34 @@ Testing this uncovered some issues in MiscWidgets and utils modules which I hand
 [Pull Request for fixing MiscWidgets GdkPixbuf handling](https://github.com/wb8tyw/D-Rats/pull/12)
 [Pull Request for fixing utils Icon handling](https://github.com/wb8tyw/D-Rats/pull/13)
 
+I discovered that the MapWindow marker_list attribute was expected to be a TreeWidget and not the ScrolledWindow that contains the TreeWidget, so I had to do some refactoring.
+
+I got the map centering on both double clicking and on the right click centering option.
+Since the new center value was needed in many places, I added it as a class property.
+
+The location as a QST is only tested to the point of operating the dialog for it as a unit test.
+
+The prompt_to_set_marker dialog appears to be working, but is apparently not saving the results.
+It seems to have created a file or directory, but always claims it is creating the Misc group because it does not exist.
+
+Even if it did save it, I do not have the code for the expose handler working.  It currently just points to stdout.
+
+And we have another popup menu to implement.
+This one is different than the mouse menu popup, as it is popped up from the TreeWidget
+results.
+
+In this Unit test, currently the TreeWidget is not yet populated.
+
+For this menu popup, we need to pass the data derived from the TreeWidget to the menu handler.
+While there are a few ways to do this, I decided to pass it in the action state.
+This allows the menu to be constructed once and just popped up when it is needed.
+
+This PR just exercises popping up the menu.
+
+I am probably going to combine the add_point and update_point into one method to reduce the duplication and the duplicate calculations if the point to be updated does not exist.
+
+[Pull Request for Starting Map Marker implementation](https://github.com/wb8tyw/D-Rats/pull/14)
+
 # Map Source Editor
 
 Will probably move this to another WIKI topic in the future.
@@ -203,3 +231,5 @@ I am still experimenting with that.
 It appears that we will have to use the latitudes and longitudes of two corners of the map to specify what site codes that you want.
 
 And then the data comes with a unicode tag in the XML and lxml complains about that.
+
+From the d-rats groups.io mailing list, it turns out that there are some alternate maps from www.thunderforest.com to look into.
