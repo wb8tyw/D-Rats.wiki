@@ -117,6 +117,11 @@ Now loaded up with a bunch of working ratflectors.
 
 Not seeing any b prefix.  Seeing other problems.
 
+Finally see the b prefix when running under python3 after I locally fixed some other python3 issues.
+I will need to chase that down.  In python3 all data sent out from d-rats is of type "bytes" and not type str.
+Bytes data is converted to str by default with a b prefix.
+
+
 Getting lots of tracebacks in the console output.  Lots of things still need fixing.
 
 You will see logging for "broad-except".  I added that.
