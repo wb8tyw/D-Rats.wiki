@@ -62,8 +62,10 @@ Decoding is simply a matter of detecting the equal signs, discarding them and su
 
 # Protocol path
 
-## Send file  Attempted to get a wireshark capture, but could only get the 1/2 of the conversion, and the 1/2 that
-I did not need.
+## Send file 
+
+Attempted to get a wireshark capture, but could only get the 1/2 of the conversion, and the 1/2 that I did not need.
+
 ```text
 45	104.217011546	192.168.0.139	192.168.0.117	TCP	116	9000 → 49528 [PSH, ACK] Seq=34 Ack=64 Win=29200 Len=62
 0000   2c 41 38 5d 80 63 00 1c 23 a0 0a 9d 08 00 45 00   ,A8].c..# ....E.
