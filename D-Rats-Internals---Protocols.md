@@ -33,6 +33,7 @@ Frame types: (Some from sessions/chat.py)
 * 2   - T_PING_RSP - Ping response
 * 3   - T_PING_ERS - Ping error status?
 * 4   - T_STATUS   - Status frame
+* 5   - File Transfer
 * 8   - Used in Test frame
 * 254 - Apparently a warm up frame.
 
