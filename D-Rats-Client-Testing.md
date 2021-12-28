@@ -30,9 +30,17 @@ This is with not changing the default DPRS settings.  So this indicates a bug to
 10/17/2020 17:57:41 Gps         : astidx   : 4 
 ```
 
+NOTE FROM MAURIZIO:
+If i recall well the DPRS errors occur when you changed your callname and or the DPRS comment but you didnt updated the GPS comment clicking on the dedicated button into the configuration panel. when you click on the button D-Rats recalculate and stores the expected checksum so then that errors doesn't show up. 
+There was a note about this at point 2) https://github.com/maurizioandreotti/D-Rats/wiki/101---First-time-config
+Maybe the message logged it's not really self explaining for the end user and should be rephrased suggesting the solution
+
+
+***
+
 If you have two serial ports, physical or USB, you can test the communications over the serial line instead of just the internet.   Two D-rats programs can be connected over a null-modem cable, so you do not need radios for all testing.
 
-### Visual Studio code
+## Visual Studio code
 
 Visual studio code requires the python-ipykernel package on Debian based systems to launch D-rats in an Interactive Window.   Not sure that is required to run it in debug, but was the first thing I tried.
 
