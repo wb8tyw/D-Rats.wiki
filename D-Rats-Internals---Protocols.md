@@ -18,7 +18,7 @@ The header is the first 23 bytes of of the frame.  The payload is the rest of th
 
 * Byte 1 is a "magic" number.  It is 0xDD if the payload is zlib compressed before being yencoded.
 * Bytes 2 and 3 is a 16 bit sequence number.
-* Byte 4 is a sequence number.
+* Byte 4 is a session number.
 * Byte 5 is a type.  Still don't know the types.
 * Bytes 6 and 7, 16 bits, is the checksum of the data after any compression.
 * Bytes 8 and 9, 16 bits, is the length of the data.
