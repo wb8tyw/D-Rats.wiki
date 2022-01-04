@@ -11,7 +11,7 @@ Converting D-rats to an Application does not look too hard.  Actually I think ev
 Currently this code is separate from D-Rats in my fork and tested as a python3 module as python 2 can not handle the directory structure in use.
 
 ~~~bash
-python3 -m d_rats/map/mapdisplay
+python3 -m d_rats.map.mapdisplay
 ~~~
 
 # Skeleton MapDisplay
