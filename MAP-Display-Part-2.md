@@ -220,6 +220,46 @@ I am probably going to combine the add_point and update_point into one method to
 
 [Pull Request for Starting Map Marker implementation](https://github.com/wb8tyw/D-Rats/pull/14)
 
+Now in order to do more testing, I need to get the treeview populated.
+
+The attempt to do that was to get the python3_tyw branch launching the updated map code.
+
+The d-rats.py main module was updated in preparation for this.  Just some fixups to replace deprecated modules.
+I also discovered that the profile option did not work, so had to fix that.
+
+[Pull Request to update d-rats.py](https://github.com/wb8tyw/D-Rats/pull/45)
+
+The next step was to get the mainap module to call the new map code.
+
+The MainApp class now inherits from Gtk.Application.
+The mapdisplay module is now only used for unit testing, so calls needed to be changed to use the new mapwindow module.
+I had to add some missing methods to the new mapwindow.py.
+
+First attempt at testing this exposed some bugs that destabilized d-rats to the point that it froze.
+The time from it freezing up varies from the initial launch of the map 
+
+Found this clue in the output:
+
+```log
+(d-rats.py:30201): Gtk-CRITICAL **: 08:26:53.022: New application windows must be added after the GApplication::startup signal has been emitted.
+01/04/2022 08:26:53:INFO:MapWindow:Testing MapWindow
+setup menu
+```
+
+Also seeing this message repeated a lot:
+
+```log
+(d-rats.py:11696): Gtk-CRITICAL **: 18:58:58.435: gtk_label_set_text: assertion 'GTK_IS_LABEL (label)' failed
+```
+
+In both cases, the line numbers are not useful for finding where the issue is.
+Finding the cause of these messages is a bit of a pain.
+You may get lucky on an internet search.
+You may get lucky on putting in change update some GTK 2 code to GTK 3 and see the message go away.
+Other wise it can be a matter of adding print statements to the code similar to doing a binary search until you find the method.
+
+I do not have a pull request for that as  am still debugging it.
+
 # Map Source Editor
 
 Will probably move this to another WIKI topic in the future.
