@@ -280,9 +280,14 @@ so that you can improve the accuracy of the Docstrings.
 So with this pull request, the map is displayed, hidden, and cleaned up on shutdown.
 Unfortunately, I still do not have plots of stations and other markers working yet. 
 
+The config panel for adding Radios also is not working at this point.
+This set of PRs is concentrating only on Map related issues, so I will not be addressing that here.
+
 [Pull Request start conversion to new map modules](https://github.com/wb8tyw/D-Rats/pull/46)
 
-#Map Source Editor
+Still trying to work to the goal of getting some type of marker to display on the map.
+
+# Map Source Editor
 
 Will probably move this to another WIKI topic in the future.
 
