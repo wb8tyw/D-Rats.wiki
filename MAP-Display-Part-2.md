@@ -258,9 +258,31 @@ You may get lucky on an internet search.
 You may get lucky on putting in change update some GTK 2 code to GTK 3 and see the message go away.
 Other wise it can be a matter of adding print statements to the code similar to doing a binary search until you find the method.
 
-I do not have a pull request for that as  am still debugging it.
+It turns out that I missed changing the old Gtk.main() call to the new call self.run() when changing to a Gtk.Application
+widget.   The shutdown handling for an application is also different.
 
-# Map Source Editor
+I added some overrides to the shutdown handlers and also some shutdown event handler.
+This includes some temporary diagnostics so that I can see the order that various methods and handlers are called.
+
+The "virtual" methods in a Gtk related class are meant to be overridden by a class inheriting them.
+It looks like the parent class shutdown methods need to be called by any method that overrides them.
+I have not found any documentation that says to do that.
+
+The mapwindow class needed a flag to tell it when to exit instead of hiding.
+I used the shutdown event handler for this instead of overridden do_shutdown,
+simply because I started with trying to use just an event handler.
+
+In a future Pull request, I plan to remove unused overrides or handlers and the diagnostic code.
+
+When debugging a class or a module, it can help to add statements to print(type(parameter_name))
+so that you can improve the accuracy of the Docstrings.
+
+So with this pull request, the map is displayed, hidden, and cleaned up on shutdown.
+Unfortunately, I still do not have plots of stations and other markers working yet. 
+
+[Pull Request start conversion to new map modules](https://github.com/wb8tyw/D-Rats/pull/46)
+
+#Map Source Editor
 
 Will probably move this to another WIKI topic in the future.
 
