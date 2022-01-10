@@ -187,6 +187,7 @@ Not sure why it is commented out, as it has seem to have been first changed to u
 [Pull Request for adding the Mouse Popup menu](https://github.com/wb8tyw/D-Rats/pull/11)
 
 # Marker Popup menus
+
 Testing this uncovered some issues in MiscWidgets and utils modules which I handled with separate pull requests.
 
 [Pull Request for fixing MiscWidgets GdkPixbuf handling](https://github.com/wb8tyw/D-Rats/pull/12)
@@ -219,6 +220,8 @@ This PR just exercises popping up the menu.
 I am probably going to combine the add_point and update_point into one method to reduce the duplication and the duplicate calculations if the point to be updated does not exist.
 
 [Pull Request for Starting Map Marker implementation](https://github.com/wb8tyw/D-Rats/pull/14)
+
+# Starting to active the new Map modules
 
 Now in order to do more testing, I need to get the treeview populated.
 
@@ -285,7 +288,37 @@ This set of PRs is concentrating only on Map related issues, so I will not be ad
 
 [Pull Request start conversion to new map modules](https://github.com/wb8tyw/D-Rats/pull/46)
 
+# The geopy module
+
+There is some commented out code in that section related to geopy.
+
+The geopy module is a python library for converting street address, etc, to latitude and longitude.
+It needs an external database for this.  D-Rats used to have an obsolete and non-functional geopy module added to it.
+For this fork, I have removed it and fixed the code to use the current geopy module if it is installed.
+Not all platforms provided a signed geopy module, and we do not want require use of Pypi (Pip installed) modules in an application.
+
+The builtin geopy module only knew how to connect to a Yahoo provided service that yahoo discontinued.
+
+My guess is that this code got commented out when the Yahoo discontinued the service.
+
+# The quest to add a marker
+
 Still trying to work to the goal of getting some type of marker to display on the map.
+
+The "New Marker Here" brings up a dialog that wants some data including a group name that defaults to "Misc".
+There is a "Lookup" box that does not appear to be changed and is set to "By Address", probably related to geopy.
+
+If I do not change any entries and click ok, I get a popup claiming that "Group Misc does not exist.  Do you want to create it?"
+Clicking yes, does not appear to do anything.
+There is a static group of "Misc" that I see if I click on "Edit Map Sources".
+I do not know if it was built in or created by one of my tests.
+
+However even with Misc known to exist, it still asks me if I want to create it each time I do this test.
+Clicking on the "edit" button for "misc" pops up a dialog that says "Nothing to edit here" and give an option to close.
+
+So the first clue to investigate is why it is prompting me to create the misc group that apparently already exists.
+
+
 
 # Map Source Editor
 
@@ -300,3 +333,6 @@ It appears that we will have to use the latitudes and longitudes of two corners 
 And then the data comes with a unicode tag in the XML and lxml complains about that.
 
 From the d-rats groups.io mailing list, it turns out that there are some alternate maps from www.thunderforest.com to look into.
+
+I still need to find out how to use the thunderforest maps.
+You need to get sign up for an account, there is a free level, to get an API key.
