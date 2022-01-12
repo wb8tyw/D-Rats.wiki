@@ -301,6 +301,8 @@ The builtin geopy module only knew how to connect to a Yahoo provided service th
 
 My guess is that this code got commented out when the Yahoo discontinued the service.
 
+Re-enabling the code if geopy is present will be a future task.
+
 # The quest to add a marker
 
 Still trying to work to the goal of getting some type of marker to display on the map.
@@ -318,6 +320,25 @@ Clicking on the "edit" button for "misc" pops up a dialog that says "Nothing to 
 
 So the first clue to investigate is why it is prompting me to create the misc group that apparently already exists.
 
+And the answer is that for testing, I just stubbed out the methods for populating the data.
+
+Currently only the FileMapSource appears to work.
+Commented out the other MapSources for now.
+A bunch of code needed to be changed in the 'mapsources.py' in order to work at all with python3.
+
+Adding missing code, results in several asserts about "'G_IS_OBJECT (object)' failed" followed by a 'Segmentation fault' where everything stopped.
+
+This seems to be coming from adding data to the MapMarkerList, which inherits from Gtk.Treeview.
+
+The API for the Gtk.Treeview has changed quite a bit for GTK 3.
+Unfortunately most of the API references have a mal-formed link to refer to the document that gives an overview of the TreeView class.
+The correct link is [An overview of GtkTreeModel, GtkTreeView, and friends](https://docs.gtk.org/gtk3/tree-widget-overview.html) .
+Which needs the [Python GTK.TreeStore documentation](https://athenajc.gitbooks.io/python-gtk-3-api/content/gtk-group/gtktreestore.html) for applying to python as there are some Pythonic changes to the API.
+
+The old API apparently initialized the Gtk.TreeStore with both GObject types and column titles.
+The new API initializes the Gtk.Treestore with just the python types.
+The column titles are added differently, and I have not figured that out yet, as I have not found an example that matches what MapMarkerList was doing.
+So the initial re-write may not have column titles.
 
 
 # Map Source Editor
@@ -330,9 +351,14 @@ I am still experimenting with that.
 
 It appears that we will have to use the latitudes and longitudes of two corners of the map to specify what site codes that you want.
 
-And then the data comes with a unicode tag in the XML and lxml complains about that.
+And then the data comes with a Unicode tag in the XML and lxml complains about that.
 
 From the d-rats groups.io mailing list, it turns out that there are some alternate maps from www.thunderforest.com to look into.
 
 I still need to find out how to use the thunderforest maps.
 You need to get sign up for an account, there is a free level, to get an API key.
+
+# Accelerators.
+
+I have not been adding the accelerators to the menus and popup actions.
+That will need to be looked into so that they work the same.
