@@ -335,10 +335,29 @@ Unfortunately most of the API references have a mal-formed link to refer to the 
 The correct link is [An overview of GtkTreeModel, GtkTreeView, and friends](https://docs.gtk.org/gtk3/tree-widget-overview.html) .
 Which needs the [Python GTK.TreeStore documentation](https://athenajc.gitbooks.io/python-gtk-3-api/content/gtk-group/gtktreestore.html) for applying to python as there are some Pythonic changes to the API.
 
-The old API apparently initialized the Gtk.TreeStore with both GObject types and column titles.
-The new API initializes the Gtk.Treestore with just the python types.
-The column titles are added differently, and I have not figured that out yet, as I have not found an example that matches what MapMarkerList was doing.
-So the initial re-write may not have column titles.
+The old API apparently initialized the Gtk.TreeStore with both GObject enums and column titles.
+The new API documents initializing the Gtk.Treestore with just the python types
+
+It looks like both the GObject enums or the python types can be used, just as long as you are consistent.
+So at this point no need to go all through d-rats and change them.
+
+I tried adding Print statements all over every method that I thought could be called.
+
+What I found out:
+1. The window show() call is that triggers all the messages and segmentation fault above.
+2. As long as the Gtk.TreeStore does not have any data in it, no messages or segmentation fault above.
+3. The CellRendering code was not called before the crash, and the expose handler also does not appear to get called.
+
+I made some small tweaks to the unit test for the d_rats.miscwidgets unit test to try to reproduce the data issues.
+No crashes resulted.
+
+So the next step is to add a unit test module to the map/mapmarkerlist.py new module.
+This crashes in the same way if data is present in the Gtk.TreeStore.
+
+So this indicates that the problem code is probably in the mapmarkerlist.py module, but it still could be in the miscwidgets.py module.
+
+Now I can start commenting out stuff unneeded for the test to see if I can isolate what is wrong.
+ 
 
 
 # Map Source Editor
