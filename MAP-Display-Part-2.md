@@ -335,9 +335,6 @@ Unfortunately most of the API references have a mal-formed link to refer to the 
 The correct link is [An overview of GtkTreeModel, GtkTreeView, and friends](https://docs.gtk.org/gtk3/tree-widget-overview.html) .
 Which needs the [Python GTK.TreeStore documentation](https://athenajc.gitbooks.io/python-gtk-3-api/content/gtk-group/gtktreestore.html) for applying to python as there are some Pythonic changes to the API.
 
-The old API apparently initialized the Gtk.TreeStore with both GObject enums and column titles.
-The new API documents initializing the Gtk.Treestore with just the python types
-
 It looks like both the GObject enums or the python types can be used, just as long as you are consistent.
 So at this point no need to go all through d-rats and change them.
 
@@ -357,8 +354,16 @@ This crashes in the same way if data is present in the Gtk.TreeStore.
 So this indicates that the problem code is probably in the mapmarkerlist.py module, but it still could be in the miscwidgets.py module.
 
 Now I can start commenting out stuff unneeded for the test to see if I can isolate what is wrong.
- 
 
+Found the issue.  It was something I had done wrong in the porting.
+I was trying to add a new Gtk.CellRenderer when the Gtk.TreeViewColumn already had a Gtk.Cellenderer.
+I needed to use the new API for looking up a list of GtkCellRenderer and then use it in a call for a set_cell_data_func().
+
+More DocStrings have now been updated from doing this debugging.
+
+Now the application is not segfaulting or reporting asserts.
+
+Markers are not being added yet.  Still need to debug that code, and probably add more code.
 
 # Map Source Editor
 
