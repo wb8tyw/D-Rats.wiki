@@ -365,6 +365,41 @@ Now the application is not segfaulting or reporting asserts.
 
 Markers are not being added yet.  Still need to debug that code, and probably add more code.
 
+Finally got the markers added to the map.
+
+The list of if a marker is visible can only be created once the map tiles are fetched for rendering.
+And this list must be regenerated if either the center of the map is changed or if the zoom level is changed.
+
+The markers were being placed at an offset from the map.
+
+Part of the issue was caused by a difference in python3 to python2.
+In python2, if you divide two integers, the result is converted to an int.
+In python3, you get a float.
+
+I ended up replacing the fudging calculations, and even after that noticed that each zoom level
+of 14 or higher needed an additional unique correction to the fudge factor.
+I also noticed that the position of items in the tiles also seemed to shift with the different zoom levels.
+I am making the assumption that this additional correction is constant for a zoom level.
+
+One issue to chase down is that at the higher zoom levels, periodically some tiles get replaced with the broken tile, until you adjust the position of the slider.   Sometimes selecting a different window or application triggers it.
+
+There also is a bit of refactoring that may be wanted.
+There is the MapPosition that I created, and the existing GPSPosition, and a MapPoint classes.
+These should probably have a common parent which could simplify some of the code.
+
+There also seems to be some duplication in how some numbers are calculated for map placement.
+in many cases those resulting numbers are either constant for the entire application, or
+only change if the map position / zoom is changed.
+
+Programming principles to keep in mind for optimization.
+
+* DRY: Do not repeat yourself.  Do not have duplicate code.
+* Beware of magic numbers.  Many numbers should be named constants.  Others need to be looked up from the environment.
+* Single source of truth, related to DRY.
+
+And how the code looks now:
+[Starting to plot markers](https://github.com/wb8tyw/D-Rats/pull/48)
+
 # Map Source Editor
 
 Will probably move this to another WIKI topic in the future.
