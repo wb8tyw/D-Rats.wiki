@@ -400,6 +400,18 @@ Programming principles to keep in mind for optimization.
 And how the code looks now:
 [Starting to plot markers](https://github.com/wb8tyw/D-Rats/pull/48)
 
+Feedback from this PR by testers:
+
+* Points are still not being plotted in the correct place.
+  I think the issue is that it appears that the map tile plotting is taking the earths curvature in to account and it looks like the point plotting is not.
+
+* I am not passing the MAP API key from the configuration in the MapDisplay test module, so maps that requite it can not be tested.
+
+* Unrelated to this, the Gtk.TextTag constructor is throwing an exception for a tester.
+  Only thing I can think of is that it needs a named parameter, which still seems to work for me.
+
+* Unrelated to this, if the one of the internationalization files that needs to be generated was not generated, the end user gets a useless python stackdump.
+
 # Map Source Editor
 
 Will probably move this to another WIKI topic in the future.
