@@ -412,6 +412,70 @@ Feedback from this PR by testers:
 
 * Unrelated to this, if the one of the internationalization files that needs to be generated was not generated, the end user gets a useless python stackdump.
 
+# Add ability to add thunderforest maps to the unit tests.
+
+This should fix one of the issues above.  I still have not tested using Thunderforest maps.
+
+Since the Thunerforest maps are in the default d-rats configuration, they require a copyright notice in the d-rats startup.
+
+[Starting to plot markers](https://github.com/wb8tyw/D-Rats/pull/49)
+
+# Getting points plotted in the right place
+
+The tile size of 256 square is a property of the map tile provider.
+Eventually this needs to be moved to be a configuration option.
+
+The map drawing area is a grid of 9 tiles square.  Currently a constant in the programming.
+
+The amount of map that is visible is controlled by the size of a scrolling window.
+
+A map tile is selected by converting the longitude and latitude to an horizontal and vertical grid coordinates.
+
+These grid coordinates floating point values, but only the integer component is used.
+
+The integer components map to the map drawing area from an offset.
+
+The actual longitude and latitude point is somewhere in the map tile.
+
+To find exactly where it is, you need to first get integer value from the floating grid coordinates.
+Save this integer.  This integer seems to correspond to close to the center of the grid that contains the point.
+The integer corresponds to one of the 9 by 9 tile locations.
+Then you need to get the fractional part from floating point coordinate.
+This is a fractional part of a 256 point position.
+Multiple this by 256 to get the specific point, and add it to the integer value.
+We do not need to truncate that value to an integer.
+
+To covert a map drawing location back to a lat/long you need to do the reverse.
+Then divide the point position by 9 to get the relative tile position.
+Then split that relative tile position into integer and fractional parts.
+The fractional part needs to divided by 256.
+This new fractional part is added back to the integer position.
+The offset of the map grid to the drawing grid is added.
+Now this can be converted to a latitude and longitude.
+
+
+# Configuration settings future needs
+
+We have to clear up the what is a map provider and a map source provider.
+A map source provider provides points of interest, and a map provider provides maps.
+
+The running configuration needs to be a combination of these:
+* The local user configuration
+* The default configuration values in the d-rats repository
+* An updated configuration from the future d-rats project.
+
+This is because there is a lot of information like ratflectors and map data providers that are subject to change and it is a lot of work to manually type them into configuration.
+
+The map providers should be an dict in the configuration.
+It appears that a map provider needs the following parameters:
+* Map provider URL
+* API key, set to None if not needed, set to a constant text is required to be added
+* Friendly name for the Map provider
+* Tilesize of a map tile
+* zoom range?
+* Default zoom level
+* Required attribution for for the data provider() 
+
 # Map Source Editor
 
 Will probably move this to another WIKI topic in the future.
