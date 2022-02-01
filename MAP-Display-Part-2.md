@@ -431,28 +431,52 @@ The amount of map that is visible is controlled by the size of a scrolling windo
 
 A map tile is selected by converting the longitude and latitude to an horizontal and vertical grid coordinates.
 
-These grid coordinates floating point values, but only the integer component is used.
+These grid coordinates floating point values, but only the integer component is used to look up the tile.
 
 The integer components map to the map drawing area from an offset.
+This offset depends on the zoom level and the distance of the center tile from the center of the drawing area.
 
 The actual longitude and latitude point is somewhere in the map tile.
 
 To find exactly where it is, you need to first get integer value from the floating grid coordinates.
+
 Save this integer.  This integer seems to correspond to close to the center of the grid that contains the point.
+
 The integer corresponds to one of the 9 by 9 tile locations.
+
 Then you need to get the fractional part from floating point coordinate.
 This is a fractional part of a 256 point position.
 Multiple this by 256 to get the specific point, and add it to the integer value.
 We do not need to truncate that value to an integer.
 
+
 To covert a map drawing location back to a lat/long you need to do the reverse.
-Then divide the point position by 9 to get the relative tile position.
+
+first divide the point position by 9 to get the relative tile position.
+
 Then split that relative tile position into integer and fractional parts.
 The fractional part needs to divided by 256.
 This new fractional part is added back to the integer position.
-The offset of the map grid to the drawing grid is added.
+
+Then the offset of the map grid to the drawing grid is added.
 Now this can be converted to a latitude and longitude.
 
+That is the theory, but will it work?
+
+# More problems to investigate
+
+## Need to somehow signal or coordinate updates to the station list 
+```text
+01/31/2022 08:20:09:INFO:SessionManager:incoming: Received block 0:0 for session `chat'
+
+(d-rats.py:31859): Gtk-CRITICAL **: 08:20:09.247: ../../../../gtk/gtktreeview.c:6680 (validate_visible_area): assertion `has_next' failed.
+There is a disparity between the internal view of the GtkTreeView,
+and the GtkTreeModel.  This generally means that the model has changed
+without letting the view know.  Any display from now on is likely to
+be incorrect.
+
+01/31/2022 08:20:10:INFO:Transporter:_parse_gps: Found GPS string: bytearray(b'$$CRC157A,KG5CEN-1>APRATS,DSTAR*:/142008h3012.76N/08945.22W#/A=000002Ratflector\r
+```
 
 # Configuration settings future needs
 
