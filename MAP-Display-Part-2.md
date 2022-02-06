@@ -449,7 +449,6 @@ This is a fractional part of a 256 point position.
 Multiple this by 256 to get the specific point, and add it to the integer value.
 We do not need to truncate that value to an integer.
 
-
 To covert a map drawing location back to a lat/long you need to do the reverse.
 
 first divide the point position by 9 to get the relative tile position.
@@ -462,6 +461,37 @@ Then the offset of the map grid to the drawing grid is added.
 Now this can be converted to a latitude and longitude.
 
 That is the theory, but will it work?
+And the answer is no.  For some reason the plotted points are all off by by a different values for each point.
+There does not seem to be any match between the amount of error and the zoom level.
+
+The result is that I ended up using the existing code for estimating the point plotting.
+At the time that the point is plotted, I add a zoom specific correction factor.
+I am hoping that that factor is not dependent on something else like the latitude or longitude.
+
+And it still looks like the farther away from the center of the map, the points are being plotted poorly.
+I am also having the GUI lock up, and the program crashing with segmentation faults when moving around
+the map and adjusting the zoom levels.  Sometimes I can move around with no problems, other times not.
+No pattern has been found.
+
+On the master branch of d-rats, my location is still being plotted on the map at the wrong place.
+It appears the looking up my latitude/longitude location online with web tools does not agree with what my handheld GPS unit is reporting.  I am using my handheld GPS reported position to track the fudging error in the map. 
+
+We need to get consistent with the abbreviations of latitude and longitude, Choose either lon or lng. 
+Need to come up with a better naming convention for x,y coordinates.
+We have x and y coordinates for the map widget grid offsets and also values used for the map provider.
+Need to have a set of constants to indicate the maximum longitude and latitude values for normalization.
+The mapwindow.set_base_dir() method is not named correctly for what it does.
+
+It looks to me that the map positioning is as good as I can get it at the moment, and appears to me to be no worse than the current master branch.
+Time to merge this in and move on to getting the various menus and mouse operations working.
+
+[Improving Marker accuracy attempt](https://github.com/wb8tyw/D-Rats/pull/52)
+
+We probably need to write a standalone map application that can be used to test what is going on.
+There must be an simple solution to this that I am currently not seeing.
+
+# Now getting mouse menus and operations working
+
 
 # More problems to investigate
 
