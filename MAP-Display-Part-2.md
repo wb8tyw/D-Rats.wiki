@@ -165,7 +165,7 @@ At some time in the future it may be possible to render the entire map into a no
 # Mouse Popup Menu
 
 Now the challenge was to setup a mouse popup menu and also try a smoke test of the map source editor.
-The map source editor failed to lanch, so will look at that later.
+The map source editor failed to launch, so will look at that later.
 
 The Mouse Popup menu was vary similar to the map menu.  But some differences.
 
@@ -489,6 +489,8 @@ Time to merge this in and move on to getting the various menus and mouse operati
 
 We probably need to write a standalone map application that can be used to test what is going on.
 There must be an simple solution to this that I am currently not seeing.
+
+Reference: [OpenStreetmap.org - Slippy Map Tilenames](https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames)
 
 # Now getting mouse menus and operations working
 
