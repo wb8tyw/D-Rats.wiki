@@ -446,23 +446,16 @@ The integer corresponds to one of the 9 by 9 tile locations.
 
 Then you need to get the fractional part from floating point coordinate.
 This is a fractional part of a 256 point position.
-Multiple this by 256 to get the specific point, and add it to the integer value.
-We do not need to truncate that value to an integer.
+The integer portion is just used to identify the tile, the factional part is the position in the tile.
+You have to subtract the offset of the Northwest corner tile from the floating point coordinate.
 
 To covert a map drawing location back to a lat/long you need to do the reverse.
 
 first divide the point position by 9 to get the relative tile position.
-
-Then split that relative tile position into integer and fractional parts.
-The fractional part needs to divided by 256.
-This new fractional part is added back to the integer position.
-
 Then the offset of the map grid to the drawing grid is added.
-Now this can be converted to a latitude and longitude.
+Now this floating point pair can be converted to a latitude and longitude.
 
-That is the theory, but will it work?
-And the answer is no.  For some reason the plotted points are all off by by a different values for each point.
-There does not seem to be any match between the amount of error and the zoom level.
+Unfortunately I initially did this math wrong and did not correct it until a later PR below.
 
 The result is that I ended up using the existing code for estimating the point plotting.
 At the time that the point is plotted, I add a zoom specific correction factor.
@@ -492,8 +485,32 @@ There must be an simple solution to this that I am currently not seeing.
 
 Reference: [OpenStreetmap.org - Slippy Map Tilenames](https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames)
 
-# Now getting mouse menus and operations working
+# Getting rid of the fudge factor
 
+Added the Information info popup.
+For now I added the the background color to the text markup.
+This is not ideal as only the text has the background color and the section of the visible box with out text are just a default background color close to white.
+
+I looked up how to convert them to use style sheets, and it does not look too hard.  That will be a future enhancement.
+
+Having the mouse action exposed that I still had the fudge-factors wrong at all zoom levels.
+
+For diagnostics, I temporarily added print statements for the plotting of the map tiles using both the num2tile and xy2longlat.   At zoom level 18, they seemed to match.
+At zoom level 14, the default, only the outer tiles matched, and their was a error on the inner tiles.
+
+After consulting with my sons about this, we found that I had some bugs in my equations for replacing the latlon2xy and xy2latlon.  Even after fixing them, things were wrong until I discovered that I also had an error in the manually copied data from my handheld GPS, so it was off by over one tile from where it should have been.
+
+I moved the display coordinates to and from latitude and logitude degrees to the MapTile class and also moved variables that were constant for a zoom level and center position to be class variables.
+
+The result finally started plot points where I would have expected them to be, and the mouse position in degrees was also tracking.
+
+The markers icons still looked off on the map though.
+They were not being plotted centered on the point that they were for.  It appeared that the plotted point was used for he north west corner of the icon.  A fix was added to look up the size of the icon to center it.
+This made the text label look wrong, so a similar adjustment was made.
+
+[Add Info Window, Remove fudge factor](https://github.com/wb8tyw/D-Rats/pull/57)
+
+# next is getting mouse menus and operations working
 
 # More problems to investigate
 
