@@ -508,6 +508,14 @@ The markers icons still looked off on the map though.
 They were not being plotted centered on the point that they were for.  It appeared that the plotted point was used for he north west corner of the icon.  A fix was added to look up the size of the icon to center it.
 This made the text label look wrong, so a similar adjustment was made.
 
+So with this next commit, only the "slippy" map algorithms are used.
+All code using the fudge factors has been converted and latlon2xy and xy2latlon have been removed.
+
+More restructuring may be done in the future.
+We may need to add some new classes to eliminated passing location pairs as tuples or separately to methods.
+
+Possibly the values that are constant for a zoom level and position should be in their own class.
+
 [Add Info Window, Remove fudge factor](https://github.com/wb8tyw/D-Rats/pull/57)
 
 # next is getting mouse menus and operations working
