@@ -516,7 +516,8 @@ We may need to add some new classes to eliminated passing location pairs as tupl
 
 Possibly the values that are constant for a zoom level and position should be in their own class.
 
-[Add Info Window, Remove fudge factor](https://github.com/wb8tyw/D-Rats/pull/57)
+[Remove fudge factor](https://github.com/wb8tyw/D-Rats/pull/57)
+[Add Info Window](https://github.com/wb8tyw/D-Rats/pull/58)
 
 # next is getting mouse menus and operations working
 
