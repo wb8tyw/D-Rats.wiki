@@ -519,6 +519,18 @@ Possibly the values that are constant for a zoom level and position should be in
 [Remove fudge factor](https://github.com/wb8tyw/D-Rats/pull/57)
 [Add Info Window](https://github.com/wb8tyw/D-Rats/pull/58)
 
+# Enable the GEOCODE lookup where available
+
+Just a few minor bits of refactoring to implement some commented out code.
+
+[Enable Geocode Lookups](https://github.com/wb8tyw/D-Rats/pull/59)
+
+And as a bonus, openstreetmap let their https certificate expire.
+
+This allowed the opportunity to fine tune the error handling in MapTile.
+
+[Enhance MapTile exception handling](https://github.com/wb8tyw/D-Rats/pull/60)
+
 # next is getting mouse menus and operations working
 
 # More problems to investigate
