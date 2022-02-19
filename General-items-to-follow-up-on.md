@@ -1,8 +1,29 @@
+# Git commit messages and automatic changelog formatting
+
+https://mokkapps.de/blog/how-to-automatically-generate-a-helpful-changelog-from-your-git-commit-messages/
+
+https://www.conventionalcommits.org/en/v1.0.0/
+
 # Docstring format
 I am using the sphinx docstring format.
 This is because it allows specifying the types of parameters when the types are known.
 
 https://sphinx-rtd-tutorial.readthedocs.io/en/latest/docstrings.html
+
+# USGS Map API has changed
+
+https://maps.waterdata.usgs.gov/mapper/
+https://help.waterdata.usgs.gov/tutorials/overview/a-primer-on-downloading-data
+https://waterservices.usgs.gov/docs/portable_code.html
+https://help.waterdata.usgs.gov/faq/automated-retrievals#FAQ
+https://maps.waterdata.usgs.gov/mapper/help/sitetype.html
+https://maps.waterdata.usgs.gov/mapper/instructions.html
+
+# GEOCODE Nomination
+
+This is a lookup service for converting addresses and other sites into latitude and longitude.
+
+https://nominatim.org/release-docs/latest/develop/overview/
 
 # Catching Exceptions
 In general only named exceptions should ever be caught.
