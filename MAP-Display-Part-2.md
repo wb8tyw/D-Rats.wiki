@@ -531,6 +531,10 @@ This allowed the opportunity to fine tune the error handling in MapTile.
 
 [Enhance MapTile exception handling](https://github.com/wb8tyw/D-Rats/pull/60)
 
+Since openstreetmap was having issues, it obvious that the next thing is to find out why the url_key for ThunderForest was not working.
+
+[Fix URL keys to work](https://github.com/wb8tyw/D-Rats/pull/74)
+
 # next is getting mouse menus and operations working
 
 # More problems to investigate
