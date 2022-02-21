@@ -537,6 +537,16 @@ Since openstreetmap was having issues, it obvious that the next thing is to find
 
 # next is getting mouse menus and operations working
 
+This actually turned out to mainly fixing some of the code for GTK-3 differences.
+
+There is an issue to follow up on.
+D-Rats is not making sure that the CSV files are properly formatted by using a CSV library to read and write them.
+
+[Enable the remaining map menus](https://github.com/wb8tyw/D-Rats/pull/90)
+
+# Now we just need to add the keyboard accelerators
+
+
 # More problems to investigate
 
 ## Need to somehow signal or coordinate updates to the station list 
@@ -585,11 +595,6 @@ I am still experimenting with that.
 It appears that we will have to use the latitudes and longitudes of two corners of the map to specify what site codes that you want.
 
 And then the data comes with a Unicode tag in the XML and lxml complains about that.
-
-From the d-rats groups.io mailing list, it turns out that there are some alternate maps from www.thunderforest.com to look into.
-
-I still need to find out how to use the thunderforest maps.
-You need to get sign up for an account, there is a free level, to get an API key.
 
 # Accelerators.
 
