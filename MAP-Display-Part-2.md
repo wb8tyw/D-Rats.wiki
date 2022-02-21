@@ -232,7 +232,7 @@ I also discovered that the profile option did not work, so had to fix that.
 
 [Pull Request to update d-rats.py](https://github.com/wb8tyw/D-Rats/pull/45)
 
-The next step was to get the mainap module to call the new map code.
+The next step was to get the mainapp module to call the new map code.
 
 The MainApp class now inherits from Gtk.Application.
 The mapdisplay module is now only used for unit testing, so calls needed to be changed to use the new mapwindow module.
@@ -356,8 +356,8 @@ So this indicates that the problem code is probably in the mapmarkerlist.py modu
 Now I can start commenting out stuff unneeded for the test to see if I can isolate what is wrong.
 
 Found the issue.  It was something I had done wrong in the porting.
-I was trying to add a new Gtk.CellRenderer when the Gtk.TreeViewColumn already had a Gtk.Cellenderer.
-I needed to use the new API for looking up a list of GtkCellRenderer and then use it in a call for a set_cell_data_func().
+I was trying to add a new Gtk.CellRenderer when the Gtk.TreeViewColumn already had a Gtk.CellRenderer.
+I needed to use the new API for looking up a list of GtkCellRenderer objects and then use it in a call for a set_cell_data_func().
 
 More DocStrings have now been updated from doing this debugging.
 
@@ -500,7 +500,7 @@ At zoom level 14, the default, only the outer tiles matched, and their was a err
 
 After consulting with my sons about this, we found that I had some bugs in my equations for replacing the latlon2xy and xy2latlon.  Even after fixing them, things were wrong until I discovered that I also had an error in the manually copied data from my handheld GPS, so it was off by over one tile from where it should have been.
 
-I moved the display coordinates to and from latitude and logitude degrees to the MapTile class and also moved variables that were constant for a zoom level and center position to be class variables.
+I moved the display coordinates to and from latitude and longitude degrees to the MapTile class and also moved variables that were constant for a zoom level and center position to be class variables.
 
 The result finally started plot points where I would have expected them to be, and the mouse position in degrees was also tracking.
 
@@ -546,8 +546,30 @@ D-Rats is not making sure that the CSV files are properly formatted by using a C
 
 # Now we just need to add the keyboard accelerators
 
+This took a lot of digging and getting wrong answers.
 
-# More problems to investigate
+It finally turns out that you have to add a new accel_group to the MapWindow as a first step.
+Then you have to use the "set_accels_for_action" method on the application object.
+
+Not very complicated at all, but not something that is obvious to do.
+
+And surprisingly, even though an Gtk.ApplicationWindow takes a Gtk.Application to instantiate it, I can not find a way to retrieve that value, so I needed to save it in the MapWindow class.
+
+[Add the Menu Accelerators](https://github.com/wb8tyw/D-Rats/pull/91)
+
+At this point the map code is complete.  The MapSources and MapSourceEditor need a bit of work.
+
+Now the battle is going to be on stability.
+
+I have seen hangs and delays on lots of map activities, and have seen it crash with a segfault.
+
+The main clue is the message in the log in the "more problems" section below.
+
+It looks like we may have parallel applications that are conflicting with each other.
+
+And I notice that you can start a new tile download event while an existing tile download event is running by either changing the center or the zoom.
+
+# More problems to investigate in other wikis:
 
 ## Need to somehow signal or coordinate updates to the station list 
 ```text
