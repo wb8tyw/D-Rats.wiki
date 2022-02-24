@@ -561,13 +561,35 @@ At this point the map code is complete.  The MapSources and MapSourceEditor need
 
 Now the battle is going to be on stability.
 
+# Stability issues
+
 I have seen hangs and delays on lots of map activities, and have seen it crash with a segfault.
 
 The main clue is the message in the log in the "more problems" section below.
 
-It looks like we may have parallel applications that are conflicting with each other.
+It looks like we may have parallel operations that are conflicting with each other.
 
 And I notice that you can start a new tile download event while an existing tile download event is running by either changing the center or the zoom.
+
+Investigation showed that I was using the original code of calling render tile routine in thread started by the expose handler.
+
+The current GTK documentation says that is not allowed, and no GTK calls can be made inside of a thread.
+The wording implies that that has always been the case, but there are calls for Thread use in the GTK related libraries.
+The current documentation indicates that they have either been deprecated or are not needed.
+I am probably confused on that point.
+
+In addition, there can be up to 81 background threads for uploading tiles.
+
+The solution is to set up a class variable to coordinate the threads so that they properly do the queue_draw call, and to also try to minimize the calls to queue_draw() by waiting until downloads have completed for a while.
+
+It turns out that a class variable can only be updated by a class method.
+
+Since doing this fix, I have not been able to trigger a hang or a segfault in the map code.
+
+[Fix Tile Threading](https://github.com/wb8tyw/D-Rats/pull/93)
+
+This will not fix the Gtk-Critical message below.
+The current thought is that a communication thread is using a GTK call to update the view with data instead of doing the update in the main loop.
 
 # More problems to investigate in other wikis:
 
@@ -617,8 +639,3 @@ I am still experimenting with that.
 It appears that we will have to use the latitudes and longitudes of two corners of the map to specify what site codes that you want.
 
 And then the data comes with a Unicode tag in the XML and lxml complains about that.
-
-# Accelerators.
-
-I have not been adding the accelerators to the menus and popup actions.
-That will need to be looked into so that they work the same.
