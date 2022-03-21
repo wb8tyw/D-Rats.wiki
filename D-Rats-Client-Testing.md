@@ -35,6 +35,12 @@ If i recall well the DPRS errors occur when you changed your callname and or the
 There was a note about this at point 2) https://github.com/maurizioandreotti/D-Rats/wiki/101---First-time-config
 Maybe the message logged it's not really self explaining for the end user and should be rephrased suggesting the solution
 
+In order to execute it with maximum verbosity to control what is happening:
+
+```>python3 ./d-rats.py --loglevel DEBUG
+```
+
+
 
 ***
 
@@ -49,6 +55,37 @@ Annoyingly it seems to be stuck in a loop requesting permission to install it, w
 Open the d-rats.py file in the editor and make sure it is the tab with the current focus, and set a break point just after the line 'if __name__ == "__main__"' to test it out.  Then click on the continue button to make sure that it runs.
 
 ## Microsoft Windows
+
+Install Msys2 by following the instructions at msys2.org following this wiki:
+https://github.com/wb8tyw/D-Rats/wiki/Development-Packages-Required
+
+Save and Execute this script:
+```
+#!/usr/bin/bash
+
+mingw='mingw-w64-x86_64'
+
+pacman -Syu --noconfirm \
+    "${mingw}-python" \
+    "${mingw}-gtk3" \
+    "${mingw}-python3-gobject" \
+    "${mingw}-python-six" \
+    "${mingw}-aspell" "${mingw}-aspell-en" \
+    "${mingw}-python-pywin32" \
+    "${mingw}-python-lxml" \
+    "${mingw}-python-pyserial"
+
+# Note six is intended to be phased out.
+
+# Development:
+#pacman -Syu --noconfirm mingw-w64-x86_64-glade
+
+# other
+#pacman -S mingw64/mingw-w64-x86_64-python-pylint
+```
+
+
+
 
 Eventually on Microsoft windows the goal would be to have a shortcut launch D-rats.
 
