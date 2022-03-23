@@ -104,7 +104,13 @@ I would be prefer to be the one that closes tickets, even though it may look lik
 
 This fork is intended for my experimentation.  Unless your PR is specific to something that I am currently testing, it is probably better to submit it to the upstream repository.
 
+The python_tyw branch is the branch that I am maintaining for my fork.
+
+The master branch is tracking the https://github.com/maurizioandreotti/D-Rats and is periodically synced to it, so any changes made directly to it that are not in Maurizio's repo will be erased.
+
 Also I am trying to maintain my fork in to close to the same standards that I have been held to on professional standards.  Some of this stuff is new to me, and some is stuff that I am trying to remember, so please bear with me.
+
+This is also practice for working things out for [Planing for a D-Rats Organization Project](https://github.com/wb8tyw/D-Rats/issues/77)
 
 ### Merging or landing a Pull Requests
 
@@ -145,8 +151,9 @@ All new classes/functions/methods should have docstrings in the following the Sp
 
 https://sphinx-rtd-tutorial.readthedocs.io/en/latest/docstrings.html
 
-It is nice to add what you can to changed code.
+It is nice to add DocStrings when you can to changed code.
 
+If you are mostly fixing docstrings or fixing pylint noise, then it is better for that to be in a separate pull request than what the change is.   Just a guideline.
 
 ### All Pull Requests should be scanned by pylint first.
 
@@ -163,11 +170,11 @@ Unfortunately some pylint diagnostics can not be easily fixed at this time and m
 to the one below, with the messages below.
 `# pylint: disable=message-one, message-two`
 
-Pylint subpressions are currently acceptable for otherwise unchanged code if unrelated to the change.
+Pylint suppressions are currently acceptable for otherwise unchanged code if unrelated to the change.
 
 New code should pass pylint as much as practical.
 
-If a lot of pylint changes are needed, it is better to split up into two Pull Requests, with the first Pull Request just being the changes silence the pylint messages.
+If a lot of pylint changes are needed, it is better to split up into two Pull Requests, with the first Pull Request just being the changes silence the pylint messages.  As with Docstrings, this is just a guideline.
 
 See https://github.com/wb8tyw/D-Rats/wiki/Conversion-to-Python3-Notes#pylint
 
@@ -175,10 +182,12 @@ See https://github.com/wb8tyw/D-Rats/wiki/Conversion-to-Python3-Notes#pylint
 ### Automated tests on pull requests
 
 Todo
-Want to run a spelling checker.
-Want to run pylint and other linters.
-Want to run the setup
-Want to generate Sphinx documentation
+
+* Want to run a spelling checker.
+* Want to run pylint and other linters.
+* Want to run the setup.py script
+* Want to generate Sphinx documentation
+* want to run module unit tests
 
 ## Submitting Pull requests to upstream
 
