@@ -86,22 +86,29 @@ If you need to experiment after a human review has started, use a new branch to 
 ## Tickets to my local fork
 
 All feedback is welcome.
+Please try to describe if possible how to best to reproduce the issue in the case of a bug.
 
-Fixes are only being done to my experimental fork and are not being also done to the official upstream of d-rats.
+Fixes are only being done to my experimental fork and are not being also done to the official upstream of d-rats by me.
 
 Priority is to fixing broken items in my fork over adding new features.
 
-I have labels for setting the status of tickets.  Important ones are "Waiting Verification"
+I have labels for setting the status and class of tickets.
+Important ones are "Waiting Verification" and "Verified"
 
-I would be prefer to be the one that closes tickets.
+A ticket waiting for verification is waiting for someone other than me to confirm that it is fixed.
+Then the "Verified" label should be put on it, and the "Waiting Verification" label removed.
+
+I would be prefer to be the one that closes tickets, even though it may look like the work is done, there may be a reason to keep the ticket open.
 
 ## Pull requests to my local fork
 
 This fork is intended for my experimentation.  Unless your PR is specific to something that I am currently testing, it is probably better to submit it to the upstream repository.
 
+Also I am trying to maintain my fork in to close to the same standards that I have been held to on professional standards.  Some of this stuff is new to me, and some is stuff that I am trying to remember, so please bear with me.
+
 ### Merging or landing a Pull Requests
 
-I am the only one that should merging or landing a PR to my repository even through people added to the project also get the ability to merge PRs, please do not merge the PR.
+I am the only one that should merging or landing a Pull Request to my repository even through people added to the project also get the ability to merge PRs, please do not merge any Pull Requests, even if you think they are complete.
 
 ### Commit messages
 
@@ -113,8 +120,19 @@ See: https://www.conventionalcommits.org/en/v1.0.0/
 I think the title line must be less than 68 characters, but need to look up the exact number.
 I currently rely on VIM to tell me when the line is too long.
 
+There must be a blank like after the title line.
+
+Lines should not be longer than about 70 characters, at some point I need to look up the
+reference for that.
+
+I do not have a list of sections yet.
+In general it is either module name with out the file type for the majority of the changes, or the directory name that most of the modules are in.  Example "(map)" "(config)"
+
 ```text
 fix:(section) Summary of change
+
+More detailed explanation of change.
+Issue number if there is an issue filed for it.
 
 dir/filenme.py:
   Any global changes
