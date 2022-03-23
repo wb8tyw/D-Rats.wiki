@@ -9,8 +9,12 @@
 * Make a note of the commit message format used by the upstream.
 There are tools to create change logs and release notes from the commit comments.
 
+https://www.conventionalcommits.org/en/v1.0.0/
+https://mokkapps.de/blog/how-to-automatically-generate-a-helpful-changelog-from-your-git-commit-messages/
+
 * Git has its own general assumptions about the commit message and generally the vim editor will let you know if you are not in compliance by highlighting the violation.
 
+TODO: find a link for formatting a git commit message properly.
 
 ## Keeping fork up to date with upstream
 
@@ -79,14 +83,84 @@ Until a Human review has started on a Pull Request, you can update it with a for
 
 If you need to experiment after a human review has started, use a new branch to test your changes and then when they work the way that you want, merge that change with the Pull request as one commit.
 
+## Tickets to my local fork
+
+All feedback is welcome.
+
+Fixes are only being done to my experimental fork and are not being also done to the official upstream of d-rats.
+
+Priority is to fixing broken items in my fork over adding new features.
+
+I have labels for setting the status of tickets.  Important ones are "Waiting Verification"
+
+I would be prefer to be the one that closes tickets.
 
 ## Pull requests to my local fork
 
 This fork is intended for my experimentation.  Unless your PR is specific to something that I am currently testing, it is probably better to submit it to the upstream repository.
 
+### Merging or landing a Pull Requests
+
+I am the only one that should merging or landing a PR to my repository even through people added to the project also get the ability to merge PRs, please do not merge the PR.
+
+### Commit messages
+
+I would like the commit messages to be able to be automatically scanned to create a changelog per the general practices above.
+As I have not yet tested doing so, the format below may be changed in the future, once I get the process running.
+
+See: https://www.conventionalcommits.org/en/v1.0.0/
+
+I think the title line must be less than 68 characters, but need to look up the exact number.
+I currently rely on VIM to tell me when the line is too long.
+
+```text
+fix:(section) Summary of change
+
+dir/filenme.py:
+  Any global changes
+  in module foo, make sure bar is of bytes type
+```
+
+### DocStrings
+
+All new classes/functions/methods should have docstrings in the following the Sphinx format:
+
+https://sphinx-rtd-tutorial.readthedocs.io/en/latest/docstrings.html
+
+It is nice to add what you can to changed code.
+
+
+### All Pull Requests should be scanned by pylint first.
+
+PRs should have pass a pylint scan before submission.
+
+Pylint is a tool that scans programs for errors and style.
+It has found many existing bugs in d-rats so far.
+Some of the style checks can be customized to the project, but in general I am trying to leave most of them at the defaults for now.
+
+Even better if they are also scanned by pyright also known as pylance.
+
+In general we want to fix all pylint messages possible.
+Unfortunately some pylint diagnostics can not be easily fixed at this time and must be suppressed with a line similar
+to the one below, with the messages below.
+`# pylint: disable=message-one, message-two`
+
+Pylint subpressions are currently acceptable for otherwise unchanged code if unrelated to the change.
+
+New code should pass pylint as much as practical.
+
+If a lot of pylint changes are needed, it is better to split up into two Pull Requests, with the first Pull Request just being the changes silence the pylint messages.
+
+See https://github.com/wb8tyw/D-Rats/wiki/Conversion-to-Python3-Notes#pylint
+
+
 ### Automated tests on pull requests
 
 Todo
+Want to run a spelling checker.
+Want to run pylint and other linters.
+Want to run the setup
+Want to generate Sphinx documentation
 
 ## Submitting Pull requests to upstream
 
