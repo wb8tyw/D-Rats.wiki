@@ -20,3 +20,7 @@ This code still will not be expected to work on python3.
 This pass exposed two existing coding bugs where uninitialized variables were referenced in diagnostic messages.
 
 https://github.com/wb8tyw/D-Rats/pull/136
+
+Next KA5MYE found the bug in lzhuf.h that was blocking Mac users from using w2lk.
+
+https://github.com/wb8tyw/D-Rats/pull/137
