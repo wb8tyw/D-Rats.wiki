@@ -21,6 +21,28 @@ This pass exposed two existing coding bugs where uninitialized variables were re
 
 https://github.com/wb8tyw/D-Rats/pull/136
 
+# Fix for lzhuf on Mac OS
+
 Next KA5MYE found the bug in lzhuf.h that was blocking Mac users from using w2lk.
 
 https://github.com/wb8tyw/D-Rats/pull/137
+
+# Use logging module instead of printlog
+
+Once printlog is completely removed from d-rats, will look at properly setting the log levels for all the messages
+and see about adding methods to filter what logging is seen on the console and or console logs.
+
+https://github.com/wb8tyw/D-Rats/pull/138
+
+# Now is time to fix up the exception handling.
+
+This pass is to fix up the exception handling.
+
+A broad exception should never be caught or raised.
+This hides programming bugs and makes problems in the program harder to diagnose.
+
+Ideally all modules will have some type of unit testing that makes sure that all code in a module is tested.
+We are quite a way from having that in D-Rats yet.
+
+Most of the w2lk exceptions need to be based on DataPathIOError and DataPathNotConnected Error for proper
+handling by the caller.
