@@ -46,3 +46,13 @@ We are quite a way from having that in D-Rats yet.
 
 Most of the w2lk exceptions need to be based on DataPathIOError and DataPathNotConnected Error for proper
 handling by the caller.
+
+https://github.com/wb8tyw/D-Rats/pull/139
+
+# Mocking up a server and testing.
+
+First step will be to mock up a loop back server.
+I will probably need to extend it to prompt for logins, passwords and such.
+The goal is for the unit test to make sure that all application code gets called.
+
+
