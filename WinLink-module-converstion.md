@@ -55,4 +55,17 @@ First step will be to mock up a loop back server.
 I will probably need to extend it to prompt for logins, passwords and such.
 The goal is for the unit test to make sure that all application code gets called.
 
+Testing was able to identify what variables needed to be strings and which
+needed to be bytes, except for e-mail handling, which I have not done any
+python3 d-rats testing on.
 
+The D-Rats version number used in D-RATS has up to now only been used as a text string.
+The w2lk protocol needs a version number with some restrictions on the format,  so
+I created a new version variable and a comment to note the restriction.
+
+Also got hit with a GOobject deprecated message, and found the same issue in two other modules
+so fixed that.
+
+Did not reach the goal of having all lines of code unit tested, but there is enough now to have some confidence in the rest of the code.
+
+https://github.com/wb8tyw/D-Rats/pull/140
