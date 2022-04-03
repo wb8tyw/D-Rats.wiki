@@ -147,13 +147,40 @@ dir/filenme.py:
 
 ### DocStrings
 
-All new classes/functions/methods should have docstrings in the following the Sphinx format:
+All new classes/functions/methods should have DocStrings in the following the Sphinx format:
 
 https://sphinx-rtd-tutorial.readthedocs.io/en/latest/docstrings.html
 
+And some great help from what have not found else where.
+
+https://samnicholls.net/2016/06/15/how-to-sphinx-readthedocs/
+
 It is nice to add DocStrings when you can to changed code.
 
-If you are mostly fixing docstrings or fixing pylint noise, then it is better for that to be in a separate pull request than what the change is.   Just a guideline.
+If you are mostly fixing DoCstrings or fixing pylint noise, then it is better for that to be in a separate pull request with no other coding changes.   Just a guideline to help reviewers.
+
+If you are changing actual code and DocStrings/pylint at the same time, reviewers might miss new bugs accidentally introduced into the code.
+
+With recent commits to my fork the HTML documentation can now be easily generated.
+
+You need the python-sphinx package to be installed.
+
+The HTML document tree in the `docs/_build` directory can be generated with:
+
+```bash
+cd docs
+make html
+```
+
+Currently the make procedure is generating warnings as I just got it running, and of course it is finding
+bugs in the existing doc-strings and modules.
+
+Short term goal is not to add any more warnings.
+Long term goal is get all the warning messages to be resolved and to add additional helpful documentation.
+And eventually have this published by a github action.
+
+You should be able use `file:///absolute/path/to/d-rats/source/docs/_build` from a web browser to inspect the
+generated documentation.
 
 ### All Pull Requests should be scanned by pylint first.
 
