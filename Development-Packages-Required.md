@@ -37,6 +37,9 @@ Also wondering if d-rats would run in the Cygwin environment.
 * python-gi-cairo
 * python-geopy (Plan to replace bundled copy)
 * python-pil (Appears to be optional)
+* python3-sphinx
+
+Also see https://github.com/wb8tyw/D-Rats/wiki/Running-d-rats-in-a-venv-environment-and-PIP
 
 Tools for building Debian packages in a chroot.
 Eventually tools for building rpm packages in a mock
@@ -69,7 +72,7 @@ I am going to see how many packages that I can get from there and attempt to use
 
 `c:\python27\python.exe -m pip install pylint`
 
-And that turned out to be a waste of time.   Needed to have Visual Studio Code use the python 2.7 installed by msys2 below.
+And that turned out to be a waste of time.   Needed to have Visual Studio Code use the python 3.9.11 installed by msys2 below.
 
 ### Msys2
 
@@ -91,10 +94,10 @@ Then run it the pacman -S command to install the packages.
 
 I am creating a msys2_packages.sh script to install the packages that I need as I proceed.
 
-Hit a glitch, hopefully temporary: https://github.com/msys2/MINGW-packages/issues/9751
+Needed https://github.com/msys2/MINGW-packages/issues/9751 fixed.
 My other windows system for testing is windows 10, 32 bit so I can not install on it.
 
-Currently putting in try/except blocks for that issue to try to move on until it is fixed.
+
 
 Older notes:
 
