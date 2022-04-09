@@ -24,7 +24,7 @@ The AGWPE interface needs little-endian in its structures.
 The AX25 protocol uses network-endian.
 Most of D-rats uses network-endian, except for handling file/form transfer size, that is in little-endian.
 
-# Watcb out for invalid example e-mail domains
+# Watch out for invalid example e-mail domains
 
 The only example e-mail or default e-mail domains that should ever be used are the ones reserved by the IANA.ORG.
 These are example.com, example.net, and example.org.
@@ -39,7 +39,8 @@ Per standard:
 * A serial port must drop DTR to break an authenticated connection when it detects a DSR drop or when the program considers the connection logged off or broken for any reason.
 * DTR should not be used for flow control except for some printer models, and even then, that is a bad idea.
 * RTS must be asserted before the application sends any data.
-* Reading the DSR/CTS signals should be a configuration option for the port,
+* Reading the DSR/CTS signals should be a configuration option for the port.
 * If DSR signal is enabled, then the serial port is considered open or connected only when DSR is seen asserted.
 * If dial up style modems are used, then the CD signal must also be asserted for a session to be considered connected.
+* if the CTS signal enabled, then the port should not send data unless CTS is asserted, normally this should be handled by the serial port driver provided by the operating system.
 * This standard should be always followed in software, even if the DSR/DTR and CTS/RTS signals are not expected to be wired.
