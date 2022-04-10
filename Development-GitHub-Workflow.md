@@ -1,6 +1,61 @@
 # Development GitHub Workflow
 
+Git hub has many features that are usable to help organize a project, and there is a lot to learn about it.
+
+There are also many how-to articles on learning to use it.
+
+If multiple users are working on a project is important that they are in sync with a common set of rules.
+
+A GitHub Organization project allows the administrators of the project to limit what groups of members can do with the organization and various features.
+
+A personal GitHub repository does not have any of those controls, and gives collaborators almost the same access as the owner, so it is up to the collaborators to limit what they are doing.
+
 ## General best practices
+
+* Check to see if there is a Wiki for use of the repository that describes the desired policies.
+
+### Tickets
+
+If adding Tickets is enabled, then you can file tickets about new issues or update existing issues.
+You can add your self to a ticket to monitor progress on the ticket.
+
+In general once a ticket is opened then it should normally closed only by the repository maintainers after
+they have verified that it is fixed, or are unable to get feedback in a reasonable amount of time.
+
+The originator of a ticket may usually also close a ticket if they determine that they opened the ticket by mistake and no work needs to be done or the ticket is a duplicate, unless there is a local policy that only the repository maintainers should close tickets.  GitHub does not enforce this.
+
+Tickets are usually for one specific issue, and may have links to related issues.
+
+A ticket reporting a bug really needs a way to reproduce the bug, and if possible some log message indicating where the code may be broken.
+
+A Ticket may also be for a larger task with steps to be tracked by individual specific tickets.
+
+Updates to a ticket should only be to the specific issue that a ticket is covering, not used to add reports of unrelated bugs.
+
+Tickets may have additional data for sorting as and tracking as labels, and there will usually be a repository specific convention on that to learn.
+
+Unless it is the same exact issue as a closed ticket, a new ticket should be opened instead of reopening a ticket.
+
+The repository management may change bug titles and labels as needed while processing the ticket.
+
+### Pull Requests
+
+Pull Requests are proposed changes to be merged to a branch.  Generally all changes will go through a Pull Request.
+
+Pull requests for a bug fix should be linked to a ticket, describing the bug or enhancement.
+
+* Comments to Pull Requests should be limited to what changes that the pull request is making.
+
+* Related small enhancement requests to what an open Pull Request is handling can also be relevant, but it will be up to the author to if they want to add them.
+
+* Submitting updates to someone else's Pull Request can cause issues with them keeping their own development environment up to date.  Do not do that unless you get permission from the Pull request's author.   While you may know how to clean up the mess it makes to their local branch, do not assume that they know how to or want to do that.
+
+* Note that some Pull Requests are just refactoring, they should not change existing bugs.  This should be noted in either the commit message or in a comment added to the Pull request.  Please check for that before adding comments that something is still not working after the change that was not working before.
+
+* A merged or closed Pull Requests generally should not get additional comments, unless it is clear that merging
+of the Pull Request introduced a new bug.
+
+* Bug specific comments go into tickets.
 
 * Use a fork of the upstream repository.
 
@@ -115,6 +170,8 @@ This is also practice for working things out for [Planing for a D-Rats Organizat
 ### Merging or landing a Pull Requests
 
 I am the only one that should merging or landing a Pull Request to my repository even through people added to the project also get the ability to merge PRs, please do not merge any Pull Requests, even if you think they are complete.
+
+I may merge pull requests with out any reviews on them, as I like to have only one pull request open at a time.
 
 ### Commit messages
 
