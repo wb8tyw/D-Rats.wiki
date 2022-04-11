@@ -14,9 +14,13 @@ A personal GitHub repository does not have any of those controls, and gives coll
 
 Microsoft has created their own eco-system and default ways of doing things are not always compatible with the rest of the internet.
 
-In general many file formats like ".rtf", ".doc*" are generally only used on Microsoft systems, and in general e-mail communications with projects are expected to be in plain text.
+In general many file formats like ".rtf", ".doc*" are generally only used on Microsoft systems, and in general e-mail communications with projects are expected to be in plain text unless the project management states otherwise.
 
-Users on other platforms may not have readers installed to read Microsoft specific document formats, such as RTF format or many formats that Microsoft Office will create by default.
+Users on other platforms may not have readers installed to read Microsoft specific document formats, such as RTF format or many formats that Microsoft Office will create by default, so some attachments may not be readable or be harder to read for other platforms.
+
+Many mailing lists and e-mail clients will attempt to convert HTML to plain-text automatically.  This conversion is never perfect, and content from your message may be lost.
+
+And many developers will have HTML rendering disabled by default on their e-mail clients, partially because plain text can be easier to read, and also because many security exploits have occurred with HTML e-mail rendering programs in the past where systems have been infected by just opening an specially crafted message.
 
 Unfortunately the last time I checked, and I will admit it has been a few years, Microsoft e-mail clients could not be set to send actual plain-text.  When set to plain-text, they send what is known as "Quoted Printable" instead, which while it is all ASCII, many things in the message will be replaces an equals sign and two hex digits, which makes it hard to read at times.
 
