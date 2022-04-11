@@ -45,6 +45,8 @@ Versions of git for Microsoft windows may need special settings to for them to b
 If adding Tickets is enabled, then you can file tickets about new issues or update existing issues.
 You can add your self to a ticket to monitor progress on the ticket.
 
+It is best to use the web interface for updating a ticket.  E-mails replies to tickets will update them, but the resulting contents may get mangled due to various incompatibilities.  Assume e-mail attachments will be stripped.
+
 In general once a ticket is opened then it should normally closed only by the repository maintainers after
 they have verified that it is fixed, or are unable to get feedback in a reasonable amount of time.
 
@@ -64,6 +66,7 @@ Unless it is the same exact issue as a closed ticket, a new ticket should be ope
 
 The repository management may change bug titles and labels as needed while processing the ticket.
 
+
 ### Pull Requests
 
 Pull Requests are proposed changes to be merged to a branch.  Generally all changes will go through a Pull Request.
@@ -71,6 +74,8 @@ Pull Requests are proposed changes to be merged to a branch.  Generally all chan
 Pull requests for a bug fix should be linked to a ticket, describing the bug or enhancement.
 
 * Comments to Pull Requests should be limited to what changes that the pull request is making.
+
+* It is best to use the web interface for commenting on a Pull Request.  You can make multiple comments on the changed code that way with one review, which will result in one e-mail.  While E-mails replies to Pull request will also update them, due to various incompatibilities with e-mail, formatting can be mangled or lost.  Assume attachments will be removed.
 
 * Related small enhancement requests to what an open Pull Request is handling can also be relevant, but it will be up to the author to if they want to add them.
 
@@ -116,6 +121,8 @@ For a project with a low change rate, a simpler poll of a few times a day should
 ## The gitconfig File
 
 This is assuming a Linux compatible git client.
+
+One feature of linux compatible is to using Unix line endings, of a single line-feed.
 
 You need the a minimum of the following in the .gitconfig file in your home directory
 
