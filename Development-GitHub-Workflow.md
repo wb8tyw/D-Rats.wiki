@@ -10,6 +10,28 @@ A GitHub Organization project allows the administrators of the project to limit 
 
 A personal GitHub repository does not have any of those controls, and gives collaborators almost the same access as the owner, so it is up to the collaborators to limit what they are doing.
 
+## Note to Microsoft Windows Users
+
+Microsoft has created their own eco-system and default ways of doing things are not always compatible with the rest of the internet.
+
+In general many file formats like ".rtf", ".doc*" are generally only used on Microsoft systems, and in general e-mail communications with projects are expected to be in plain text.
+
+Users on other platforms may not have readers installed to read Microsoft specific document formats, such as RTF format or many formats that Microsoft Office will create by default.
+
+Unfortunately the last time I checked, and I will admit it has been a few years, Microsoft e-mail clients could not be set to send actual plain-text.  When set to plain-text, they send what is known as "Quoted Printable" instead, which while it is all ASCII, many things in the message will be replaces an equals sign and two hex digits, which makes it hard to read at times.
+
+Generally you may want to use a different e-mail client like Thunderbird.
+
+Thunderbird can be configured to send a variant of plain text known as "format-flowed", which while it also has its problems but not nearly as bad as the Microsoft e-mail clients.
+
+Many tools for text Microsoft will use by default a format where each line ends with both a "Carriage Return" and a "Newline".  This shows up poorly on many applications and will cause problems in Pull requests or git commits.
+
+In general text files are expected to be ASCII or UTF-8, and have each line end with a "Newline" character, otherwise known as a linefeed.   Most Microsoft applications can read those formats with no problem.   Older versions of "edit" and "notepad" can not read them.   The program known as "write" or "wordpad" depending on which version of Microsoft windows can read these files with out a problem.
+
+Applications like "Visual Studio Code" of "Programmer's Notepad 2" can also be set to use those formats by default.
+
+Versions of git for Microsoft windows may need special settings to for them to be compatible with cross platform get repositories.
+
 ## General best practices
 
 * Check to see if there is a Wiki for use of the repository that describes the desired policies.
