@@ -1,6 +1,18 @@
-emailgw is a feature for d-rats for connecting to internet email.
+The msgrouting module has a feature for routing messages from d-rats to internet email.
 
-To test it, you need a local mail server setup, as while it being tested, you do not want test e-mails to leak out on to the public internet.
+The emailgw is a feature for d-rats for connecting to internet email to get messages.
+
+# Msgrouting internet e-mail sending
+
+To test msgrouting, you need a local mail server setup, as while it being tested, you do not want test e-mails to leak out on to the public internet.
+
+For actual use, you would use an actual e-mail server.  Many ISPs require you to connect on port 587 or port 465 to e-mail servers that are not inside their network.  This is a measure design make it harder to for criminals to send spam through malware on systems inside their network.
+
+A network owner should be monitoring if someone attempts to connect to port 25 on a server outside their network that has not made prior arrangements with them to whitelist it.   This is one of the most reliable and fastest ways that a network owner can detect and isolate an infected system.
+
+So if you can connect to port 25 to a mail server outside your ISP network, as above, it means that your ISP does not have proper security monitoring set up.
+
+This should be standard practice for all corporate internal networks for the same reason.
 
 Step one, it is documented that you need a fully qualified hostname on your test system.
 I use "example.com" one for testing on my internal network as that is guaranteed to not exist on the public internet.
@@ -63,7 +75,7 @@ Held 0 messages in /var/mail/malmberg
 
 ```
 
-Ok, at this point we have a functional mail server
+At this point we have a functional mail server
 
 In d-rats Preferences, Network, Email Access add your call for e-mail access for both directions.
 Your call must currently include the ID suffix.
