@@ -86,3 +86,39 @@ The source address is one that if this were a real e-mail gateway, an account wh
 
 TODO: Ideally we may want to have an option to have "username+callsign@example.com" format, where the username is the one that is used for sending e-mail in to d-rats, and the callsign is the callsign of the actual sender or for incoming the recipient.  This + notation is part of the e-mail specification and mail servers and clients are suppose to ignore contents between the + and the @ characters, including the +.   Tests in the past have shown that many mail servers and clients are not compliant with this though.
 
+# emailgw internet e-mail fetching
+
+Fetching e-mail with d-rats requires a pop3 server to be setup, which usually requires an smtp server associated with it.
+
+To test emailgw, you will want an isolated pop3 server and associated smtp server to prevent accidents.
+
+Anti-x linux, as stated before is a Debian variant, so Ubuntu commands generally work.
+
+```text
+sudo apt-get update
+sudo apt-get install dovecot-core dovecot-pop3d
+# dovecot configuration options are now in /etc/dovecot/conf.d/ or /etc/dovecot/local.conf
+# The /etc/dovecot/conf.d files are generally processed in alphabetical order and the
+# /etc/dovecot/local.conf is processed last.
+# in general you can add files in the /etc/dovecot/conf.d or add a /etc/dovecot/local.conf file.
+# if you edit an existing file, then on upgrades, it will cause conflicts with upgrades to the
+# dovecot packages.  Debian installers will then stop and prompt you for what action to take for
+# each modified file.
+# This is a convention that Linux distributions have been moving to in order keep local
+# configuration changes from being in conflict with distribution supplied files.
+
+# dovecot defaults to listening on all IP addresses.  That is good enough for testing
+# dovecot defaults to using all installed protocols, since I only installed pop3, again
+# no changes needed
+# dovecot defaults using /var/mail/%user for getting e-mail to read.  Which is also the
+# default for the smtp server I installed for message testing.
+```
+
+In D-rats, the POP3 server is configured by adding an e-mail account.
+I added one with my linux username/password, ssl disabled, default port 110, and action Form, and enabled.
+The other action option is chat.  I will need to find out what the difference is for them.
+
+First bug, the password is displayed in plain text in the configuration form.
+
+
+
