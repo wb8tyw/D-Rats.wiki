@@ -123,6 +123,7 @@ Action option of Chat, writes the message out to all "radio ports" that you have
 For testing, make sure that you have all but your local test "radio ports" disabled.
 
 First bug, the password is displayed in plain text in the configuration form.
+
 Next bug: The edit and remove buttons are active when nothing is selected.
 
 
