@@ -116,9 +116,13 @@ sudo apt-get install dovecot-core dovecot-pop3d
 
 In D-rats, the POP3 server is configured by adding an e-mail account.
 I added one with my linux username/password, ssl disabled, default port 110, and action Form, and enabled.
-The other action option is chat.  I will need to find out what the difference is for them.
+
+Action option of Form puts the message in your Inbox.
+
+Action option of Chat, writes the message out to all "radio ports" that you have active connections on.
+For testing, make sure that you have all but your local test "radio ports" disabled.
 
 First bug, the password is displayed in plain text in the configuration form.
-
+Next bug: The edit and remove buttons are active when nothing is selected.
 
 
