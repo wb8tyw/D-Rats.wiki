@@ -7,10 +7,8 @@ Currently station, call, callsign are used with different meanings.
 Port has multiple meanings in the code: Radio/network connection description or TCP/IP port.
 
 
-call - Amateur Radio call sign
-callsign - Amateur Radio call sign
-
-station - an instance of the station_status.Station class
-
-stationid - Amateur Radio Callsign plus a suffix code.
+* call - Amateur Radio call sign
+* callsign - Amateur Radio call sign
+* station - an instance of the station_status.Station class
+* stationid - Amateur Radio Callsign plus a suffix code.
 
