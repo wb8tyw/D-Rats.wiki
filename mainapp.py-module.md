@@ -6,18 +6,13 @@ This module is over 2100 lines long, and pylint recommends all modules be less t
 Loading the mainapp module causes stdout on win32 to be redirected to a debug.log file.
 On non-win32, it causes the debug_log file to be deleted.
 
-This is going to cause problems if mainapp is imported anywhere other than d-rats.py.
-And a search of the code indicates this is done in several places.
-
-A similar issue is with assigning "_" to gettext.
-
 We need to make sure that internationalization is setup in MainApp __init__() module before the first
 internationalized message is declared in it.
 
 We also have to move the setup of the debut log to before the first message is written to it,
 and integrate its function into the logging module.
 
-Anything in a class that is outside of a function and is not an import is to be treated with suspicion that it
+Anything in a module that is outside of a function and is not an import is to be treated with suspicion that it
 is probably not the best way to do something.
 
 This code is run when the module is imported the first time.
@@ -33,18 +28,22 @@ and currently nothing seems to be specifically trying to handle them if they occ
 Next we find two ping functions outside of a class, and both appear to be potentially dangerous.
 They are used to craft the default ping response to a remote station.
 
-After that we find class CallList.
+# CallLIst class
+
 This appears to be a work in progress as it is updated when a station is hear.
 I can not find anything that ever reads it or clears it, so eventually if you hear enough stations, it will use up all the memory in your computer.   I expect that to take years though.
 
-# MainApp class
+# MainApp class externally referenced methods and properties
 
 MainApp is an extension of the GTK.Application class, so it can not run in a thread, and none of its methods should ever be called from a thread.
 
 Only one instance of the MainApp should ever exist in a program.
 
-Curiously the mainapp instance is stored in a global variable for other modules to access.
+Curiously the MainApp instance is stored in a global variable for other modules to access.
 That type of access can cause confusion in trying to understand how this works, and is again something to look at improving.
+
+In this section only the functions of the MainApp class will be documented.
+The Signal handlers all behave similar to delayed interrupts, so need to be each treated as the start of a new chain of execution.
 
 ## __init__ method
 
@@ -63,17 +62,56 @@ It is responsible for creating the structure for the class.
 * Checks to see if it should report that is is going online.  This also can be deferred to the main method.
 * Starts up a periodic timed trigger every 3 seconds for the self._refresh_location handler.
 
+## config property
+
+This returns the instance of the config Class used by the MainApp instance.
+
+Referenced by qst.py, wl2k.py.
+
+## get_mainapp method
+
+This returns the instance of the MainApp class.
+
+Referenced by qst.py, formgui.py.
+
+## get_position
+
+This gets the current position of the D-Rats station.
+
+Referenced by qst.py, formgui.py.
+
 ## main method
 
 This is the method that should start any actions for d-rats.
 
+Referenced by d-rats.py.
 
+## map property
+
+This is used to access the map window class instance.
+
+Referenced by qst.py.
+
+## smgr property
+
+This is used to access the dict of tuples of SessionManager and SessionCoordinator Pairs, probably could use a better name.
+
+Referenced by wl2k.py.
 
 
 # Handlers
 
+## ev_shutdown handler
 
-## MainApp._refresh_location handler.
+This is a shutdown handler that is run when d-rats main program is exiting.
 
-This is handler is triggered every 3 seconds
+It is to signal all holders of a reference that may be ignoring or not otherwise receiving the shutdown event.
+In d-rats case, the Map window normally hides when it gets this signal instead of closing.
+
+## _refresh_location handler.
+
+This is handler is triggered every 3 seconds.
+It looks like one of its purposes is for a mobile station to be updating its location for when that location is queried or broadcast.
+
+# Internal methods
 
