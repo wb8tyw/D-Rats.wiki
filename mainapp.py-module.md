@@ -84,6 +84,18 @@ Referenced by qst.py, formgui.py.
 
 This is the method that should start any actions for d-rats.
 
+* Copies the default forms from internal directory to user form directory if not present.
+* Clears any stale message locks from a previous session
+* Migrates configuration from single port to multi-port if needed.
+* Attempts to start the Plugin Server
+* Loads in the static routes from the configuration, which may be needed by the plugin server
+* Attempts to start the message router
+* Runs application windows and waits for the application window to be closed.
+* Until that window closes, everything is now handled by background threads and events.
+* After the close, save the configuration.  Need to look into saving configuration as it is changed.
+* If the configured, send a signoff message to each port that is enabled.
+
+
 Referenced by d-rats.py.
 
 ## map property
@@ -94,24 +106,67 @@ Referenced by qst.py.
 
 ## smgr property
 
-This is used to access the dict of tuples of SessionManager and SessionCoordinator Pairs, probably could use a better name.
+This is used to access the dict of tuples of SessionManager and SessionCoordinator Pairs, probably could use a better name.  A better name would be "active_sessions".
 
 Referenced by wl2k.py.
 
+# Virtual methods overrides
+
+A virtual method is a method that overrides a method in a parent class,
+and the parent class methods are what call these routines instead of their internal routines.
+
+Generally a virtual method should call the parent method at some point in its execution, usually as the last step.
+
+## do_activate
+
+This is called as part of the activation of a Application class.
+
+* Creates the Map.Window window
+* Sets a handler to reload map overlays on a reload sources.
+* Sets default settings for the the map.
+* Does a config refresh
+
+## do_quit_mainloop
+
+Called when the main loop is ending.
+
+Currently just being monitored for for diagnostic.
+
+## do_shutdown
+
+Called when the application is being shutdown.
+
+Currently just being monitored for for diagnostic.
 
 # Handlers
 
-## ev_shutdown handler
+## ev_shutdown
 
-This is a shutdown handler that is run when d-rats main program is exiting.
+This is a shutdown handler that is signaled when d-rats main program is exiting.
 
 It is to signal all holders of a reference that may be ignoring or not otherwise receiving the shutdown event.
 In d-rats case, the Map window normally hides when it gets this signal instead of closing.
 
-## _refresh_location handler.
+## _refresh_location
 
 This is handler is triggered every 3 seconds.
 It looks like one of its purposes is for a mobile station to be updating its location for when that location is queried or broadcast.
+
+## __status
+
+This is signaled to update the status window with status text.
+
+## __user_stop_session
+
+Signaled to stop a specific session.
+
+## __user_cancel_session
+
+Signaled to cancel a specific session, just seems to invoke __user_stop_session.
+
+## __user_send_form
+
+
 
 # Internal methods
 
