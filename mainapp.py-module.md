@@ -78,7 +78,14 @@ Referenced by qst.py, formgui.py.
 
 This gets the current position of the D-Rats station.
 
-Referenced by qst.py, formgui.py.
+Referenced by qst.py, formgui.py, and mainapp.py
+
+* gets position from self.gps.get_position()
+* For the above, the self.gps defaults to StaticGPSSource and get_position returns a GPSPosition object.
+* This updates that position with the current configured call sign.
+* It attempts to add the default_gps_comment, if the GPS DPRS Checksum matches.
+  Does the config GUI make sure that the GPS DPRS Checksum matches?
+* A GPSPosition object is returned.
 
 ## main method
 
@@ -152,6 +159,12 @@ In d-rats case, the Map window normally hides when it gets this signal instead o
 This is handler is triggered every 3 seconds.
 It looks like one of its purposes is for a mobile station to be updating its location for when that location is queried or broadcast.
 
+* calls self.get_position()
+* sets the self.__map_point with the position information.
+* Sets the aprs_icon for the self.__map_point
+* adds the point to the stations_overlay object.
+* Updates the status box or the map display
+
 ## __status
 
 This is signaled to update the status window with status text.
@@ -166,7 +179,119 @@ Signaled to cancel a specific session, just seems to invoke __user_stop_session.
 
 ## __user_send_form
 
+Signaled to cause a form to be sent via the session coordinator
 
+## __user_send_file
+
+Signaled to cause a file to be sent via the session coordinator
+
+## __user_send_chat
+
+Signaled to cause a chat message to be sent via the chat_session property of mainapp
+
+## __incoming_chat_message
+
+Signaled by an incoming chat message to be handled via the __chat method of mainapp
+
+## __outgoing_chat_message
+
+Signaled to cause a chat message to be sent via the __chat method of mainapp
+
+## __get_station_list
+
+Signaled to get the current heard station list returned.
+
+## __get_message_list
+
+Signaled to get the shared message list for a destination
+
+## __submit_rpc_job
+
+Signaled to submit and rpc job
+
+## __event
+
+Signaled it looks like to add an event to the event window.
+
+## __config_changed
+
+Signaled when the the configuration is changed.
+
+
+## __show_map_station
+
+Signaled to show the map window by executing the mapwindow show method()
+
+
+## __ping_station
+
+Signaled to ping a station
+
+## __ping_station_echo
+
+Signaled to respond to a ping
+
+## __ping_request
+
+Signaled when a ping request comes in
+
+
+## __ping_response
+
+Signaled on response to a ping?
+
+
+## __incoming_gps_fix
+
+Signaled when an incoming GPS location is received.
+
+## __station_status
+
+Signaled when a station status changes.
+
+## __get_current_status
+
+Signaled to get the current status of a station.
+
+## __session_started
+
+Signaled to start a session and return the event for it
+
+## __session_status_update
+
+Signaled to get a session status?  It just calls __session_started.
+
+## __session_ended
+
+Signaled to end a session?
+
+## __form_received
+
+Signaled when a form is received
+
+## __file_received
+
+Signaled when a file is received
+
+## __form_sent
+
+Signaled for sending a form.
+
+## __file_sent
+
+Signaled for sending a file.
+
+## __get_chat_port
+
+Signaled to get the chat port
+
+## __trigger_msg_router
+
+Signal to trigger message routing?
+
+## __register_object
+
+A signaled to connect other handlers?
 
 # Internal methods
 
