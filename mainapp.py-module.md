@@ -111,9 +111,9 @@ This is used to access the map window class instance.
 
 Referenced by qst.py.
 
-## smgr property
+## active_sessions property
 
-This is used to access the dict of tuples of SessionManager and SessionCoordinator Pairs, probably could use a better name.  A better name would be "active_sessions".
+This is used to access the dict of tuples of SessionManager and SessionCoordinator Pairs.
 
 Referenced by wl2k.py.
 
@@ -174,13 +174,40 @@ This is signaled to update the status window with status text.
 Signaled to stop a specific session.
 
 * This looks up the session object for the port and session id passed.
-* calls session.close(), Longer option is stateful close, otherwise just base close method is so skip some steps.
-* If the session is already close exit, saw a case of recursion earler.
-* 
+* calls RPC session.close(), Longer option is state full close, otherwise just calls base close method is so skip some steps.
+* If the session is already closed, then exit, Added because I saw a case of recursion earlier
+  while debugging python3 changes.
+* RPC Session close sets a threading event to notify the thread the state full connection.
+* RPC Session close clears any outstanding block events.
+* Joins the thread for state full connection, This is the thread end.
 * Calls the base.close method.
 * The base close method calls the session_manager stop_session() method.
-* stop_session method looks 
+* Session_manager stop_session method looks for the rpc session name in the active_sessions dict.
+* if the Session_manager stop_session method does not find the rpc_session name it just exits.
+* Otherwise it flushes any blocks left for it.
+* Details of flushing blocks?
+* If the rpc session is not yet closed, calls session manager control.end_session()
+* The session manager control.end_session does nothing for stateless sessions.
+* The session manager control_end_session for state full sessions attempts to send an T_END frame and
+  get a response to it.  Three retries.
+* The session manager _deregister_session is called.
+* The session manager _deregister_session calls "fire_session_cb(ident, "end")
+* The fire_session_cb goes though dict of registered callbacks and calls them.
+* At this time, the potential registered callbacks are unknown.
+* The session manager _deregister_session tries to remove the session identification from the self.sessions dict.
+* The RPC session close() is called.  Note that this was originally called by that method, So we are now recursing.
 
+As I currently understand this:
+
+*  mainapp.active_sessions is a dict of tuples of [SessionManager, SessionCoordinator] objects,
+   indexed by radio port.
+*  Each Session Manager object has a dict of rpc sessions indexed by a session number.
+*  The rpc session object has these properties that are set when it is registered
+1. property _sm, which is the session manager object.
+1. property _id, which is the session identification number.
+1. property _st, which is the destination station.
+
+So in the SessionManager object, self and self.sessions[index]._sm are always the same.
 
 ## __user_cancel_session
 
