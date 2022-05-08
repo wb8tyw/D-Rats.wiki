@@ -173,6 +173,15 @@ This is signaled to update the status window with status text.
 
 Signaled to stop a specific session.
 
+* This looks up the session object for the port and session id passed.
+* calls session.close(), Longer option is stateful close, otherwise just base close method is so skip some steps.
+* If the session is already close exit, saw a case of recursion earler.
+* 
+* Calls the base.close method.
+* The base close method calls the session_manager stop_session() method.
+* stop_session method looks 
+
+
 ## __user_cancel_session
 
 Signaled to cancel a specific session, just seems to invoke __user_stop_session.
