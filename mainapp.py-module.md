@@ -28,9 +28,9 @@ and currently nothing seems to be specifically trying to handle them if they occ
 Next we find two ping functions outside of a class, and both appear to be potentially dangerous.
 They are used to craft the default ping response to a remote station.
 
-# CallLIst class
+# CallList class
 
-This appears to be a work in progress as it is updated when a station is hear.
+This appears to be a work in progress as it is updated when a station is heard by d-rats.
 I can not find anything that ever reads it or clears it, so eventually if you hear enough stations, it will use up all the memory in your computer.   I expect that to take years though.
 
 # MainApp class externally referenced methods and properties
