@@ -220,9 +220,27 @@ Signaled to cause a form to be sent via the session coordinator
 * Looks up the session_coordinator object for the port
 * Looks like the session_coordinator object contains a reference to the session_manager object.
 * The session_coordinator object adds the filename to list of outgoing forms.
-* The session_coordinator object creates a form.FormTransferSession object
-* details of creation?
-* A form thread is started with a self.session_manager.start_session target.
+* The session_coordinator object creates a reference to the form.FormTransferSession class
+* A form_thread is started with a self.session_manager.start_session target.
+
+### form_thread
+
+* Parameter target = self.session_manager.start_session.
+  This is the function that is used for running the thread.
+* Parameter name: "Form".
+* Parameter dest: Destination stationid.
+* Parameter cls: Class form.FormTransferSession.
+* parameter kwargs: ?
+* Class form.FormTransferSession is a child class of FileTransferSession with a
+  class attribute "type" set to base.T_FORMXFER.
+
+* Creates a form.FormTransferSession object with name="Form", and **kwargs) as variable name session.
+* Details of creating session object?
+* The session state is set to base.ST_SYNC.
+* A session_id is created by register_session(session, dest, reason="new<out")
+* internal of register_sesstion?
+* if dest == "CQCQCQ", a string constant repeated all through d-rats, then return.
+* If this is not a self.control.new_session(session), then deregister the session.
 
 ## __user_send_file
 
