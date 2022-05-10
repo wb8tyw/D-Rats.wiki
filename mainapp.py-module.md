@@ -217,6 +217,13 @@ Signaled to cancel a specific session, just seems to invoke __user_stop_session.
 
 Signaled to cause a form to be sent via the session coordinator
 
+* Looks up the session_coordinator object for the port
+* Looks like the session_coordinator object contains a reference to the session_manager object.
+* The session_coordinator object adds the filename to list of outgoing forms.
+* The session_coordinator object creates a form.FormTransferSession object
+* details of creation?
+* A form thread is started with a self.session_manager.start_session target.
+
 ## __user_send_file
 
 Signaled to cause a file to be sent via the session coordinator
@@ -331,3 +338,7 @@ A signaled to connect other handlers?
 
 # Internal methods
 
+## session_coordinator
+
+This is simply an accessor for session coordinator for an active session indicated by a portname.
+It is only called two places in the mainapp routine.  Looks like something for optimizing away.
