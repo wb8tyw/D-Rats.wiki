@@ -230,17 +230,36 @@ Signaled to cause a form to be sent via the session coordinator
 * Parameter name: "Form".
 * Parameter dest: Destination stationid.
 * Parameter cls: Class form.FormTransferSession.
-* parameter kwargs: ?
 * Class form.FormTransferSession is a child class of FileTransferSession with a
   class attribute "type" set to base.T_FORMXFER.
-
 * Creates a form.FormTransferSession object with name="Form", and **kwargs) as variable name session.
-* Details of creating session object?
+* FormTransferSession is child of FileTransferSession, only difference is type attribute.
+* FileTransferSession is a child of stateful.StateFulSession.
+* StateFulSession is a child of base.Session
+* base.Session initializes some class variables, _sm, _id, _st, rs, and type to none.
+  These are shared with all sessions and just appear to be constant initializers to be overridden by
+  class instances.
+* base.Session creates a transport.BlockQueue object as "inq" property.
+* base.Session creates a threading.Event object as "state_event" property.
+* state is set to base.ST_CLSD
+* stateful.Session creates a transport.BlockQueue object as "data" property.
+* stateful.Session creates a treading.Condition object as "data_waiting" property.
+* stateful.Session creates a threading.Event object as "event" property.
+* stateful.Session creates a threading.Thread(target=self.worker) thread.
+* FileTransferSession because optional status_callback is not specified, the self.internal_status is used.
+  internal_status just logs the status to the console.
+* FileTransferSession creates a NotifyDict object as "stats" property.
+* NotifyDict is a child of dict, that calls a callback function every time it is updated.
 * The session state is set to base.ST_SYNC.
-* A session_id is created by register_session(session, dest, reason="new<out")
-* internal of register_sesstion?
+* A session_id is created by register_session(session, dest, reason="new,out").
+* The session_id is limited from 0 to 255.
+* Create a dict with _sm (session_manager), _id (session_id), and _st (destination station) members.
+* above dict is added to the session_manager object session dict property.
 * if dest == "CQCQCQ", a string constant repeated all through d-rats, then return.
 * If this is not a self.control.new_session(session), then deregister the session.
+
+### form worker thread
+
 
 ## __user_send_file
 
