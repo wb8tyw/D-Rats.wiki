@@ -179,7 +179,7 @@ Signaled to stop a specific session.
   while debugging python3 changes.
 * RPC Session close sets a threading event to notify the thread the state full connection.
 * RPC Session close clears any outstanding block events.
-* Joins the thread for state full connection, This is the thread end.
+* Joins the thread for state full connection, waits for the worker thread to end.
 * Calls the base.close method.
 * The base close method calls the session_manager stop_session() method.
 * Session_manager stop_session method looks for the rpc session name in the active_sessions dict.
@@ -202,7 +202,7 @@ As I currently understand this:
 *  mainapp.active_sessions is a dict of tuples of [SessionManager, SessionCoordinator] objects,
    indexed by radio port.
 *  Each Session Manager object has a dict of rpc sessions indexed by a session number.
-*  The rpc session object has these properties that are set when it is registered
+*  The rpc session object has these properties that are set when it is registered.
 1. property _sm, which is the session manager object.
 1. property _id, which is the session identification number.
 1. property _st, which is the destination station.
@@ -258,7 +258,51 @@ Signaled to cause a form to be sent via the session coordinator
 * if dest == "CQCQCQ", a string constant repeated all through d-rats, then return.
 * If this is not a self.control.new_session(session), then deregister the session.
 
-### form worker thread
+### form worker thread in sessions/stateful.py
+
+* Loops wile self.enabled is true, ends thread when false.
+* call self.send_blocks.
+* send_blocks does the following
+* If self.outstanding and not self.is_timeout, return from send blocks below.
+* calls self.queue_next
+* return from self.queue_next
+* if not self.outstanding, then return from send blocks below.
+* If too many retries, set state base.ST_CLSD, self.enabled False, and return from send_blocks below.
+* if self.waiting_for_ack, call self.send_reqack, and return from send blocks below.
+* Loop for block in self.outstanding
+* variable last_block contains the last block sent.
+* if block sent_event.is_set, increments self.stats['retries'], and block.sent_event.clear.
+* call self._sm.outgoing(self, b_block)
+* Make sure that the frame(block) has a destination station_id.
+* Sets source station to our station_id.
+* Uses either remote session id number or local session id per setup.
+* calls self.tport.send_frame for the block.
+
+* return from self.tport.send_frame.
+* return from _sm.outgoing
+* Append block.seq to list to be acked.
+* if not the first block to be sent, then block.sent_event_wait(forever), call self.update_xmit()
+* set current block to last block
+* end of loop for self.outstanding
+* call self.send_reqack.
+* builds a DDT2EncodedFrame of type T_REQACK
+* calls self._sm.outgoing(self, frame) as above.
+* return from send_reqack.
+* call last_block.send_event_wait(forever).
+* return from send_event_wait.
+* call self.update_xmt that updates xmit stats.  (Used for calculating timeout.
+* return from send_blocks.
+* call self.recv_blocks.
+* recv_blocks does ?
+* Does route trip calculation.
+* Chekcs self.outstanding and self.outq.peek
+* self.outq.peek does ?
+* If nothing outstanding peek returns true, got to start of loop
+* lf self.outstanding then wait 1 second, call self.event_clear and goto start of loop.
+* wait for self.IDLE_TIMEOUT (?)
+* if session times out set session state to base.ST_CLSD and disable thread.
+* call self.event.clear.
+* go to start of loop.
 
 
 ## __user_send_file
