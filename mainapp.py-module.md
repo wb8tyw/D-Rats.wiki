@@ -348,19 +348,22 @@ Signaled by an incoming chat message to be handled via the __chat method of main
 * Check to see if destination station is either "CQCQCQ" or the "callsign" actually stationid
   of the d-rats user.  If not either, return.
 * calls self.__chat(src, dst, data, True, port)
-* self.__chat check if pluginrv is active and calls pluginsrv.incoming_chat_message.
-* ?
+* self.__chat check if pluginsrv is active and calls pluginsrv.incoming_chat_message.
+* pluginsrv.incoming_chat_message only processes the messages for any remote applications
+  listening for chat messages.
 * return from pluginsrv.incoming_chat_message.
 * if src is not "CQCQCQ", call self.seen_callsigns.set_call_time
-* ?
+* self.seen_callsigns records the time.  Have not found anything reading this data.
 * return from self.seen_callsigns.set_call_time
 * kwargs['priv_src'] set if src is not "CQCQCQ"
 * defines a do_incoming function to be "@run_gtk_locked.
-* GLib.idle_add is used to call the do_incoming function in the background.
+* run_gtk_locked is using deprecated calls for Gdk.threads routines, so decorator is being removed.
+* GLib.idle_add is used to call the do_incoming function when GTK is otherwise idle.
 * return from self.__chat.
 
 ### do_incoming delayed call
 * call self.mainwindow.tabs["chat"].display_line()
+* This figures out how to display the line on the chat window.
 * return from display_line()
 
 ## __outgoing_chat_message
@@ -369,18 +372,31 @@ Signaled to cause a chat message to be sent via the __chat method of mainapp
 
 Signaled from session.chat.write() method.
 
+Processed the same as __incoming_chat_message above, except that the __chat() method changes
+the color the message is displayed as.
 
 ## __get_station_list
 
-Signaled to get the current heard station list returned.
+Signaled to get the current reachable heard station list returned.
+
+* Builds a dict of stations indexed by radio port from the active_stations property.
+* calls self.mainwindow.tabs["stations"].get_stations() which returns to a station_list variable.
+* The main_stations.get_stations object gets stations stored the object and returns a list of Station objects.
+* return from get_stations
+* Loops through the stations in the station list.
+* Add stations heard from the station_list variable that there is an active port for.
+* End of loop through the stations
+* returns the stations dict
 
 ## __get_message_list
 
 Signaled to get the shared message list for a destination
 
+
+
 ## __submit_rpc_job
 
-Signaled to submit and rpc job
+Signaled to submit an rpc job
 
 ## __event
 
