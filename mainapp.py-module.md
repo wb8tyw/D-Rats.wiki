@@ -100,7 +100,7 @@ This is the method that should start any actions for d-rats.
 * Runs application windows and waits for the application window to be closed.
 * Until that window closes, everything is now handled by background threads and events.
 * After the close, save the configuration.  Need to look into saving configuration as it is changed.
-* If the configured, send a signoff message to each port that is enabled.
+* If configured, send a signoff message to each port that is enabled.
 
 
 Referenced by d-rats.py.
@@ -230,6 +230,8 @@ Signaled to cause a form to be sent via the session coordinator
 * Parameter name: "Form".
 * Parameter dest: Destination stationid.
 * Parameter cls: Class form.FormTransferSession.
+* Parameter blocksize: block size of transfer, not set by form, overridden by file.
+* Parameter outlimit: Block outlimit, default 8, not set by Form, overridden by file.
 * Class form.FormTransferSession is a child class of FileTransferSession with a
   class attribute "type" set to base.T_FORMXFER.
 * Creates a form.FormTransferSession object with name="Form", and **kwargs) as variable name session.
@@ -277,7 +279,9 @@ Signaled to cause a form to be sent via the session coordinator
 * Sets source station to our station_id.
 * Uses either remote session id number or local session id per setup.
 * calls self.tport.send_frame for the block.
-
+* transport.send_frame checks to see if the transport is active, if not it returns (No status return)
+* transport.send_frame calls self.outq.enqueue, which adds the frame to the list of going frame.
+* return from self.outq.enqueue.
 * return from self.tport.send_frame.
 * return from _sm.outgoing
 * Append block.seq to list to be acked.
@@ -304,22 +308,67 @@ Signaled to cause a form to be sent via the session coordinator
 * call self.event.clear.
 * go to start of loop.
 
+### Data flow summary for form transfer:
+* form file name is added to list of outgoing forms.
+* Unknown what starts processing the file at this time.
+* Once the file starts being processed, blocks put on transport outgoing queue.
+* responses come from transport incoming queue.
 
 ## __user_send_file
 
 Signaled to cause a file to be sent via the session coordinator
 
+* Looks up the session_coordinator object for the port
+* Looks like the session_coordinator object contains a reference to the session_manager object.
+* The session_coordinator object adds the filename to list of outgoing files.
+* The session_coordinator object creates a reference to the form.FileTransferSession class
+* A file_thread is started with a self.session_manager.start_session target.
+
+Common code for the __user_send_form signal for threads.
+
 ## __user_send_chat
 
-Signaled to cause a chat message to be sent via the chat_session property of mainapp
+Signaled to cause a chat message to be sent via the chat_session property of mainapp.
+
+* Has two options, write, and write_raw.
+* The session.chat object for the port is looked up.
+* for the write_raw option, the chat.session object _sm.outgoing sends a frame and returns.
+  See __user_send_form.
+* for the write option, the signal outgoing-chat-message is emitted,
+  with parameters self._sm.station and self_st, and data)
+* stateless.StatelessSession.write(self, data, dest), the parent write method is called.
+* StatelessSession.write creates a DDT2EncodedFrame, populates it, sets the compress attribute.
+* calls chat.session object _sm.outgoing sends a frame and returns.
+* return from stateless.StatelessSession and return.
 
 ## __incoming_chat_message
 
 Signaled by an incoming chat message to be handled via the __chat method of mainapp
 
+* Check to see if destination station is either "CQCQCQ" or the "callsign" actually stationid
+  of the d-rats user.  If not either, return.
+* calls self.__chat(src, dst, data, True, port)
+* self.__chat check if pluginrv is active and calls pluginsrv.incoming_chat_message.
+* ?
+* return from pluginsrv.incoming_chat_message.
+* if src is not "CQCQCQ", call self.seen_callsigns.set_call_time
+* ?
+* return from self.seen_callsigns.set_call_time
+* kwargs['priv_src'] set if src is not "CQCQCQ"
+* defines a do_incoming function to be "@run_gtk_locked.
+* GLib.idle_add is used to call the do_incoming function in the background.
+* return from self.__chat.
+
+### do_incoming delayed call
+* call self.mainwindow.tabs["chat"].display_line()
+* return from display_line()
+
 ## __outgoing_chat_message
 
 Signaled to cause a chat message to be sent via the __chat method of mainapp
+
+Signaled from session.chat.write() method.
+
 
 ## __get_station_list
 
