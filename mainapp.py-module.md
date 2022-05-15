@@ -392,25 +392,56 @@ Signaled to get the current reachable heard station list returned.
 
 Signaled to get the shared message list for a destination
 
-
+* Calls self.mainwindow.tabs["messages"].get_shared_message(station)
+* get_shared_messages gets a list of shared messages from the inbox directory.
+* returns a list of shared messages.
 
 ## __submit_rpc_job
 
-Signaled to submit an rpc job
+Signaled to submit an rpc job.
+
+* Calls self.rpc_session(port).submit(job)
+* sessions.rpc.submit calls self.__getseq to get the next job id for that object instance.
+* sessions.rpc.submit calls self.__send_job.
+* __send_job calls self.__job_to_frame to create a frame for the RPC job.
+* __send_job calls _sm.outgoing to send the frame.
+* returns from __send_job.
+* records the job in the rpc instance.
+* returns from submit(job).
 
 ## __event
 
 Signaled it looks like to add an event to the event window.
 
+* Calls self.mainwindow.tabs["messages"].event(event)
+* main_events.EventTab.event calls Glib.idle_add to display the event.
+
+### main_events.EventTab.self._event delayed routine
+* Stores the event in the widget storage.
+* calls self._notice.
+* self._notice emits a "notice" signal, which triggers the mainwindow._maybe_blink handler.
+* self._notice adjusts the color of the message as needed.
+* returns from self.notice.
+* emits a ("status", event._message) signal, which triggers the MainApp.__status handler above.
+
 ## __config_changed
 
 Signaled when the the configuration is changed.
 
+* calls self.refresh_config
+* Lookup current callsign
+* set the current GPS units.
+* refresh comms
+* refresh gps
+* refresh_mail_threads
+* refresh_map
+* return from self.refresh_config
 
 ## __show_map_station
 
 Signaled to show the map window by executing the mapwindow show method()
 
+* Calls self.map.show() to make the map visible.
 
 ## __ping_station
 
