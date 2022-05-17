@@ -447,19 +447,29 @@ Signaled to show the map window by executing the mapwindow show method()
 
 Signaled to ping a station
 
+* Calls self.chat_session(port).ping_station(station)
+
 ## __ping_station_echo
 
 Signaled to respond to a ping
+
+* Calls self.chat_session(port).ping_echo_station(station, data, callback, cb_data)
 
 ## __ping_request
 
 Signaled when a ping request comes in
 
+* Creates ping request message string
+* Creates a main_events.PingEvent object
+* Calls self.mainwindow.tabs["event"].event(event)
 
 ## __ping_response
 
 Signaled on response to a ping?
 
+* Creates a ping response message string
+* Creates a main_events.PingEvent object
+* Calls self.mainwindow.tabs["event"].event(event)
 
 ## __incoming_gps_fix
 
