@@ -475,6 +475,67 @@ Signaled on response to a ping?
 
 Signaled when an incoming GPS location is received.
 
+Signaled by d_rats.sessions.chat.incoming_data method.
+Nothing using the returned data.
+
+* Looks up self.mainwindow.tabs["event"].last_event_time for fix.station.
+* last_event_time does ?
+* return from last_event_time method. 
+* if more than 300 seconds, call self.mainwindow.tabs["event"].finalize_last for fix.station
+* finalize_last does ?
+* return from finalize_event.
+* call fix.set_relative_to_current with self.get_position()
+* get_position does ?
+* return from get_position passed to set_relative_to_current.
+* set_relative_to_current does ?
+* return from set_relative_to_current
+* creates a main_events.PosReportEvent object for the gps fix.
+* PosReportEvent does ?
+* return from PosReportEvent.
+* updates self.mainwindow.tabs["event"].event with event.
+* self.mainwindow...event method does ?
+* return from self.mainwindow... event method.
+* updates self.mainwindow.tabs["stations].saw_station with the GPS fix.
+* saw_station does ?
+* return from saw_station.
+* if configured for time_stamping positions:
+* Use source_for_station to find the source for the station.
+* calls self.map.get_map_source to return a map source object or None.
+* self.map.get_map_source does ?
+* returns form self.get_map_source.
+* if we got a map source object return it.
+* Attempt to create a MapFileSource.open_source_by_name for the station.
+* MapFileSource.open_source_by_name does?
+* return from MapFileSource.open_source_by_name.
+* If create fails, return a self.station_overlay map source object.
+* if create succeeds, call self.add_map_source to add the source.
+* add_map_source does ?
+* return from add_map_source.
+* return from source_for_station with map source.
+* Append the current time as a string to the fix.station member.
+* If not configured for time_stamping positions:
+* Use the self.stations_overlay for the source for the station.
+* end of if block
+* Create a map_sources.MapStation object from fix in a variable named point.
+* map_sources.MapStation object does ?
+* If the fix does not have an APRS icon then force a default.
+* call point.set_icon_from_aprs_sym with fix.aprs_icon.
+* set_icon_from_aprs_sym does ?
+* return from set_icon_from_aprs_sym.
+* Call source.add_point with point
+* add_point does ?
+* return from add_point.
+* call source.save
+* source.save does ?
+* return from source.save.
+* Tests if a mapserver is active
+* ?
+* end of it map server is active.
+* creates a gps.StaticGPSSource object for fix.
+* gps.StaticGPSSource does ?
+* return from gps.StaticGPSSource
+* return from signal, with the gps.StaticGPSSource, nothing uses this return.
+
 ## __station_status
 
 Signaled when a station status changes.
