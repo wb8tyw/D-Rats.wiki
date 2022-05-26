@@ -174,7 +174,8 @@ This is signaled to update the status window with status text.
 Signaled to stop a specific session.
 
 * This looks up the session object for the port and session id passed.
-* calls RPC session.close(), Longer option is state full close, otherwise just calls base close method is so skip some steps.
+* calls RPC session.close(), Longer option is state full close,
+  otherwise just calls base close method is so skip some steps.
 * If the session is already closed, then exit, Added because I saw a case of recursion earlier
   while debugging python3 changes.
 * RPC Session close sets a threading event to notify the thread the state full connection.
@@ -532,10 +533,16 @@ Nothing using the returned data.
 * source.save does saves the point information to a file.
 * return from source.save.
 * Tests if a mapserver is active
-* ?
+* if a map server is active, then calls self.callback_gps
+* callback_gps attempts to connect to the mapserver.
+* callback_gps sends a json formatted message and closes the connection to the mapserver
+* message format is:
+  '{ "lat": "%f", "lng": "%f", "station": "%s", "comments": "%s","timestamp": "%s"  }' % \
+  (flat, flng, station, comments, strftime("%Y-%m-%d %H:%M:%S", gmtime()))
+* return from callback_gps
 * end of it map server is active.
 * creates a gps.StaticGPSSource object for fix.
-* gps.StaticGPSSource does ?
+* gps.StaticGPSSource is a GPS source that just returns a stored value with no thread.
 * return from gps.StaticGPSSource
 * return from signal, with the gps.StaticGPSSource, nothing uses this return.
 
@@ -543,17 +550,40 @@ Nothing using the returned data.
 
 Signaled when a station status changes.
 
+* calls self.mainwindow.tabs["stations"].saw_stations to update station widget
+* Tries to get a status from the message, default is to report the code.
+* Valid status codes are 0: UNKNOWN, 1: ONLINE, 2: UNATTENDED, 9: OFFLINE
+* Creates an Event for the status
+* calls self.window.tabs["event"].event to update event window.
+
 ## __get_current_status
 
-Signaled to get the current status of a station.
+Signaled to return what is currently a constant dict.
+
+Appears to be signaled once in ui.sessions.chat.
+
+* calls self.mainwindow_tabs["stations"].get_status to get a dict of status codes indexed by status text.
+* This is done by processing another static dict and then returning the result.
+* This effectively constant data is then returned.
+
+## __get_current_position
+
+Signaled to return a gps.GPSPosition for a station.
+
+What happens to a raised exception in a signal handler?
+
+* If station is None, return current position for this station.
+* Look up station in known stationids.
+* raise an exception if the station is not known.
 
 ## __session_started
 
-Signaled to start a session and return the event for it
+Signaled to create and display an event for a session start and return the event for it
 
 ## __session_status_update
 
-Signaled to get a session status?  It just calls __session_started.
+Signaled create and report an event for the session status  It just calls __session_started.
+Does not return a result.
 
 ## __session_ended
 
