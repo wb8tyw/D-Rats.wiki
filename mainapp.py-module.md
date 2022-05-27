@@ -587,7 +587,18 @@ Does not return a result.
 
 ## __session_ended
 
-Signaled to end a session?
+Signaled to when a session has ended unexpectedly?
+
+* Calls __session_started to update the event display
+* calls event.set_restart_info((stationid, filename)
+* set_restart_info does ?
+* return from set_restart_info
+* calls event.set_as_final
+* set_as_final does?
+* return from set_as_final
+* calls self.msgrouter.form_xfer_done(filename, port, True), True indicates transfer failed.
+* form_xfer_done does ?
+* return from form_xfer_done
 
 ## __form_received
 
