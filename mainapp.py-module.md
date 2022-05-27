@@ -590,23 +590,39 @@ Does not return a result.
 Signaled to when a session has ended unexpectedly?
 
 * Calls __session_started to update the event display
-* calls event.set_restart_info((stationid, filename)
-* set_restart_info does ?
-* return from set_restart_info
-* calls event.set_as_final
-* set_as_final does?
-* return from set_as_final
+* calls event.set_restart_info((stationid, filename) to set the restart info for the event.
+* calls event.set_as_final which marks this as the end of a series of events for a given group.
 * calls self.msgrouter.form_xfer_done(filename, port, True), True indicates transfer failed.
-* form_xfer_done does ?
+* form_xfer_done makes sure message is unlocked.
+* form_xfer_done looks up the stationid that the filename was for.
+* form_xfer_done increments the failed count for that stationid, as noted above.
+* form_xfer_done removes the stationid from the __sent_call dict.
+* form_xfer_done removes the filename from the __file_to_call dict.
+* form_xfer_done removes the port from the __sent_port dictionary.
 * return from form_xfer_done
 
 ## __form_received
 
-Signaled when a form is received
+Signaled when a form is received.
+
+* Creates a formgui.FormFile object from the filename as 'ffile'
+* Looks up some information from the form
+* If form is to be forwarded?
+* Move form to outbox for transfer to next station.
+* Else if form is not forwarded?
+* Move form to inbox.
+* End if.
+* Make sure the form is unlocked.
+* calls self.mainwindow.tabs["messages"].refresh_if_folder on the updated folder.
+* creates a main_events.FormEvent for that ID num and port.
+* call event.set_as_final
+* calls self.mainwindow.tabs["event"].event for the event.
 
 ## __file_received
 
-Signaled when a file is received
+Signaled when a file is received.
+
+
 
 ## __form_sent
 
