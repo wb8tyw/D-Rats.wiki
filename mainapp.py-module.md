@@ -357,7 +357,7 @@ Signaled by an incoming chat message to be handled via the __chat method of main
 * self.seen_callsigns records the time.  Have not found anything reading this data.
 * return from self.seen_callsigns.set_call_time
 * kwargs['priv_src'] set if src is not "CQCQCQ"
-* defines a do_incoming function to be "@run_gtk_locked.
+* defines a do_incoming function to be "@run_gtk_locked".
 * run_gtk_locked is using deprecated calls for Gdk.threads routines, so decorator is being removed.
 * GLib.idle_add is used to call the do_incoming function when GTK is otherwise idle.
 * return from self.__chat.
@@ -622,23 +622,72 @@ Signaled when a form is received.
 
 Signaled when a file is received.
 
-
+* creates a main_events.FileEvent for that ID num and port.
+* call event.set_as_final
+* calls self.mainwindow.tabs["messages"].refresh_local
+* calls self.mainwindow.tabs["event"].event for the event.
 
 ## __form_sent
 
-Signaled for sending a form.
+Signaled when a form is successfully sent.
+
+* creates a main_events.FormEvent for that ID num and port.
+* call event.set_as_final
+* calls self.mainwindow.tabs["messages"].message_sent for the form filename.
+* message_sent moves the message file sent from the outbox to the sent box.
+* return from message_sent
+* calls self.mainwindow.tabs["event"].event for the event.
 
 ## __file_sent
 
-Signaled for sending a file.
+Signaled when a file is successfully sent.
+
+* creates a main_events.FileEvent for that ID num and port.
+* call event.set_as_final
+* calls self.mainwindow.tabs["messages"].file_sent for the form filename.
+* file_sent has if self._remote is a RemoteFileView object.
+* file_sent moves the file sent from the remote outstanding list.
+* Store the file in the list of the RemoteFileView object.
+* file_sent endif.
+* return from file_sent
+* calls self.mainwindow.tabs["event"].event for the event.
 
 ## __get_chat_port
 
 Signaled to get the chat port
 
+* calls self.mainwindow.tabs["chat"].get_selected_port
+* get_selected_port looks the "chat_destination" Gtk.GtkComboBoxText object.
+* from the Gtk.ComboBoxText object get and returns the active text.
+* returns the port
+
 ## __trigger_msg_router
 
-Signal to trigger message routing?
+Signal to trigger message routing.
+
+* if an account is not given, call self.msgrouter.trigger
+* msgrouter.trigger if the thread is not alive will start it.
+* if the thread was already alive, then call its __event.set().
+* return from msgrouter.trigger
+* else if account is "@WL2K"?
+* calls wl2k.wl2k_auto_thread to create a WinLInkTelnetThread or WinLinkAGWThread object.
+* if AGW thread connection?
+* Check for an active radio port is done.
+* pipe.get_agw_connection is called.
+* get_agw_connection does returns an agw.AGWConnection object.
+* return from get_agw_connection.
+* WinLinkAGWThread object is started with the agw_connection.
+* self.__connect_object to connect signals to the thread object
+* signals are "mail-thread-complete", "event", "form-received", "form-sent".
+* start the thread object.
+* else if account is in list of known threads?
+* call self.mail_threads[account].trigger method.
+* return from self.mail_threads[account].trigger method.
+* else
+* Create an AccountEmailThread object.
+* Creation of AccountEmailThread?
+* Start the thread object.
+* end of if blocks
 
 ## __register_object
 
