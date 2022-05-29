@@ -684,8 +684,7 @@ Signal to trigger message routing.
 * call self.mail_threads[account].trigger method.
 * return from self.mail_threads[account].trigger method.
 * else
-* Create an AccountEmailThread object.
-* Creation of AccountEmailThread?
+* Create an AccountMailThread object for account name.
 * Start the thread object.
 * end of if blocks
 
