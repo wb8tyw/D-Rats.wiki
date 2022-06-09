@@ -120,21 +120,25 @@ This is actually pretty costly CPU utilization.
 
 On a server that supports advanced serial hardware, you can have serial reads that the driver handles transferring incoming data directly to memory, but it needs to be told when how to detect when a packet ends.
 
-The CPU loading for the DMA transfers is typically less than 1/10th or less.
+The CPU loading for the DMA transfers is typically less than 1/10th or less than using a system that interrupts
+for every character transferred.
 
 ### USB and Network Serial ports.
 
 USB serial ports have one significant difference from typical PC Serial ports that has shown up in stress tests.
 
+The D-Rats application does not appear to be affected by this difference, so this is informational.
+
 A USB serial port is a DMA device.  Unlike a physical serial port though were the octet is immediately sent
 or received to the destination, the USB serial port delays relaying the characters for a small period of time so
-that it can more efficiently transfer the data.
+that it can more efficiently transfer the data by transferring multiple characters.
 
 For a human typing, you will not notice a difference, and this generally works well.
 
-But for a protocol that is expecting short turn around times to responses, I have seen reports of communications failures.
+But for a protocol that is expecting short turn around times to responses, I have seen bug reports of communications failures.
 
 A network serial port should behave the same way, however I do not have reports of this being an issue.
+
 
 ## Network ports
 
@@ -220,12 +224,16 @@ Some properties can be directly accessed, and some must be accessed by a method.
 
 Calling a method or changing a property can result in a event being signaled.
 
-Only virtual methods of a GTK object should be overridden if you are creating a python class
+I would expect only virtual methods of a GTK object should be overridden if you are creating a python class
 to extend an existing GTK widget.
 
-When you override a virtual method, your method may be called by internal GTK signaled events to the object.
+When you override a virtual method, your method may be called by internal GTK signaled events to the object, is how I understand it.
 
+Gtk virtual methods start with the prefix "do_".
 
 # Python
 
-Still do do.
+Python is a an opject oriented system.
+
+A class can have an __init__ method to set it up.   Generally you only want to be doing a minimal amount
+of work like setting up variables for future use.   If an __init__ method does more than that, it can make debugging and following the program code harder.
