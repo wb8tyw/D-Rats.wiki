@@ -233,7 +233,22 @@ Gtk virtual methods start with the prefix "do_".
 
 # Python
 
-Python is a an opject oriented system.
+## Python is a an object oriented system.
 
-A class can have an __init__ method to set it up.   Generally you only want to be doing a minimal amount
-of work like setting up variables for future use.   If an __init__ method does more than that, it can make debugging and following the program code harder.
+A class can have an __init__ method to set it up.
+Generally you only want to be doing a minimal amount of work like setting up variables for future use.
+If an __init__ method does more than that, it can make debugging and following the program code harder.
+
+## Single underscore prefix
+
+For simple variables, this prefix indicates that the variable is unused.
+This is the case where a routine returns more a tuple with more variables than you need,
+or the implementation of a method or function required by an interface has parameters that are not used.
+Its major purpose is to tell programmers and code checking tools that this variable is unused.
+
+In the past it was also used as a temporary variable, that should not be done in new code.
+
+For class method names and instance names, this is indicating that the method is private.
+That means any reference to it in another class is a bug.
+
+
