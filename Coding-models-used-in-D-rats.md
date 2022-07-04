@@ -239,6 +239,8 @@ A class can have an __init__ method to set it up.
 Generally you only want to be doing a minimal amount of work like setting up variables for future use.
 If an __init__ method does more than that, it can make debugging and following the program code harder.
 
+Properties in classes that have values that are common to all instances of a class should really be class variables.  Class variables are read only to object methods.
+
 ## Single underscore prefix
 
 For simple variables, this prefix indicates that the variable is unused.
@@ -251,4 +253,11 @@ In the past it was also used as a temporary variable, that should not be done in
 For class method names and instance names, this is indicating that the method is private.
 That means any reference to it in another class is a bug.
 
+The _() is a special case for internationalization using gettext.
 
+## Double underscore_prefix
+
+Python has special method names with both a double underscore prefix and double underscore suffix.
+
+The "__" prefix on user created method names and properties is for hiding them from child classes.
+For classes that do not have child classes, there should not be any "__" prefixes on their property names.
