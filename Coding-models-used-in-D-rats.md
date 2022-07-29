@@ -261,3 +261,16 @@ Python has special method names with both a double underscore prefix and double 
 
 The "__" prefix on user created method names and properties is for hiding them from child classes.
 For classes that do not have child classes, there should not be any "__" prefixes on their property names.
+
+# Distribution formats
+
+For distributing python packages, only two compression schemes should be used.  Zip format and Gzip format.
+The bzip2 format may also be used in the future.
+
+Microsoft windows knows how to decompress Zip archives with out additional tools.
+The Python PIP program knows how to decompress Tar formats.
+
+The RAR format should not be used for new packages, it requires the end user to scramble to find a tool to
+decompress RAR files, and many of the sites that show up in the search are fake download sites that even if they
+download the actual wanted tool, they will also install malware on your system.  In some cases they are known
+to have modified the wanted tool to include the malware in its package.
