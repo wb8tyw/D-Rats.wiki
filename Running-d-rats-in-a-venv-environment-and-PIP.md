@@ -49,7 +49,7 @@ Linux VENV creation:
 `python3 -m venv $(hostname -s)_venv --system-site-packages --symlink`
 
 For msys2, I could not create the venv on a network drive so I used the home directory for my user.
-`python -m venv my_hostname_venv --system-site-packages`
+`python -m venv ~/my_hostname_venv --system-site-packages`
 
 To activate the venv is simple:
 On linux: `source $(hostname -s)_venv/bin/activate`
