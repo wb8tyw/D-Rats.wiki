@@ -2,6 +2,13 @@ Git hooks are scripts that are run based on various git actions.
 
 A git hook is being setup that will run a number of checks before allowing the commit to be created.
 
+D-rats developers should start using the pre-commit hook file when it becomes avaialble.
+
+A githook has to be installed by the end user manually.
+
+For d-rats that is done by `cp tests/pre-comit .git/pre-commit`.
+You must make sure that the .git/pre-commit has read and execute access.
+
 Planned checks are:
 
 * Pylint       Python style and syntax check
