@@ -14,25 +14,26 @@ A personal GitHub repository does not have any of those controls, and gives coll
 
 Microsoft has created their own eco-system and default ways of doing things are not always compatible with the rest of the internet.
 
-In general many file formats like ".rtf", ".doc*" are generally only used on Microsoft systems, and in general e-mail communications with projects are expected to be in plain text unless the project management states otherwise.
+In general many file formats like ".rtf", ".doc*" are generally only used on Microsoft systems, and in general e-mail communications with projects are expected to be formatted in plain text unless the project management states otherwise.
 
-Users on other platforms may not have readers installed to read Microsoft specific document formats, such as RTF format or many formats that Microsoft Office will create by default, so some attachments may not be readable or be harder to read for other platforms.
+Users on other platforms may not have readers installed to read Microsoft specific document formats, such as RTF format or some of many formats that Microsoft Office will create by default, so some attachments may not be readable or be harder to read for other platforms.
 
-Many mailing lists and e-mail clients will attempt to convert HTML to plain-text automatically.  This conversion is never perfect, and content from your message may be lost.
+Many mailing lists and e-mail clients will attempt to convert HTML to plain-text automatically.  This conversion is never perfect, and content from your message may be lost with out you realizing it.
 
 And many developers will have HTML rendering disabled by default on their e-mail clients, partially because plain text can be easier to read, and also because many security exploits have occurred with HTML e-mail rendering programs in the past where systems have been infected by just opening an specially crafted message.
 
 Unfortunately the last time I checked, and I will admit it has been a few years, Microsoft e-mail clients could not be set to send actual plain-text.  When set to plain-text, they send what is known as "Quoted Printable" instead, which while it is all ASCII, many things in the message will be replaces an equals sign and two hex digits, which makes it hard to read at times.
 
-Generally you may want to use a different e-mail client like Thunderbird.
+Generally you may want to use a different e-mail client like Thunderbird for communication with open source projects.
 
 Thunderbird can be configured to send a variant of plain text known as "format-flowed", which while it also has its problems but not nearly as bad as the Microsoft e-mail clients.
 
-Many tools for text Microsoft will use by default a format where each line ends with both a "Carriage Return" and a "Newline".  This shows up poorly on many applications and will cause problems in Pull requests or git commits.
+Many tools for text on a Microsoft platform will use by default a format where each line ends with both a "Carriage Return" and a "Newline".  This shows up poorly on many applications and will cause problems in Pull requests or git commits.
 
 In general text files are expected to be ASCII or UTF-8, and have each line end with a "Newline" character, otherwise known as a linefeed.   Most Microsoft applications can read those formats with no problem.   Older versions of "edit" and "notepad" can not read them.   The program known as "write" or "wordpad" depending on which version of Microsoft windows can read these files with out a problem.
 
-Applications like "Visual Studio Code" of "Programmer's Notepad 2" can also be set to use those formats by default.
+Applications like "Visual Studio Code" of "Programmer's Notepad 2" can also be set to use what they call Unix line
+endings by default.
 
 Versions of git for Microsoft windows may need special settings to for them to be compatible with cross platform get repositories.
 
@@ -86,21 +87,38 @@ Pull requests for a bug fix should be linked to a ticket, describing the bug or 
 * A merged or closed Pull Requests generally should not get additional comments, unless it is clear that merging
 of the Pull Request introduced a new bug.
 
-* Bug specific comments go into tickets.
+* Bug specific comments should go into tickets, not the Pull Request.
 
 * Use a fork of the upstream repository.
 
 * Never commit to the master branch directly after the initial commit to create the repository.
 
-* Make a note of the commit message format used by the upstream.
-There are tools to create change logs and release notes from the commit comments.
-
-https://www.conventionalcommits.org/en/v1.0.0/
-https://mokkapps.de/blog/how-to-automatically-generate-a-helpful-changelog-from-your-git-commit-messages/
-
 * Git has its own general assumptions about the commit message and generally the vim editor will let you know if you are not in compliance by highlighting the violation.
 
-TODO: find a link for formatting a git commit message properly.
+See [git-scm.com Distributed-Git-Contributing-to-a-Project](https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project) for some strong recommendation for formatting a commit message.
+
+* Make a note of the commit message format used by the upstream.
+
+I prefer to have a commit message list which files were changed in the commit and a brief description of what
+the change was.
+
+There are tools to create change logs and release notes from the commit comments.
+
+Python packaging is now stating that the [Towncrier](https://github.com/twisted/towncrier) be used to maintain the
+NEWS.rst file.  [Towncrier](https://github.com/twisted/towncrier) does read the git commit comments to create
+its content.
+
+It is possible that in the future, we can create a script to create the [Towncrier](https://github.com/twisted/towncrier) files as needed.
+
+Note that the [Towncrier](https://github.com/twisted/towncrier) tool to create the files in the changes directory does not need to be used.  It just creates an empty file with the name given.  The [Towncrier](https://github.com/twisted/towncrier) tool only needs to be run as part of packaging a release.
+
+Some other links:
+
+[Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
+
+[Mokkapps.de blog on how to automatically generate a helpful changelog from your git commit messages/](https://mokkapps.de/blog/how-to-automatically-generate-a-helpful-changelog-from-your-git-commit-messages/)
+
+
 
 ## Keeping fork up to date with upstream
 
