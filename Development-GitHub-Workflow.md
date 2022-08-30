@@ -12,7 +12,7 @@ A personal GitHub repository does not have any of those controls, and gives coll
 
 ## Note to Microsoft Windows Users
 
-Microsoft has created their own eco-system and default ways of doing things are not always compatible with the rest of the internet.
+Microsoft has created their own ecosystem and default ways of doing things are not always compatible with the rest of the internet.
 
 In general many file formats like ".rtf", ".doc*" are generally only used on Microsoft systems, and in general e-mail communications with projects are expected to be formatted in plain text unless the project management states otherwise.
 
@@ -100,7 +100,7 @@ See [git-scm.com Distributed-Git-Contributing-to-a-Project](https://git-scm.com/
 * Make a note of the commit message format used by the upstream.
 
 I prefer to have a commit message list which files were changed in the commit and a brief description of what
-the change was.
+the change was under them.
 
 There are tools to create change logs and release notes from the commit comments.
 
@@ -117,8 +117,6 @@ Some other links:
 [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
 
 [Mokkapps.de blog on how to automatically generate a helpful changelog from your git commit messages/](https://mokkapps.de/blog/how-to-automatically-generate-a-helpful-changelog-from-your-git-commit-messages/)
-
-
 
 ## Keeping fork up to date with upstream
 
@@ -166,16 +164,6 @@ Todo, add the git commands that setup the file.  I just normally use a text edit
 * Commit the change to the branch.
 
 * Push the change to the branch on your local fork.
-
-~~~bash
-[user]
-	email = wb8tyw@gmail.com
-	name = John E. Malmberg
-[core]
-	editor = vim
-[push]
-	default = simple
-~~~
 
 At this point ideally some automation will be run to do linting and some testing on the code.
 
@@ -316,13 +304,6 @@ See https://github.com/wb8tyw/D-Rats/wiki/Conversion-to-Python3-Notes#pylint
 
 ### Automated tests on pull requests
 
-Todo
-
-* Want to run a spelling checker.
-* Want to run pylint and other linters.
-* Want to run the setup.py script
-* Want to generate Sphinx documentation
-* want to run module unit tests
 
 ## Submitting Pull requests to upstream
 
