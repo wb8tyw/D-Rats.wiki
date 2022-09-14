@@ -26,5 +26,49 @@ WIX is an Open Source Microsoft tool to create a MSI file.
 
 The final part we need to determine is is how to make the package created by the GitHub action to be downloadable by users.
 
+# Building locally
+
+After a lot of trial and error, mostly error, I finally got the msbuild program to work.
+It does not work in a powershell session on Windows7, only the Command Prompt window.
+
+The default directory is set to the checked out code.
+
+I had to use the File->New->"Project from existing code" to run a wizard to create the lzhuf.vcxproj file.
+And then edit it based mostly on trial and error.
+
+I still do not have everything right so that I can use defaults, and I can not find any documentation that clearly
+explains how to do a simple command line project like this.  Some Microsoft documentations say to right click on something that I can not find to get a properties panel.  Everything I right click on to get properties on has a blank property page nothing like displayed in the article.
+
+First thing that needs to be done is add msbuild to your path.  A batch script is provided.
+`"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\VSDevCmd.bat"`
+
+Then you can built the win32 and x64 release targets.  I guess the win32 is all that is really needed because
+lzhuf only using 32 bits internally.
+
+```bat
+msbuild lzhuf.vcxproj -t:build -p:Configuration=Release -p:Platform=Win32
+msbuild lzhuf.vcxproj -t:build -p:Configuration=Release -p:Platform=x64
+```
+The Win32 build is put in the Release folder.
+
+The x64 build is put in the x64\Release folder.
+
+Now we can test to see if we actually got a working image.
+
+```bat
+W:\work\d-rats\lzhuf>Release\lzhuf e tests\test_data.ref test_data.lzh
+
+W:\work\d-rats\lzhuf>fc test_data.lzh tests/test_data.lzh_ref
+Comparing files test_data.lzh and TESTS/TEST_DATA.LZH_REF
+FC: no differences encountered
+
+W:\work\d-rats\lzhuf>x64\Release\lzhuf d test_data.lzh test_data.src
+
+W:\work\d-rats\lzhuf>fc test_data.src tests/test_data.ref
+Comparing files test_data.src and TESTS/TEST_DATA.REF
+FC: no differences encountered
+```
+
+
 
 
