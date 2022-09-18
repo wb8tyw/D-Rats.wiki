@@ -26,7 +26,7 @@ WIX is an Open Source Microsoft tool to create a MSI file.
 
 The final part we need to determine is is how to make the package created by the GitHub action to be downloadable by users.
 
-# Building locally
+# Building binaries locally
 
 After a lot of trial and error, mostly error, I finally got the msbuild program to work.
 It does not work in a powershell session on Windows7, only the Command Prompt window.
@@ -69,6 +69,14 @@ Comparing files test_data.src and TESTS/TEST_DATA.REF
 FC: no differences encountered
 ```
 
+# Creating the MSI file
 
+It seems that WIX tools are not part of visual Studio 2012.
+
+They have to be installed from [WiX Toolset Releases](https://wixtoolset.org/releases/)
+
+There are two downloads, the toolkit and optionally the Visual Studio Extension.
+
+First attempt to install WiX toolkit on Windows 7 failed.  Unstalling requires a reboot!
 
 
