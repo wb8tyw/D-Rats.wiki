@@ -77,6 +77,33 @@ They have to be installed from [WiX Toolset Releases](https://wixtoolset.org/rel
 
 There are two downloads, the toolkit and optionally the Visual Studio Extension.
 
-First attempt to install WiX toolkit on Windows 7 failed.  Unstalling requires a reboot!
+Once the .wix files are created, one for x86 and one for x64, it is just two commands that are needed.
 
+It is possible to use a single .wix file for both.  I just have not learned how to do that.
+
+32 bit:
+```batch
+w:\work\d-rats\lzhuf>candle lzhuf_x86.wxs
+Windows Installer XML Toolset Compiler version 3.11.2.4516
+Copyright (c) .NET Foundation and contributors. All rights reserved.
+
+lzhuf_x86.wxs
+
+w:\work\d-rats\lzhuf>light.exe lzhuf_x86.wixobj
+Windows Installer XML Toolset Linker version 3.11.2.4516
+Copyright (c) .NET Foundation and contributors. All rights reserved.
+```
+
+For 64 Bit note that -arch x64 is needed.
+```batch
+w:\work\d-rats\lzhuf>candle -arch x64 lzhuf_x64.wxs
+Windows Installer XML Toolset Compiler version 3.11.2.4516
+Copyright (c) .NET Foundation and contributors. All rights reserved.
+
+lzhuf_x64.wxs
+
+w:\work\d-rats\lzhuf>light.exe lzhuf_x64.wixobj
+Windows Installer XML Toolset Linker version 3.11.2.4516
+Copyright (c) .NET Foundation and contributors. All rights reserved.
+```
 
