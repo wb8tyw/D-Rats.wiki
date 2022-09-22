@@ -77,6 +77,25 @@ They have to be installed from [WiX Toolset Releases](https://wixtoolset.org/rel
 
 There are two downloads, the toolkit and optionally the Visual Studio Extension.
 
+
+You need to add the WIX tools to your PATH environment variable
+
+```batch
+# MSBUILD SETUP
+
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\VSDevCmd.bat"
+
+# C:\Program Files (x86)\WiX Toolset v3.11\bin
+set PATH=%PATH%;C:\Program Files (x86)\WiX Toolset v3.11\bin
+```
+
+In creating the .wix files originally several guids need to be generated one time only.
+
+```batch
+uuidgen
+90df1c51-94ec-45b0-99e7-deae057c2482
+```
+
 Once the .wix files are created, one for x86 and one for x64, it is just two commands that are needed.
 
 It is possible to use a single .wix file for both.  I just have not learned how to do that.
