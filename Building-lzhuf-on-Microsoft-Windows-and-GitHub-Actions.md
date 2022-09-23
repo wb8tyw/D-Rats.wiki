@@ -14,6 +14,8 @@ For lzhuf, we want to build a native Windows MSI package for D-Rats to use.
 
 As a secondary goal we will want to make a msys2 mingw64 installable package.
 
+It turns out that while GitHub action runners can test the build and packaging, they are not as useful for actually creating distributed packages.  You have to write a program to use the REST interface to download the artifact, and there are quota rules that must be complied with on the free plan.  That will need to be looked at in the future.
+
 Visual Studio Community edition appears to be the best choice for debugging.
 
 It is downloaded from Microsoft [Microsoft Visual Studio Community Edition](https://visualstudio.microsoft.com/vs/community/)
