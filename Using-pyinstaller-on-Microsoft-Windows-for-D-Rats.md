@@ -25,7 +25,7 @@ After install, we are going to need a virtualenv to install PyPi modules, for th
 
 This will be in "%localappdata%\programs\Python\Python38-32"
 
-```text
+```bat
 C:\Users\malmberg>dir %localappdata%\programs\Python\Python38-32
  Volume in drive C has no label.
  Volume Serial Number is BA59-74C6
@@ -52,37 +52,16 @@ C:\Users\malmberg>dir %localappdata%\programs\Python\Python38-32
 
 Work in progress:
 
-```text
+```bat
 C:\Users\malmberg>set pythonbin=%localappdata%\programs\Python\Python38-32
 
-C:\Users\malmberg>%pythonbin%\python -m venv %HOMEPATH%/%COMPUTERNAME%_venv --sy
-stem-site-packages
+C:\Users\malmberg>%pythonbin%\python -m venv %HOMEPATH%/%COMPUTERNAME%_venv --system-site-packages
+```
 
-C:\Users\malmberg>dir *.venv
- Volume in drive C has no label.
- Volume Serial Number is BA59-74C6
+The resulting virtual env looks different from Linux.
 
- Directory of C:\Users\malmberg
-
-File Not Found
-
-C:\Users\malmberg>dir *_venv
- Volume in drive C has no label.
- Volume Serial Number is BA59-74C6
-
- Directory of C:\Users\malmberg
-
-10/17/2022  08:32 AM    <DIR>          CYBERDOG_venv
-               0 File(s)              0 bytes
-               1 Dir(s)  254,878,744,576 bytes free
-
-C:\Users\malmberg>dir *_venv\bin
-The filename, directory name, or volume label syntax is incorrect.
-
-C:\Users\malmberg>dir CYBERDOG_venv/bin
-Parameter format not correct - "bin".
-
-C:\Users\malmberg>dir CYBERDOG_venv
+```bat
+C:\Users\malmberg>dir %COMPUTERNAME%_venv
  Volume in drive C has no label.
  Volume Serial Number is BA59-74C6
 
@@ -97,10 +76,70 @@ C:\Users\malmberg>dir CYBERDOG_venv
                1 File(s)            123 bytes
                5 Dir(s)  254,878,679,040 bytes free
 
-C:\Users\malmberg>dir CYBERDOG_venv/Scripts
-Parameter format not correct - "Scripts".
-
-C:\Users\malmberg>dir CYBERDOG_venv\Scripts
+C:\Users\malmberg>dir %COMPUTERNAME%_venv\Scripts
  Volume in drive C has no label.
  Volume Serial Number is BA59-74C6
+
+ Directory of C:\Users\malmberg\CYBERDOG_venv\Scripts
+
+10/17/2022  08:32 AM    <DIR>          .
+10/17/2022  08:32 AM    <DIR>          ..
+10/17/2022  08:32 AM             2,288 activate
+10/17/2022  08:32 AM               977 activate.bat
+10/17/2022  08:32 AM            19,332 Activate.ps1
+10/17/2022  08:32 AM               368 deactivate.bat
+10/17/2022  08:32 AM            97,145 pip.exe
+10/17/2022  08:32 AM            97,145 pip3.8.exe
+10/17/2022  08:32 AM            97,145 pip3.exe
+10/17/2022  08:32 AM           430,256 python.exe
+10/17/2022  08:32 AM           429,232 pythonw.exe
+               9 File(s)      1,173,888 bytes
+               2 Dir(s)  254,878,679,040 bytes free
 ```
+
+And this will activate it:
+
+```bat
+C:\Users\malmberg>%COMPUTERNAME%_venv\Scripts\activate
+
+(CYBERDOG_venv) C:\Users\malmberg>
+```
+
+The next step is to try running D-Rats in this environment.
+My D-Rats development git checkout is on a mapped drive.
+Normally you need to do a pip install -r requirements.txt to makes sure the virtual environment
+has all the dependencies.
+
+```bat
+W:
+cd W:\work\d-rats\D-Rats
+pip install -r requirements.txt
+...
+  C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.33.31
+629\bin\HostX86\x86\cl.exe /c /nologo /Ox /W3 /GL /DNDEBUG /MD -DPY_SSIZE_T_CLEA
+N -IC:\Users\malmberg\AppData\Local\Temp\pip-install-7qdzo4cb\pygobject_64022559
+87f84824bc855465c425b020 -IC:\Users\malmberg\AppData\Local\Temp\pip-install-7qdz
+o4cb\pygobject_6402255987f84824bc855465c425b020\gi -Ic:\users\malmberg\cyberdog_
+venv\include -IC:\Users\malmberg\AppData\Local\programs\Python\Python38-32\inclu
+de -IC:\Users\malmberg\AppData\Local\programs\Python\Python38-32\include -IC:\Pr
+ogram Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.33.31629\inc
+lude -IC:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.
+33.31629\ATLMFC\include -IC:\Program Files\Microsoft Visual Studio\2022\Communit
+y\VC\Auxiliary\VS\include -IC:\Program Files (x86)\Windows Kits\10\include\10.0.
+19041.0\ucrt -IC:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\um
+-IC:\Program Files (x86)\Windows Kits\10\\include\10.0.19041.0\\shared -IC:\Prog
+ram Files (x86)\Windows Kits\10\\include\10.0.19041.0\\winrt -IC:\Program Files
+(x86)\Windows Kits\10\\include\10.0.19041.0\\cppwinrt /Tcgi\gimodule.c /Fobuild\
+temp.win32-3.8\Release\gi\gimodule.obj -FImsvc_recommended_pragmas.h
+  gimodule.c
+  gi\gimodule.c: fatal error C1083: Cannot open include file: 'msvc_recommended_pragmas.h': No such file or directory
+  error: command 'C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\V
+C\\Tools\\MSVC\\14.33.31629\\bin\\HostX86\\x86\\cl.exe' failed with exit code 2
+  ----------------------------------------
+  ERROR: Failed building wheel for PyGObject
+Failed to build PyGObject
+ERROR: Could not build wheels for PyGObject which use PEP 517 and cannot be installed directly
+```
+
+This fails to build PyGobject.  It found the Microsoft Visual Studio Community edition that was installed
+for building LZHUF though.  So there might be some hope in getting this to install.
