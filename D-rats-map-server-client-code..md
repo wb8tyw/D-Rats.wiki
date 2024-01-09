@@ -11,3 +11,7 @@ Then enable the Export GPS Messages as JSON string, and either wait for a positi
 $ nc -l -p 5011
 { "lat": "dd.mmm", "lng": "dd.mmm", "station": "CALLSIGN-2", "comments": "altitude: xx.yyy","timestamp": "2022-07-10 17:41:02"  }
 ```
+
+
+Note:
+a sample client for these messages can be seen here: https://github.com/maurizioandreotti/D-Rats-WebMap-server
